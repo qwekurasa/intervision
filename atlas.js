@@ -4,42 +4,47 @@ const host = document.getElementById("atlas");
 const shadow = host.attachShadow({mode:"open"});
 shadow.innerHTML = `
 <style>
-:host{display:block;padding-inline:clamp(6px,2vw,32px);color:#141414;font:16px/1.35 Arial,sans-serif}
+:host{display:block;padding-inline:clamp(6px,2vw,32px);background:#000;color:#f2f2f2;font:16px/1.35 Arial,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 h3,p{margin:0}
 .stage{position:relative;overflow:hidden;margin:auto;max-width:1300px;height:clamp(420px,68svh,770px)}
 canvas,.labels{position:absolute;inset:0;width:100%;height:100%}
 canvas{touch-action:pan-y}
 .labels{pointer-events:none}
-.graph-label{position:absolute;top:0;left:0;pointer-events:auto;max-width:min(185px,42%);border:0;border-radius:3px;background:#fffffff5;color:#171717;padding:4px 6px;font:13px/1.2 Arial,sans-serif;text-align:left;overflow-wrap:anywhere}
-.graph-label:hover,.graph-label:focus-visible{background:#171717;color:#fff}
+.graph-label{position:absolute;top:0;left:0;pointer-events:auto;max-width:min(185px,42%);border:0;border-radius:3px;background:#000c;color:#eee;padding:4px 6px;font:13px/1.2 Arial,sans-serif;text-align:left;overflow-wrap:anywhere}
+.graph-label:hover,.graph-label:focus-visible{background:#eee;color:#000}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #141414;outline-offset:2px}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #ddd;outline-offset:2px}
 canvas:focus-visible{outline-offset:-4px}
-dialog{position:fixed;inset:0;margin:auto;width:min(706px,calc(100% - 32px));height:min(640px,calc(100dvh - 48px));max-height:calc(100dvh - 48px);padding:0;overflow:hidden;border:1px solid #292929;border-radius:10px;background:#fff;color:#141414;box-shadow:none}
-dialog::backdrop{background:#ffffff08;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+dialog{position:fixed;inset:0;margin:auto;width:min(706px,calc(100% - 32px));height:min(640px,calc(100dvh - 48px));max-height:calc(100dvh - 48px);padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.55);border-radius:22px;color-scheme:light;color:#000;
+background:radial-gradient(ellipse at 0% 0%,rgba(255,255,255,.4),transparent 48%),radial-gradient(ellipse at 100% 100%,rgba(255,255,255,.22),transparent 45%),rgba(255,255,255,.64);
+backdrop-filter:blur(28px) saturate(115%);-webkit-backdrop-filter:blur(28px) saturate(115%);
+box-shadow:0 0 36px rgba(255,255,255,.13),0 24px 90px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 22px rgba(255,255,255,.16)}
+dialog::backdrop{background:rgba(0,0,0,.12)}
+dialog :focus-visible{outline-color:#000}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){dialog{background:rgba(235,235,235,.96)}}
 dialog[open]{animation:arrive 180ms ease-out}
 @keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-.detail-scroll{height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ccc transparent;padding:54px 51px 48px}
+.detail-scroll{height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#0005 transparent;padding:54px 51px 48px}
 dialog h3{font:400 15px/1.3 Arial,sans-serif;letter-spacing:0;margin:0 0 12px;overflow-wrap:anywhere}
-dialog p,dialog li{font:400 12px/1.42 Arial,sans-serif;color:#777}
+dialog p,dialog li{font:400 12px/1.42 Arial,sans-serif;color:#000}
 #disorder-text{margin:0}
 .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:28px 0}
 .photo{margin:0;min-width:0}
 .photo-image{display:block;width:100%;aspect-ratio:190/206;border-radius:9px;background-color:#d9d9d9;background-image:url('./assets/disorder-photos.png');background-size:600% 700%;background-repeat:no-repeat}
 .detail-section{margin:0 0 28px}
-.detail-section h4{font:400 12px/1.42 Arial,sans-serif;color:#555;margin:0 0 8px}
+.detail-section h4{font:400 12px/1.42 Arial,sans-serif;color:#000;margin:0 0 8px}
 .detail-section p{margin:0 0 12px}
 .detail-section ul{padding-left:17px;margin:8px 0 0}
 .detail-section li{padding-left:0;margin:0 0 4px}
-.detail-meta{border-top:1px solid #e7e7e7;padding-top:18px;margin-top:30px}
-.detail-meta p{font-size:11px;line-height:1.45;margin:0 0 12px;color:#777}
+.detail-meta{border-top:1px solid #0003;padding-top:18px;margin-top:30px}
+.detail-meta p{font-size:11px;line-height:1.45;margin:0 0 12px;color:#000}
 .detail-meta nav{display:flex;flex-wrap:wrap;gap:7px 14px}
-.detail-meta a{font:400 11px/1.5 Arial,sans-serif;color:#686868;text-underline-offset:3px}
-#close{position:absolute;z-index:2;top:0;right:0;width:40px;height:40px;padding:0;border:0;background:#fff;border-radius:0 9px 0 8px}
+.detail-meta a{font:400 11px/1.5 Arial,sans-serif;color:#000;text-underline-offset:3px}
+#close{position:absolute;z-index:2;top:0;right:0;width:40px;height:40px;padding:0;border:0;background:transparent;border-radius:0 21px 0 12px}
 #close::before,#close::after{content:'';position:absolute;top:19px;left:11px;width:17px;height:1px;background:#292929;transform:rotate(45deg)}
 #close::after{transform:rotate(-45deg)}
-#close:hover{background:#f2f2f2}
+#close:hover{background:#ffffff40}
 @media(max-width:600px){dialog{width:calc(100% - 24px);height:calc(100dvh - 32px);max-height:calc(100dvh - 32px)}.detail-scroll{padding:52px 22px 32px}dialog p,dialog li{font-size:14px;line-height:1.5}dialog h3{font-size:17px}.detail-section h4{font-size:14px}.photos{gap:8px;margin:24px 0}.photo-image{aspect-ratio:3/4;border-radius:7px}}
 @media(max-width:600px){.stage{height:clamp(470px,73svh,620px)}.graph-label{font-size:12px;padding:4px;max-width:min(145px,42%)}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
@@ -105,7 +110,7 @@ const sources = {
 const groups = [
   [
     "Тревожные расстройства",
-    "#414141",
+    "#d7d7d7",
     220,
     [
       -143,
@@ -135,7 +140,7 @@ const groups = [
   ],
   [
     "Расстройства настроения",
-    "#656565",
+    "#bcbcbc",
     198,
     [
       115,
@@ -159,7 +164,7 @@ const groups = [
   ],
   [
     "Реакции на стресс",
-    "#505050",
+    "#e3e3e3",
     144,
     [
       169,
@@ -183,7 +188,7 @@ const groups = [
   ],
   [
     "Расстройства пищевого поведения",
-    "#737373",
+    "#c8c8c8",
     172,
     [
       83,
@@ -213,7 +218,7 @@ const groups = [
   ],
   [
     "Другие расстройства",
-    "#363636",
+    "#f0f0f0",
     150,
     [
       -188,
@@ -237,7 +242,7 @@ const groups = [
   ],
   [
     "Навязчивости и внимание",
-    "#5b5b5b",
+    "#adadad",
     116,
     [
       -23,
@@ -1053,7 +1058,7 @@ for(const n of nodes.filter(node=>node.label)) {
 }
 const hubs=nodes.filter(n=>n.labelButton);
 const edgeGroups=[null,...groups].map(group=>({
- color:group?.color||"#737373",alpha:group ? .19 : .10,
+ color:group?.color||"#c8c8c8",alpha:group ? .19 : .10,
  links:edges.filter(({a,b})=>(a.g===b.g?a.g:null)===group)
 }));
 const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
@@ -1215,7 +1220,7 @@ function draw() {
  }
  const highlighted=drag?.node||hover;
  if(highlighted) {
-   ctx.globalAlpha=1;ctx.lineWidth=1.25;ctx.strokeStyle="#141414";
+   ctx.globalAlpha=1;ctx.lineWidth=1.25;ctx.strokeStyle="#f2f2f2";
    ctx.beginPath();ctx.arc(highlighted.sx,highlighted.sy,highlighted.pr+4,0,tau);ctx.stroke();
  }
  ctx.globalAlpha=1;
