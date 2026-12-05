@@ -2,7 +2,69 @@
 "use strict";
 const host = document.getElementById("atlas");
 const shadow = host.attachShadow({mode:"open"});
-shadow.innerHTML = "<style>\n:host{display:block;padding:clamp(55px,9vh,104px) var(--gutter,24px);background:#ededed;color:#141414;font:16px/1.35 Arial,sans-serif}\n*,*::before,*::after{box-sizing:border-box}\nh2,h3,p{margin:0}\nh2{font-size:clamp(30px,3.1vw,59px);font-weight:400;letter-spacing:-.05em;text-align:center}\n.intro{text-align:center;color:#4b4b4b;margin:12px auto 27px;max-width:42ch;text-wrap:balance}\n.stage{position:relative;isolation:isolate;overflow:hidden;margin:auto;max-width:1300px;height:clamp(420px,68svh,770px);border:1px solid #bdbdbd;background:radial-gradient(ellipse at 64% 34%,#fff9,transparent 60%),radial-gradient(ellipse at 28% 70%,#fff6,transparent 52%),linear-gradient(154deg,#a4a4a4,#cecece 58%,#f6f6f6 98%)}\ncanvas,.labels{position:absolute;inset:0;width:100%;height:100%;touch-action:none}\n.labels{pointer-events:none}\n.graph-label{position:absolute;top:0;left:0;pointer-events:auto;max-width:min(185px,72%);border:1px solid #a8a8a8;background:#fafafa;color:#151515;border-radius:4px;padding:4px 8px;font:13px/1.18 Arial,sans-serif;text-align:left;overflow-wrap:anywhere;cursor:pointer}\n.graph-label:hover,.graph-label:focus-visible{background:#141414;color:#fff;border-color:#141414}\nbutton,select{font:inherit;color:inherit}\nbutton{cursor:pointer}\nbutton:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #141414;outline-offset:2px}\ncanvas:focus-visible{outline-offset:-3px}\n.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:14px auto 0;max-width:1300px}\n.controls{display:flex;align-items:center;gap:6px}\n.controls button,select{min-height:40px;border:1px solid #d6d6d6;border-radius:5px;background:#fdfdfd;padding:0 10px}\n.controls button:hover,select:hover{background:#e9e9e9}\n#spin[aria-pressed=true]{background:#202020;color:#fff;border-color:#202020}\n#out,#in{min-width:40px}\nselect{max-width:min(100%,420px);font-size:14px}\n.caption{max-width:1300px;margin:10px auto 0;font-size:13px;color:#555}\ndialog{position:fixed;inset:0;margin:auto;width:min(520px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:clamp(24px,5vw,46px);border:1px solid #bdbdbd;border-radius:5px;background:#fafafa;color:#141414;box-shadow:0 18px 80px #0004}\ndialog::backdrop{background:#1116}\ndialog[open]{animation:arrive 180ms ease-out}\n@keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}\ndialog h3{font-size:clamp(25px,3.3vw,37px);line-height:1.04;font-weight:400;letter-spacing:-.037em;margin:0 20px 14px 0}\ndialog p{line-height:1.52;margin-bottom:18px}\ndialog a{color:inherit;text-underline-offset:.2em;font-size:14px}\n#close{position:absolute;top:8px;right:8px;width:35px;height:35px;border:0;background:transparent;border-radius:5px;font-size:25px;line-height:1}\n#close:hover{background:#ededed}\n@media(max-width:600px){.stage{height:clamp(350px,55svh,540px)}.graph-label{font-size:12px;padding:4px 6px;max-width:145px}.controls button{font-size:13px}}\n@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}\n</style>\n<h2 id=\"atlas-heading\">Карта психических расстройств</h2>\n<p class=\"intro\">Нажмите на название или точку, чтобы прочитать описание. Перетаскивайте точки, чтобы двигать сеть.</p>\n<div class=\"stage\">\n <canvas id=\"canvas\" tabindex=\"0\" aria-label=\"Интерактивная сеть. Используйте стрелки для поворота, плюс и минус для изменения масштаба.\"></canvas>\n <div class=\"labels\"></div>\n <dialog id=\"details\" aria-labelledby=\"disorder-title\" aria-describedby=\"disorder-text\">\n  <button id=\"close\" type=\"button\" aria-label=\"Закрыть описание\">×</button>\n  <h3 id=\"disorder-title\"></h3><p id=\"disorder-text\"></p><a id=\"disorder-source\" target=\"_blank\" rel=\"noopener\"></a>\n </dialog>\n</div>\n<div class=\"toolbar\">\n <select id=\"topics\" aria-label=\"Выбрать расстройство\"><option value=\"\">Выбрать расстройство</option></select>\n <div class=\"controls\" aria-label=\"Управление картой\">\n  <button id=\"spin\" type=\"button\" aria-pressed=\"true\">Автовращение</button>\n  <button id=\"out\" type=\"button\" aria-label=\"Уменьшить\">−</button>\n  <button id=\"in\" type=\"button\" aria-label=\"Увеличить\">+</button>\n  <button id=\"reset\" type=\"button\">Сбросить вид</button>\n </div>\n</div>\n<p class=\"caption\">Описания носят справочный характер.</p>";
+shadow.innerHTML = `
+<style>
+:host{display:block;padding:clamp(55px,9vh,104px) var(--gutter,24px);background:#f1f1f1;color:#141414;font:16px/1.35 Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+h2,h3,p{margin:0}
+h2{font-size:clamp(30px,3.1vw,59px);font-weight:400;letter-spacing:-.05em;text-align:center}
+.intro{text-align:center;color:#4b4b4b;margin:12px auto 27px;max-width:42ch;text-wrap:balance}
+.stage{position:relative;isolation:isolate;overflow:hidden;margin:auto;max-width:1300px;height:clamp(420px,68svh,770px);border:1px solid #404040;background:radial-gradient(ellipse at 60% 38%,#535353,transparent 68%),linear-gradient(154deg,#171717,#303030 58%,#0d0d0d)}
+canvas,.labels{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.labels{pointer-events:none}
+.graph-label{position:absolute;top:0;left:0;pointer-events:auto;max-width:min(185px,72%);border:1px solid #a8a8a8;background:#fafafa;color:#151515;border-radius:4px;padding:4px 8px;font:13px/1.18 Arial,sans-serif;text-align:left;overflow-wrap:anywhere;cursor:pointer}
+.graph-label:hover,.graph-label:focus-visible{background:#141414;color:#fff;border-color:#141414}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.stage button:focus-visible,canvas:focus-visible{outline:2px solid #fff;outline-offset:2px}
+canvas:focus-visible{outline-offset:-4px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:14px auto 0;max-width:1300px}
+.controls{display:flex;align-items:center;gap:6px}
+.controls button,select{min-height:40px;border:1px solid #d6d6d6;border-radius:5px;background:#fdfdfd;padding:0 10px}
+.controls button:hover,select:hover{background:#e9e9e9}
+#spin[aria-pressed=true]{background:#202020;color:#fff;border-color:#202020}
+#out,#in{min-width:40px}
+select{max-width:min(100%,420px);font-size:14px}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;max-width:1300px;margin:24px auto 0;padding:0;list-style:none}
+.topics button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;height:100%;min-height:44px;padding:9px 12px;border:1px solid #bdbdbd;border-radius:5px;background:#fafafa;text-align:left;overflow-wrap:anywhere}
+.topics button:hover{background:#222;color:#fff;border-color:#222}
+.topics button span{flex:none}
+.caption{max-width:1300px;margin:10px auto 0;font-size:13px;color:#555}
+dialog{position:fixed;inset:0;margin:auto;width:min(520px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:clamp(54px,7vw,66px) clamp(24px,5vw,44px) clamp(25px,5vw,42px);overflow:auto;overscroll-behavior:contain;border:1px solid #bdbdbd;border-radius:8px;background:#fafafa;color:#141414;box-shadow:0 18px 80px #0006}
+dialog::backdrop{background:#111b}
+dialog[open]{animation:arrive 180ms ease-out}
+@keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+dialog h3{font-size:clamp(25px,3.3vw,37px);line-height:1.04;font-weight:400;letter-spacing:-.037em;margin:0 0 14px;overflow-wrap:anywhere}
+dialog p{line-height:1.52;margin-bottom:18px}
+dialog a{color:inherit;text-underline-offset:.2em;font-size:14px}
+#close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:transparent;border-radius:5px;font-size:25px;line-height:1}
+#close:hover{background:#ededed}
+@media(max-width:600px){.stage{height:clamp(350px,55svh,540px)}.graph-label{font-size:12px;padding:4px 6px;max-width:145px}.controls button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+</style>
+<h2 id="atlas-heading">Карта психических расстройств</h2>
+<p class="intro">Нажмите на название или точку, чтобы открыть описание. Перетаскивайте точки, чтобы двигать сеть.</p>
+<div class="stage">
+ <canvas id="canvas" tabindex="0" aria-label="Интерактивная сеть. Используйте стрелки для поворота, плюс и минус для изменения масштаба."></canvas>
+ <div class="labels"></div>
+</div>
+<div class="toolbar">
+ <select id="topics" aria-label="Выбрать расстройство"><option value="">Выбрать расстройство</option></select>
+ <div class="controls" aria-label="Управление картой">
+  <button id="spin" type="button" aria-pressed="true">Автовращение</button>
+  <button id="out" type="button" aria-label="Уменьшить">−</button>
+  <button id="in" type="button" aria-label="Увеличить">+</button>
+  <button id="reset" type="button">Сбросить вид</button>
+ </div>
+</div>
+<ul class="topics" aria-label="Список психических расстройств"></ul>
+<p class="caption">Описания носят справочный характер.</p>
+<dialog id="details" aria-labelledby="disorder-title" aria-describedby="disorder-text">
+  <button id="close" type="button" aria-label="Закрыть описание" autofocus>×</button>
+  <h3 id="disorder-title"></h3><p id="disorder-text"></p><a id="disorder-source" target="_blank" rel="noopener"></a>
+ </dialog>
+`;
 const $ = selector => shadow.querySelector(selector);
 const sources = {
   "anxiety": [
@@ -45,7 +107,7 @@ const sources = {
 const groups = [
   [
     "Тревожные расстройства",
-    "#373737",
+    "#ededed",
     220,
     [
       -143,
@@ -75,7 +137,7 @@ const groups = [
   ],
   [
     "Расстройства настроения",
-    "#535353",
+    "#cccccc",
     198,
     [
       115,
@@ -99,7 +161,7 @@ const groups = [
   ],
   [
     "Реакции на стресс",
-    "#676767",
+    "#e0e0e0",
     144,
     [
       169,
@@ -123,7 +185,7 @@ const groups = [
   ],
   [
     "Расстройства пищевого поведения",
-    "#484848",
+    "#bdbdbd",
     172,
     [
       83,
@@ -153,7 +215,7 @@ const groups = [
   ],
   [
     "Другие расстройства",
-    "#686868",
+    "#f5f5f5",
     150,
     [
       -188,
@@ -177,7 +239,7 @@ const groups = [
   ],
   [
     "Навязчивости и внимание",
-    "#626262",
+    "#d3d3d3",
     116,
     [
       -23,
@@ -203,6 +265,7 @@ const groups = [
  name,color,count,center,labels:labels.map(([short,title,description,source]) => ({short,title,description,source}))
 }));
 const topics = $("#topics");
+const topicList = $(".topics");
 const details = $("#details");
 const closeButton = $("#close");
 const canvas = $("#canvas");
@@ -221,9 +284,26 @@ function showDetails(disorder, trigger) {
  if(!details.open) details.showModal();
  closeButton.focus({preventScroll:true});
 }
-closeButton.addEventListener("click",()=>details.close());
-details.addEventListener("close",()=>{
- (returnFocus?.isConnected && !returnFocus.hidden ? returnFocus : topics).focus({preventScroll:true});
+closeButton.addEventListener("click", () => details.close());
+function isBackdrop(event) {
+ if (event.target !== details) return false;
+ const {left, right, top, bottom} = details.getBoundingClientRect();
+ return event.clientX < left || event.clientX > right ||
+   event.clientY < top || event.clientY > bottom;
+}
+let startedOnBackdrop = false;
+details.addEventListener("pointerdown", event => {
+ startedOnBackdrop = isBackdrop(event);
+});
+details.addEventListener("click", event => {
+ if (startedOnBackdrop && isBackdrop(event)) details.close();
+ startedOnBackdrop = false;
+});
+details.addEventListener("close", () => {
+ startedOnBackdrop = false;
+ const target = returnFocus?.isConnected && !returnFocus.hidden ? returnFocus : topics;
+ target.focus({preventScroll:true});
+ returnFocus = null;
 });
 const disorders=groups.flatMap(g=>g.labels);
 const disordersByName=new Map(disorders.map(disorder=>[disorder.short,disorder]));
@@ -234,6 +314,18 @@ for(const button of document.querySelectorAll("[data-disorder]")){
 for(const [index,disorder] of disorders.entries()){
  const option=new Option(disorder.title,String(index));
  topics.add(option);
+ const item = document.createElement("li");
+ const button = document.createElement("button");
+ const symbol = document.createElement("span");
+ button.type = "button";
+ button.textContent = disorder.title;
+ button.setAttribute("aria-haspopup", "dialog");
+ symbol.textContent = "+";
+ symbol.setAttribute("aria-hidden", "true");
+ button.append(symbol);
+ button.addEventListener("click", () => showDetails(disorder, button));
+ item.append(button);
+ topicList.append(item);
 }
 topics.onchange=()=>{
  if(topics.value!=="") showDetails(disorders[Number(topics.value)],topics);
@@ -307,7 +399,7 @@ for(const n of nodes.filter(node=>node.label)) {
 }
 const hubs=nodes.filter(n=>n.labelButton);
 const edgeGroups=[null,...groups].map(group=>({
- color:group?.color||"#747474",alpha:group ? .18 : .13,
+ color:group?.color||"#bdbdbd",alpha:group ? .20 : .12,
  links:edges.filter(({a,b})=>(a.g===b.g?a.g:null)===group)
 }));
 const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
@@ -421,7 +513,7 @@ function draw() {
  }
  const highlighted=drag?.node||hover;
  if(highlighted) {
-   ctx.globalAlpha=1;ctx.lineWidth=1.25;ctx.strokeStyle="#141414";
+   ctx.globalAlpha=1;ctx.lineWidth=1.25;ctx.strokeStyle="#fff";
    ctx.beginPath();ctx.arc(highlighted.sx,highlighted.sy,highlighted.pr+4,0,tau);ctx.stroke();
  }
  ctx.globalAlpha=1;
