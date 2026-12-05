@@ -5,14 +5,14 @@ const shadow = host.attachShadow({mode:"open"});
 const photosUrl = new URL("./assets/disorder-photos.png", document.currentScript.src).href;
 shadow.innerHTML = `
 <style>
-:host{display:block;padding-inline:var(--gutter,clamp(24px,3.8vw,78px));background:#000;color:#f2f2f2;font:16px/1.35 Arial,sans-serif}
+:host{display:grid;grid-template-columns:minmax(210px,280px) minmax(0,1fr);align-items:center;column-gap:clamp(24px,3vw,58px);height:100svh;min-height:100svh;padding-inline:var(--gutter,clamp(24px,3.8vw,78px));background:#000;color:#f2f2f2;font:16px/1.35 Arial,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 h2,h3,p{margin:0}
-.map-intro{width:min(310px,100%);padding-top:42px;margin-bottom:12px}
+.map-intro{width:100%;padding:0;margin:0;align-self:center}
 .map-intro h2{font:400 15px/1.3 Arial,sans-serif;color:#dedede}
 .map-intro p{margin-top:10px;font:400 12px/1.45 Arial,sans-serif;color:#aaa}
-@media(max-width:600px){.map-intro{padding-top:30px;margin-bottom:20px}.map-intro p{font-size:13px}}
-.stage{position:relative;overflow:hidden;margin:auto;max-width:1300px;height:clamp(420px,68svh,770px)}
+@media(max-width:600px){.map-intro p{font-size:13px}}
+.stage{position:relative;overflow:hidden;margin:auto;width:100%;max-width:1300px;height:100%;min-height:0}
 canvas,.labels{position:absolute;inset:0;width:100%;height:100%}
 canvas{touch-action:pan-y}
 .labels{pointer-events:none}
@@ -37,7 +37,7 @@ dialog p,dialog li{font:400 12px/1.42 Arial,sans-serif;color:#d6d6d6}
 #disorder-text{margin:0}
 .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:28px 0}
 .photo{margin:0;min-width:0}
-.photo-image{display:block;width:100%;aspect-ratio:190/206;border-radius:9px;background-color:#d9d9d9;background-image:url("${photosUrl}");background-size:600% 700%;background-repeat:no-repeat}
+.photo-image{display:block;width:100%;aspect-ratio:7/9;border-radius:9px;clip-path:inset(1px round 8px);background-color:#d9d9d9;background-image:url("${photosUrl}");background-size:600% 700%;background-repeat:no-repeat}
 .detail-section{margin:0 0 28px}
 .detail-section h4{font:400 12px/1.42 Arial,sans-serif;color:#d6d6d6;margin:0 0 8px}
 .detail-section p{margin:0 0 12px}
@@ -51,9 +51,14 @@ dialog p,dialog li{font:400 12px/1.42 Arial,sans-serif;color:#d6d6d6}
 #close::before,#close::after{content:'';position:absolute;top:19px;left:11px;width:17px;height:1px;background:#d6d6d6;transform:rotate(45deg)}
 #close::after{transform:rotate(-45deg)}
 #close:hover{background:#ffffff14}
-@media(max-width:600px){dialog{width:calc(100% - 24px);height:calc(100dvh - 32px);max-height:calc(100dvh - 32px)}.detail-scroll{padding:52px 22px 32px}dialog p,dialog li{font-size:14px;line-height:1.5}dialog h3{font-size:17px}.detail-section h4{font-size:14px}.photos{gap:8px;margin:24px 0}.photo-image{aspect-ratio:3/4;border-radius:7px}}
+@media(max-width:600px){dialog{width:calc(100% - 24px);height:calc(100dvh - 32px);max-height:calc(100dvh - 32px)}.detail-scroll{padding:52px 22px 32px}dialog p,dialog li{font-size:14px;line-height:1.5}dialog h3{font-size:17px}.detail-section h4{font-size:14px}.photos{gap:8px;margin:24px 0}.photo-image{aspect-ratio:7/9;border-radius:9px}}
 @media(max-width:600px){.stage{height:clamp(470px,73svh,620px)}.graph-label{font-size:12px;padding:4px;max-width:min(145px,42%)}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+@media(max-width:900px){
+ :host{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:20px;padding-block:28px}
+ .map-intro{width:min(420px,100%);padding:0;margin:0}
+ .stage{height:100%;min-height:0}
+}
 </style>
 <header class="map-intro">
  <h2>Интерактивная карта</h2>

@@ -7,8 +7,11 @@
   --gutter: clamp(24px, 3.8vw, 78px);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scrollbar-width: none; }
+html { scroll-behavior: smooth; scrollbar-width: none; scroll-snap-type: y mandatory; }
+main > section, footer { scroll-snap-align: start; scroll-snap-stop: always; }
+body, main { background: #000; }
 html::-webkit-scrollbar { display: none; }
+html.is-section-moving { scroll-snap-type: none; scroll-behavior: auto; }
 body, h1, h2, h3, p { margin: 0; }
 a { color: inherit; text-underline-offset: .2em; }
 button, summary { cursor: pointer; }
@@ -17,7 +20,7 @@ button, summary { cursor: pointer; }
 .hero {
   position: relative;
   height: 100svh;
-  min-height: max(480px, 38rem);
+  min-height: 100svh;
   overflow: hidden;
   isolation: isolate;
   background: #000;
@@ -113,7 +116,7 @@ button, summary { cursor: pointer; }
 .demo { color: #aaa; display: block; margin-top: 10px; }
 
 .contact {
-  min-height: 88svh;
+  min-height: 100svh;
   display: grid;
   place-items: center;
   padding: clamp(50px, 10vh, 115px) var(--gutter);
@@ -155,7 +158,7 @@ button, summary { cursor: pointer; }
 .contact-copy a:hover { background: #404040; }
 .contact-copy small { display: block; margin-top: 12px; font-size: 12px; color: #bdbdbd; }
 footer {
-  min-height: max(580px, 90svh);
+  min-height: 100svh;
   position: relative;
   isolation: isolate;
   background: #000;
@@ -182,7 +185,7 @@ footer::before {
   .team-panel { width: calc(100% - 36px); }
   .team-heading { grid-template-columns: 1fr; gap: 14px; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .contact { min-height: 74svh; }
+  .contact { min-height: 100svh; }
   .room { min-height: 480px; }
   .room::before { background-size: 160% auto; }
   .contact-copy { width: 95%; padding-inline: 8px; background: radial-gradient(ellipse, #000 42%, #000000ca 76%, transparent); }
@@ -196,7 +199,7 @@ footer::before {
   html { scroll-behavior: auto; }
   .enter .hero-copy { animation: none; }
 }
-</style><script src="./atlas.js?v=smoke-glass-2" defer></script></head><body>
+</style><script src="./atlas.js?v=fullpage-2" defer></script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="brain" viewBox="0 0 66 66"><g fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M25 4C18 4 11 11 10 18C2 24 1 36 7 44C8 55 18 63 26 62C32 59 32 48 28 40C24 31 16 28 15 21C13 15 18 8 24 6C30 3 33 8 30 14C25 23 25 26 32 33C40 41 41 47 37 56C34 64 42 63 47 60C55 55 59 50 59 43C66 35 65 23 58 17C56 10 49 4 40 4C34 5 35 12 38 17C43 25 52 27 57 20"/><path d="M7 44C12 38 20 38 25 43M10 19C9 26 14 29 18 32C24 37 20 40 16 40M32 34C38 38 39 29 46 27L53 24M40 47C42 41 50 45 58 38M38 57C42 48 52 49 57 46"/></g></symbol></svg>
 <div id="siteLoader" class="site-loader" role="status" aria-label="Загрузка сайта" hidden><svg class="loader-brain" viewBox="0 0 66 66" aria-hidden="true"><use href="#brain"/></svg></div>
 <script>
@@ -255,5 +258,83 @@ footer::before {
   setTimeout(reveal, 4500);
   window.addEventListener('pageshow', event => { if (event.persisted) reveal(); });
 })();
+</script><script>
+(() => {
+  const root = document.documentElement;
+  const blocks = [...document.querySelectorAll('main > section, footer')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let moving = false, releaseAt = 0, lastWheel = 0, total = 0, lastInput = 0;
+  const modalOpen = () => document.getElementById('atlas')?.shadowRoot?.querySelector('dialog[open]');
+  function moveTo(target) {
+    const start = scrollY;
+    const end = Math.max(0, Math.min(target, root.scrollHeight - innerHeight));
+    if (Math.abs(end - start) < 2) return;
+    moving = true;
+    root.classList.add('is-section-moving');
+    const duration = reduced.matches ? 0 : 1200;
+    const started = performance.now();
+    function step(now) {
+      const t = duration ? Math.min(1, (now - started) / duration) : 1;
+      const eased = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      scrollTo({top: start + (end - start) * eased, behavior: 'instant'});
+      if (t < 1) requestAnimationFrame(step);
+      else {
+        moving = false;
+        releaseAt = Math.max(performance.now() + 180, lastWheel + 220);
+        root.classList.remove('is-section-moving');
+      }
+    }
+    requestAnimationFrame(step);
+  }
+  function advance(direction) {
+    const y = scrollY;
+    let index = 0;
+    for (let i = 0; i < blocks.length; i++) {
+      if (blocks[i].offsetTop <= y + 3) index = i;
+    }
+    const current = blocks[index];
+    const top = current.offsetTop;
+    const bottom = top + current.offsetHeight - innerHeight;
+    // Long sections remain readable before continuing to the next screen.
+    if (direction > 0 && y < bottom - 4) return moveTo(Math.min(bottom, y + innerHeight * .8));
+    if (direction < 0 && y > top + 4) return moveTo(Math.max(top, y - innerHeight * .8));
+    const next = blocks[index + direction];
+    if (next) moveTo(direction < 0 ? Math.max(next.offsetTop, next.offsetTop + next.offsetHeight - innerHeight) : next.offsetTop);
+  }
+  addEventListener('wheel', event => {
+    if (event.ctrlKey || event.metaKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || modalOpen()) return;
+    if (!event.deltaY) return;
+    event.preventDefault();
+    const now = performance.now();
+    lastWheel = now;
+    if (moving || now < releaseAt) { total = 0; return; }
+    if (now - lastInput > 160 || Math.sign(total) !== Math.sign(event.deltaY)) total = 0;
+    lastInput = now;
+    total += event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+    if (Math.abs(total) >= 24) { const direction = Math.sign(total); total = 0; advance(direction); }
+  }, {passive: false});
+  addEventListener('keydown', event => {
+    if (modalOpen() || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    const target = event.composedPath()[0];
+    if (target?.matches?.('input,textarea,select,button,a,canvas,[contenteditable="true"]')) return;
+    const direction = event.key === 'PageDown' || (event.code === 'Space' && !event.shiftKey) ? 1 :
+      event.key === 'PageUp' || (event.code === 'Space' && event.shiftKey) ? -1 : 0;
+    if (!direction && event.key !== 'Home' && event.key !== 'End') return;
+    event.preventDefault();
+    if (moving) return;
+    if (direction) advance(direction);
+    else moveTo(event.key === 'Home' ? 0 : root.scrollHeight - innerHeight);
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
+    const id = link.getAttribute('href');
+    if (!id || id === '#') return;
+    const target = document.querySelector(id);
+    if (!target || moving) return;
+    event.preventDefault();
+    history.pushState(null, '', id);
+    moveTo(target.offsetTop);
+  }));
+})();
 </script></body></html>
+
 
