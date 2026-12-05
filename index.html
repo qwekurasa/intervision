@@ -19,6 +19,7 @@ button, summary { cursor: pointer; }
   min-height: max(480px, 38rem);
   overflow: hidden;
   isolation: isolate;
+  background: #fff;
 }
 .hero canvas, .mist { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mist {
@@ -37,6 +38,8 @@ button, summary { cursor: pointer; }
   justify-content: center;
   gap: 28px;
   padding: 48px var(--gutter);
+  transform: scale(.6);
+  transform-origin: center;
 }
 .brand {
   display: inline-flex;
@@ -60,9 +63,7 @@ button, summary { cursor: pointer; }
   line-height: 1.35;
   text-wrap: pretty;
 }
-.enter .mist { animation: appear 2.45s 1.65s both; }
-.enter .lock { animation: appear 1.55s 2.65s both; }
-.enter .intro { animation: appear 1.65s 3.25s both; }
+.enter .hero-copy { animation: appear 1.8s 4.8s both; }
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 
 .team {
@@ -182,12 +183,12 @@ footer::before {
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .enter .mist, .enter .lock, .enter .intro { animation: none; }
+  .enter .hero-copy { animation: none; }
 }
 </style><script src="./atlas.js?v=4" defer></script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="brain" viewBox="0 0 66 66"><g fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M25 4C18 4 11 11 10 18C2 24 1 36 7 44C8 55 18 63 26 62C32 59 32 48 28 40C24 31 16 28 15 21C13 15 18 8 24 6C30 3 33 8 30 14C25 23 25 26 32 33C40 41 41 47 37 56C34 64 42 63 47 60C55 55 59 50 59 43C66 35 65 23 58 17C56 10 49 4 40 4C34 5 35 12 38 17C43 25 52 27 57 20"/><path d="M7 44C12 38 20 38 25 43M10 19C9 26 14 29 18 32C24 37 20 40 16 40M32 34C38 38 39 29 46 27L53 24M40 47C42 41 50 45 58 38M38 57C42 48 52 49 57 46"/></g></symbol></svg>
 <main><section class="hero" id="start" aria-label="Знакомство с intervision"><canvas id="heroCanvas" aria-hidden="true"></canvas>
-<div class="mist" aria-hidden="true"></div>
+
 <div class="hero-copy"><div class="lock"><h1 class="brand"><svg aria-hidden="true"><use href="#brain"/></svg>intervision</h1></div>
 <div class="intro"><p>Intervision — онлайн-практика психологов и психиатров, где можно получить помощь при тревоге, панических атаках, депрессии и других психологических трудностях. Мы помогаем разобраться в том, что вас беспокоит, и найти специалиста, который поддержит вас на пути к улучшению самочувствия.</p></div></div>
 </section>
@@ -256,7 +257,7 @@ footer::before {
   };
 
   let w=1, h=1, dpr=1, age=0, previous=0, request=0;
-  let visible=true, hasFinished=false;
+  let visible=true;
   const duration=6000;
   const smooth = value => {
     const t=Math.max(0,Math.min(1,value));
@@ -265,65 +266,85 @@ footer::before {
   function render() {
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.fillStyle='#fff';
-    ctx.fillRect(0,0,canvas.width/dpr,canvas.height/dpr);
-    if (window.intervisionInkFrames) {
-      const t=reduced.matches?1:Math.min(age/duration,1);
-      const position=50*(1-Math.pow(1-t,1.45));
-      const first=Math.floor(position);
-      const transition=smooth((t-.35)/.56);
-      const mobile=w/h<.85;
-      const scale=mobile?Math.min(w/440,h/600):Math.min(h/407,w/620);
-      const center=w*(mobile ? .5 : .49-.28*transition);
-      const x=center-390*scale;
-      const y=mobile ? h*.46-414*scale : h-414*scale;
-      filmContext.setTransform(1,0,0,1,0,0);
-      filmContext.clearRect(0,0,film.width,film.height);
-      filmContext.setTransform(scale*dpr,0,0,scale*dpr,x*dpr,y*dpr);
-      function ink(index,alpha) {
-        const paths=decode(index);
-        filmContext.globalAlpha=alpha;
-        filmContext.fillStyle='#787878';
-        filmContext.fill(paths[0],'evenodd');
-        filmContext.fillStyle='#202020';
-        filmContext.fill(paths[1],'evenodd');
-      }
-      ink(first,1);
-      if (first < 50) ink(first+1,smooth((position-first-.68)/.32));
-      filmContext.globalAlpha=1;
-      const ripple=Math.sin(Math.PI*smooth((t-.37)/.53));
-      ctx.save();
-      if (ripple>.01) {
-        const slice=Math.max(2,Math.ceil(h*dpr/210));
-        if (waveLayer.width !== film.width || waveLayer.height !== film.height) {
-          waveLayer.width=film.width;
-          waveLayer.height=film.height;
-        }
-        waveContext.clearRect(0,0,film.width,film.height);
-        for (let py=0;py<film.height;py+=slice) {
-          const height=Math.min(slice,film.height-py);
-          const wave=Math.sin(py/film.height*10-t*18)*ripple*w*.012;
-          waveContext.drawImage(film,0,py,film.width,height,Math.round(wave*dpr),py,film.width,height);
-        }
-        ctx.filter='blur('+(ripple*2.7).toFixed(2)+'px)';
-        ctx.drawImage(waveLayer,0,0,w,h);
-      } else {
-        ctx.drawImage(film,0,0,w,h);
-      }
-      ctx.restore();
+    ctx.fillRect(0,0,w,h);
+    if (!window.intervisionInkFrames?.length) return;
+    const elapsed=reduced.matches?duration:age;
+    const transition=smooth((elapsed-2800)/3200);
+    // Ping-pong through the source contours: the ink keeps moving after the introduction.
+    const cycle=elapsed/120;
+    const position=reduced.matches?24:50-Math.abs(50-cycle%100);
+    const first=Math.floor(position);
+    const next=Math.min(first+1,50);
+    const blend=smooth(position-first);
+    const scale=Math.min(w/620,h/440);
+    const breath=reduced.matches?0:Math.sin(elapsed/2100)*.008*transition;
+    const x=w*.5-390*scale;
+    const y=h*1.08-414*scale;
+    filmContext.setTransform(1,0,0,1,0,0);
+    filmContext.clearRect(0,0,film.width,film.height);
+    filmContext.setTransform(scale*dpr,0,0,scale*dpr,x*dpr,y*dpr);
+    function ink(index,alpha) {
+      const paths=decode(index);
+      filmContext.globalAlpha=alpha;
+      filmContext.fillStyle='#787878';
+      filmContext.fill(paths[0],'evenodd');
+      filmContext.fillStyle='#202020';
+      filmContext.fill(paths[1],'evenodd');
     }
+    ink(first,(1-blend)*(1-transition*.82));
+    ink(next,blend*(1-transition*.82));
+    // The source is a profile. A frontal silhouette takes its place under the blur.
+    filmContext.save();
+    filmContext.translate(390,220);
+    filmContext.scale(1+breath,1+breath);
+    filmContext.translate(-390,-220);
+    filmContext.globalAlpha=transition;
+    filmContext.fillStyle='#202020';
+    filmContext.beginPath();
+    filmContext.moveTo(236,440);
+    filmContext.bezierCurveTo(238,337,276,298,338,281);
+    filmContext.bezierCurveTo(360,275,363,260,363,239);
+    filmContext.lineTo(417,239);
+    filmContext.bezierCurveTo(417,260,420,275,442,281);
+    filmContext.bezierCurveTo(504,298,542,337,544,440);
+    filmContext.closePath();
+    filmContext.fill();
+    filmContext.beginPath();
+    filmContext.ellipse(390,166,64,88,0,0,Math.PI*2);
+    filmContext.ellipse(326,171,9,22,-.1,0,Math.PI*2);
+    filmContext.ellipse(454,171,9,22,.1,0,Math.PI*2);
+    filmContext.fill();
+    filmContext.restore();
+    filmContext.globalAlpha=1;
+    // Continuous gentle displacement keeps the final background alive.
+    if (waveLayer.width !== film.width || waveLayer.height !== film.height) {
+      waveLayer.width=film.width;
+      waveLayer.height=film.height;
+    }
+    waveContext.clearRect(0,0,film.width,film.height);
+    const slice=Math.max(2,Math.ceil(h*dpr/120));
+    for(let py=0;py<film.height;py+=slice) {
+      const height=Math.min(slice,film.height-py);
+      const wave=reduced.matches?0:Math.sin(py/film.height*8+elapsed/1700)*transition*w*.007;
+      waveContext.drawImage(film,0,py,film.width,height,Math.round(wave*dpr),py,film.width,height);
+    }
+    ctx.save();
+    ctx.filter='blur('+(transition*Math.min(48,w*.065)).toFixed(2)+'px)';
+    ctx.globalAlpha=1-transition*.72;
+    ctx.drawImage(waveLayer,0,0,w,h);
+    ctx.restore();
   }
   function tick(now) {
     request=0;
-    if (!visible || document.hidden) {previous=0; return;}
-    if (previous) age+=Math.min(now-previous,80);
+    if (!visible || document.hidden) {previous=0;return;}
+    if (previous) age+=now-previous;
     previous=now;
     render();
-    hasFinished=age>=duration || reduced.matches;
-    if (!hasFinished) request=requestAnimationFrame(tick);
+    if (!reduced.matches) request=requestAnimationFrame(tick);
   }
   function resume() {
     previous=0;
-    if (!request && visible && !document.hidden && !hasFinished && window.intervisionInkFrames) request=requestAnimationFrame(tick);
+    if (!request && visible && !document.hidden && !reduced.matches && window.intervisionInkFrames) request=requestAnimationFrame(tick);
   }
   function resize() {
     w=Math.max(1,canvas.clientWidth);
@@ -339,7 +360,7 @@ footer::before {
     if (visible) resume();
   }).observe(canvas);
   document.addEventListener('visibilitychange',resume);
-  reduced.addEventListener('change',()=>{hasFinished=false;render();resume();});
+  reduced.addEventListener('change',()=>{render();resume();});
   resize(); resume();
 })();</script><script>document.querySelector('.hero').classList.add('enter');
 
