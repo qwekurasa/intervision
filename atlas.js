@@ -4,33 +4,18 @@ const host = document.getElementById("atlas");
 const shadow = host.attachShadow({mode:"open"});
 shadow.innerHTML = `
 <style>
-:host{display:block;padding:clamp(55px,9vh,104px) var(--gutter,24px);background:#f1f1f1;color:#141414;font:16px/1.35 Arial,sans-serif}
+:host{display:block;padding-inline:clamp(6px,2vw,32px);color:#141414;font:16px/1.35 Arial,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
-h2,h3,p{margin:0}
-h2{font-size:clamp(30px,3.1vw,59px);font-weight:400;letter-spacing:-.05em;text-align:center}
-.intro{text-align:center;color:#4b4b4b;margin:12px auto 27px;max-width:42ch;text-wrap:balance}
-.stage{position:relative;isolation:isolate;overflow:hidden;margin:auto;max-width:1300px;height:clamp(420px,68svh,770px);border:1px solid #404040;background:radial-gradient(ellipse at 60% 38%,#535353,transparent 68%),linear-gradient(154deg,#171717,#303030 58%,#0d0d0d)}
-canvas,.labels{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+h3,p{margin:0}
+.stage{position:relative;overflow:hidden;margin:auto;max-width:1300px;height:clamp(420px,68svh,770px)}
+canvas,.labels{position:absolute;inset:0;width:100%;height:100%}
+canvas{touch-action:pan-y}
 .labels{pointer-events:none}
-.graph-label{position:absolute;top:0;left:0;pointer-events:auto;max-width:min(185px,72%);border:1px solid #a8a8a8;background:#fafafa;color:#151515;border-radius:4px;padding:4px 8px;font:13px/1.18 Arial,sans-serif;text-align:left;overflow-wrap:anywhere;cursor:pointer}
-.graph-label:hover,.graph-label:focus-visible{background:#141414;color:#fff;border-color:#141414}
-button,select{font:inherit;color:inherit}
-button{cursor:pointer}
-button:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #141414;outline-offset:2px}
-.stage button:focus-visible,canvas:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.graph-label{position:absolute;top:0;left:0;pointer-events:auto;max-width:min(185px,42%);border:0;border-radius:3px;background:#fffffff5;color:#171717;padding:4px 6px;font:13px/1.2 Arial,sans-serif;text-align:left;overflow-wrap:anywhere}
+.graph-label:hover,.graph-label:focus-visible{background:#171717;color:#fff}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #141414;outline-offset:2px}
 canvas:focus-visible{outline-offset:-4px}
-.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:14px auto 0;max-width:1300px}
-.controls{display:flex;align-items:center;gap:6px}
-.controls button,select{min-height:40px;border:1px solid #d6d6d6;border-radius:5px;background:#fdfdfd;padding:0 10px}
-.controls button:hover,select:hover{background:#e9e9e9}
-#spin[aria-pressed=true]{background:#202020;color:#fff;border-color:#202020}
-#out,#in{min-width:40px}
-select{max-width:min(100%,420px);font-size:14px}
-.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;max-width:1300px;margin:24px auto 0;padding:0;list-style:none}
-.topics button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;height:100%;min-height:44px;padding:9px 12px;border:1px solid #bdbdbd;border-radius:5px;background:#fafafa;text-align:left;overflow-wrap:anywhere}
-.topics button:hover{background:#222;color:#fff;border-color:#222}
-.topics button span{flex:none}
-.caption{max-width:1300px;margin:10px auto 0;font-size:13px;color:#555}
 dialog{position:fixed;inset:0;margin:auto;width:min(520px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:clamp(54px,7vw,66px) clamp(24px,5vw,44px) clamp(25px,5vw,42px);overflow:auto;overscroll-behavior:contain;border:1px solid #bdbdbd;border-radius:8px;background:#fafafa;color:#141414;box-shadow:0 18px 80px #0006}
 dialog::backdrop{background:#111b}
 dialog[open]{animation:arrive 180ms ease-out}
@@ -40,26 +25,13 @@ dialog p{line-height:1.52;margin-bottom:18px}
 dialog a{color:inherit;text-underline-offset:.2em;font-size:14px}
 #close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:transparent;border-radius:5px;font-size:25px;line-height:1}
 #close:hover{background:#ededed}
-@media(max-width:600px){.stage{height:clamp(350px,55svh,540px)}.graph-label{font-size:12px;padding:4px 6px;max-width:145px}.controls button{font-size:13px}}
+@media(max-width:600px){.stage{height:clamp(470px,73svh,620px)}.graph-label{font-size:12px;padding:4px;max-width:min(145px,42%)}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
 </style>
-<h2 id="atlas-heading">Карта психических расстройств</h2>
-<p class="intro">Нажмите на название или точку, чтобы открыть описание. Перетаскивайте точки, чтобы двигать сеть.</p>
 <div class="stage">
- <canvas id="canvas" tabindex="0" aria-label="Интерактивная сеть. Используйте стрелки для поворота, плюс и минус для изменения масштаба."></canvas>
+ <canvas id="canvas" tabindex="0" aria-label="Интерактивная сеть. Стрелки поворачивают схему, плюс и минус меняют масштаб, пробел останавливает или запускает вращение."></canvas>
  <div class="labels"></div>
 </div>
-<div class="toolbar">
- <select id="topics" aria-label="Выбрать расстройство"><option value="">Выбрать расстройство</option></select>
- <div class="controls" aria-label="Управление картой">
-  <button id="spin" type="button" aria-pressed="true">Автовращение</button>
-  <button id="out" type="button" aria-label="Уменьшить">−</button>
-  <button id="in" type="button" aria-label="Увеличить">+</button>
-  <button id="reset" type="button">Сбросить вид</button>
- </div>
-</div>
-<ul class="topics" aria-label="Список психических расстройств"></ul>
-<p class="caption">Описания носят справочный характер.</p>
 <dialog id="details" aria-labelledby="disorder-title" aria-describedby="disorder-text">
   <button id="close" type="button" aria-label="Закрыть описание" autofocus>×</button>
   <h3 id="disorder-title"></h3><p id="disorder-text"></p><a id="disorder-source" target="_blank" rel="noopener"></a>
@@ -107,7 +79,7 @@ const sources = {
 const groups = [
   [
     "Тревожные расстройства",
-    "#ededed",
+    "#414141",
     220,
     [
       -143,
@@ -137,7 +109,7 @@ const groups = [
   ],
   [
     "Расстройства настроения",
-    "#cccccc",
+    "#656565",
     198,
     [
       115,
@@ -161,7 +133,7 @@ const groups = [
   ],
   [
     "Реакции на стресс",
-    "#e0e0e0",
+    "#505050",
     144,
     [
       169,
@@ -185,7 +157,7 @@ const groups = [
   ],
   [
     "Расстройства пищевого поведения",
-    "#bdbdbd",
+    "#737373",
     172,
     [
       83,
@@ -215,7 +187,7 @@ const groups = [
   ],
   [
     "Другие расстройства",
-    "#f5f5f5",
+    "#363636",
     150,
     [
       -188,
@@ -239,7 +211,7 @@ const groups = [
   ],
   [
     "Навязчивости и внимание",
-    "#d3d3d3",
+    "#5b5b5b",
     116,
     [
       -23,
@@ -264,12 +236,9 @@ const groups = [
 ].map(([name,color,count,center,labels]) => ({
  name,color,count,center,labels:labels.map(([short,title,description,source]) => ({short,title,description,source}))
 }));
-const topics = $("#topics");
-const topicList = $(".topics");
 const details = $("#details");
 const closeButton = $("#close");
 const canvas = $("#canvas");
-const spinButton = $("#spin");
 const ctx = canvas.getContext("2d");
 const labelLayer = $(".labels");
 let returnFocus = null;
@@ -301,7 +270,7 @@ details.addEventListener("click", event => {
 });
 details.addEventListener("close", () => {
  startedOnBackdrop = false;
- const target = returnFocus?.isConnected && !returnFocus.hidden ? returnFocus : topics;
+ const target = returnFocus?.isConnected ? returnFocus : canvas;
  target.focus({preventScroll:true});
  returnFocus = null;
 });
@@ -311,26 +280,6 @@ for(const button of document.querySelectorAll("[data-disorder]")){
  const disorder=disordersByName.get(button.dataset.disorder);
  if(disorder) button.addEventListener("click",()=>showDetails(disorder,button));
 }
-for(const [index,disorder] of disorders.entries()){
- const option=new Option(disorder.title,String(index));
- topics.add(option);
- const item = document.createElement("li");
- const button = document.createElement("button");
- const symbol = document.createElement("span");
- button.type = "button";
- button.textContent = disorder.title;
- button.setAttribute("aria-haspopup", "dialog");
- symbol.textContent = "+";
- symbol.setAttribute("aria-hidden", "true");
- button.append(symbol);
- button.addEventListener("click", () => showDetails(disorder, button));
- item.append(button);
- topicList.append(item);
-}
-topics.onchange=()=>{
- if(topics.value!=="") showDetails(disorders[Number(topics.value)],topics);
- topics.value="";
-};
 const nodes = [], edges = [];
 const edgeKeys = new Set();
 let seed = 42762;
@@ -399,7 +348,7 @@ for(const n of nodes.filter(node=>node.label)) {
 }
 const hubs=nodes.filter(n=>n.labelButton);
 const edgeGroups=[null,...groups].map(group=>({
- color:group?.color||"#bdbdbd",alpha:group ? .20 : .12,
+ color:group?.color||"#737373",alpha:group ? .19 : .10,
  links:edges.filter(({a,b})=>(a.g===b.g?a.g:null)===group)
 }));
 const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
@@ -415,10 +364,7 @@ function resize() {
  width=bounds.width;height=bounds.height;
  for(const hub of hubs) {
    const button=hub.labelButton;
-   const wasHidden=button.hidden;
-   button.hidden=false;
    hub.labelWidth=button.offsetWidth; hub.labelHeight=button.offsetHeight;
-   button.hidden=wasHidden;
  }
  if(!width||!height) return;
  dpr=Math.min(devicePixelRatio||1,2);
@@ -469,6 +415,68 @@ function project() {
  }
  screenOrder.sort((a,b)=>a.depth-b.depth);
 }
+function labelPosition(node, occupied) {
+ const w = node.labelWidth, h = node.labelHeight;
+ const gap = node.pr + 5;
+ const x = node.sx, y = node.sy;
+ const fits = (left, top) => left >= 0 && top >= 0 && left + w <= width && top + h <= height &&
+   !occupied.some(box => left < box.x + box.w + 3 && left + w + 3 > box.x &&
+     top < box.y + box.h + 2 && top + h + 2 > box.y);
+ const near = [
+   [x + gap, y - h / 2], [x - gap - w, y - h / 2],
+   [x - w / 2, y - gap - h], [x - w / 2, y + gap]
+ ].find(([left, top]) => fits(left, top));
+ if (near) return near;
+
+ // Place crowded labels in the closest free space between neighboring labels.
+ const nearestX = Math.max(0, Math.min(width - w, x - w / 2));
+ const nearestY = Math.max(0, Math.min(height - h, y - h / 2));
+ const columns = [nearestX, 0, width - w];
+ const rows = [nearestY, 0, height - h];
+ for (const box of occupied) {
+   columns.push(box.x - w - 4, box.x + box.w + 4);
+   rows.push(box.y - h - 3, box.y + box.h + 3);
+ }
+ let closest = null, bestDistance = Infinity;
+ for (const left of columns) {
+   for (const top of rows) {
+     const distance = (left + w / 2 - x) ** 2 + (top + h / 2 - y) ** 2;
+     if (distance >= bestDistance || !fits(left, top)) continue;
+     closest = [left, top];
+     bestDistance = distance;
+   }
+ }
+ return closest;
+}
+function layoutLabels() {
+ const positions = [];
+ for (const node of [...hubs].sort((a,b) => b.depth - a.depth)) {
+   const position = labelPosition(node, positions);
+   if (!position) return layoutLabelColumns();
+   const [x, y] = position;
+   positions.push({node, x, y, w:node.labelWidth, h:node.labelHeight});
+ }
+ return positions;
+}
+function layoutLabelColumns() {
+ const byX = [...hubs].sort((a,b) => a.sx - b.sx);
+ const mid = Math.ceil(byX.length / 2);
+ const columns = [byX.slice(0, mid), byX.slice(mid)];
+ return columns.flatMap((column, index) => {
+   const centerX = width * (index ? .75 : .25);
+   const gap = 4;
+   let nextY = 0;
+   let remaining = column.reduce((sum, node) => sum + node.labelHeight + gap, -gap);
+   return column.sort((a,b) => a.sy - b.sy).map(node => {
+     const w = node.labelWidth, h = node.labelHeight;
+     const x = Math.max(0, Math.min(width - w, centerX - w / 2));
+     const y = Math.max(nextY, Math.min(height - remaining, node.sy - h / 2));
+     nextY = y + h + gap;
+     remaining -= h + gap;
+     return {node, x, y, w, h};
+   });
+ });
+}
 function draw() {
  ctx.clearRect(0,0,width,height);
  ctx.lineWidth=.62;
@@ -486,34 +494,23 @@ function draw() {
    ctx.fillStyle=n.g.color;
    ctx.beginPath();ctx.arc(n.sx,n.sy,n.pr,0,tau);ctx.fill();
  }
- const occupied=[];
- for(const n of [...hubs].sort((a,b)=>b.depth-a.depth)) {
-   const button=n.labelButton;
-   // Keep focused or hovered labels visible.
-   const pinned=shadow.activeElement===button || button.matches(":hover");
-   const w=n.labelWidth,h=n.labelHeight;
-   const gap=n.pr+5;
-   const positions=[
-     {x:n.sx+gap,y:n.sy-h/2},
-     {x:n.sx-gap-w,y:n.sy-h/2},
-     {x:n.sx-w/2,y:n.sy-gap-h},
-     {x:n.sx-w/2,y:n.sy+gap}
-   ];
-   // Keep labels readable as hubs pass one another during rotation.
-   const place=positions.find(({x,y})=>
-     x>=0 && x+w<=width && y>=0 && y+h<=height &&
-     !occupied.some(box=>x<box.x+box.w+3&&x+w+3>box.x&&y<box.y+box.h+2&&y+h+2>box.y)
-   );
-   button.hidden=!pinned&&!place;
-   if(button.hidden) continue;
-   const {x,y}=place||positions[0];
-   const left=Math.max(0,Math.min(width-w,x)),top=Math.max(0,Math.min(height-h,y));
-   button.style.transform="translate("+left+"px,"+top+"px)";
-   occupied.push({x:left,y:top,w,h});
+ for (const {node, x, y, w, h} of layoutLabels()) {
+   node.labelButton.style.transform = "translate(" + x + "px," + y + "px)";
+
+   const edgeX = Math.max(x, Math.min(x + w, node.sx));
+   const edgeY = Math.max(y, Math.min(y + h, node.sy));
+   if (Math.hypot(edgeX - node.sx, edgeY - node.sy) <= node.pr + 7) continue;
+   ctx.globalAlpha = .45;
+   ctx.strokeStyle = node.g.color;
+   ctx.lineWidth = .7;
+   ctx.beginPath();
+   ctx.moveTo(node.sx, node.sy);
+   ctx.lineTo(edgeX, edgeY);
+   ctx.stroke();
  }
  const highlighted=drag?.node||hover;
  if(highlighted) {
-   ctx.globalAlpha=1;ctx.lineWidth=1.25;ctx.strokeStyle="#fff";
+   ctx.globalAlpha=1;ctx.lineWidth=1.25;ctx.strokeStyle="#141414";
    ctx.beginPath();ctx.arc(highlighted.sx,highlighted.sy,highlighted.pr+4,0,tau);ctx.stroke();
  }
  ctx.globalAlpha=1;
@@ -594,21 +591,15 @@ function release(event) {
 }
 for(const type of ["pointerup","pointercancel","lostpointercapture"]) canvas.addEventListener(type,release);
 canvas.addEventListener("pointerleave",()=>{if(!drag) hover=null;});
-function setAuto(value) {auto=value;spinButton.setAttribute("aria-pressed",String(auto));}
-setAuto(auto);
-reducedMotion.addEventListener("change",event=>{if(event.matches){setAuto(false);rotationRate=0;}});
-spinButton.onclick=()=>setAuto(!auto);
+reducedMotion.addEventListener("change", event => {
+ auto = !event.matches;
+ rotationRate = 0;
+});
 function changeZoom(factor) {if(!drag) zoom=Math.min(2.6,Math.max(.55,zoom*factor));}
-$("#in").onclick=()=>changeZoom(1.16);
-$("#out").onclick=()=>changeZoom(1/1.16);
-$("#reset").onclick=()=>{
- if(drag) return;
- yaw=initialYaw;rotationRate=0;zoom=1;hover=null;activeFrames=0;offsetX=offsetY=offsetZ=0;
- for(const n of nodes) {n.x=n.ox;n.y=n.oy;n.z=n.oz;n.vx=n.vy=n.vz=0;}
-};
 canvas.addEventListener("keydown",event=>{
  if(event.key==="+"||event.key==="=") changeZoom(1.16);
  else if(event.key==="-") changeZoom(1/1.16);
+ else if(event.key===" ") { auto=!auto; rotationRate=0; }
  else if((event.key==="ArrowLeft"||event.key==="ArrowRight")&&!drag) yaw+=(event.key==="ArrowLeft"?-.14:.14);
  else return;
  event.preventDefault();
