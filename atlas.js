@@ -2,7 +2,7 @@
 "use strict";
 const host = document.getElementById("atlas");
 const shadow = host.attachShadow({mode:"open"});
-shadow.innerHTML = "<style>\n:host{display:block;padding:clamp(55px,9vh,104px) var(--gutter,24px);background:#f6f6f6;color:#141414;font:16px/1.35 Arial,sans-serif}\n*,*::before,*::after{box-sizing:border-box}\nh2,h3,p{margin:0}\nh2{font-size:clamp(30px,3.1vw,59px);font-weight:400;letter-spacing:-.05em;text-align:center}\n.intro{text-align:center;color:#4b4b4b;margin:12px auto 27px;max-width:42ch;text-wrap:balance}\n.stage{position:relative;isolation:isolate;overflow:hidden;margin:auto;max-width:1300px;height:clamp(420px,68svh,770px);border:1px solid #ddd;background:radial-gradient(ellipse at 46% 50%,#fafafa 5%,#ededed 76%,#e5e5e5)}\ncanvas,.labels{position:absolute;inset:0;width:100%;height:100%;touch-action:none}\n.labels{pointer-events:none}\n.graph-label{position:absolute;top:0;left:0;pointer-events:auto;touch-action:none;white-space:nowrap;border:1px solid #dedede;background:#fafafaf2;color:#151515;border-radius:99px;padding:3px 8px;font:13px/1.2 Arial,sans-serif;cursor:grab}\n.graph-label:hover{background:#141414;color:#fff;border-color:#141414}\nbutton,select{font:inherit;color:inherit}\nbutton{cursor:pointer}\nbutton:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #141414;outline-offset:2px}\ncanvas:focus-visible{outline-offset:-3px}\n.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:14px auto 0;max-width:1300px}\n.controls{display:flex;align-items:center;gap:6px}\n.controls button,select{min-height:40px;border:1px solid #d6d6d6;border-radius:5px;background:#fdfdfd;padding:0 10px}\n.controls button:hover,select:hover{background:#e9e9e9}\n#spin[aria-pressed=true]{background:#202020;color:#fff;border-color:#202020}\n#out,#in{min-width:40px}\nselect{max-width:min(100%,420px);font-size:14px}\n.caption{max-width:1300px;margin:10px auto 0;font-size:13px;color:#555}\ndialog{position:absolute;inset:0;margin:auto;width:min(480px,calc(100% - 24px));max-height:calc(100% - 24px);padding:clamp(22px,4vw,44px);border:1px solid #d5d5d5;border-radius:8px;background:#fdfdfdfc;color:#141414;box-shadow:0 18px 80px #0002}\ndialog[open]{animation:arrive 180ms ease-out}\n@keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}\ndialog h3{font-size:clamp(25px,3.3vw,37px);line-height:1.04;font-weight:400;letter-spacing:-.037em;margin:0 20px 14px 0}\ndialog p{line-height:1.52;margin-bottom:18px}\ndialog a{color:inherit;text-underline-offset:.2em;font-size:14px}\n#close{position:absolute;top:8px;right:8px;width:35px;height:35px;border:0;background:transparent;border-radius:5px;font-size:25px;line-height:1}\n#close:hover{background:#ededed}\n@media(max-width:600px){.stage{height:clamp(350px,55svh,540px)}.graph-label{font-size:11px;padding:3px 5px}.controls button{font-size:13px}}\n@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}\n</style>\n<h2 id=\"atlas-heading\">Карта психических расстройств</h2>\n<p class=\"intro\">Нажмите на название или точку, чтобы прочитать описание. Потяните за узел, чтобы привести сеть в движение.</p>\n<div class=\"stage\">\n <canvas id=\"canvas\" tabindex=\"0\" aria-label=\"Интерактивная сеть. Используйте стрелки для поворота, плюс и минус для изменения масштаба.\"></canvas>\n <div class=\"labels\"></div>\n <dialog id=\"details\" aria-labelledby=\"disorder-title\" aria-describedby=\"disorder-text\">\n  <button id=\"close\" type=\"button\" aria-label=\"Закрыть описание\">×</button>\n  <h3 id=\"disorder-title\"></h3><p id=\"disorder-text\"></p><a id=\"disorder-source\" target=\"_blank\" rel=\"noopener\"></a>\n </dialog>\n</div>\n<div class=\"toolbar\">\n <select id=\"topics\" aria-label=\"Выбрать расстройство\"><option value=\"\">Выбрать расстройство</option></select>\n <div class=\"controls\" aria-label=\"Управление картой\">\n  <button id=\"spin\" type=\"button\" aria-pressed=\"true\">Автовращение</button>\n  <button id=\"out\" type=\"button\" aria-label=\"Уменьшить\">−</button>\n  <button id=\"in\" type=\"button\" aria-label=\"Увеличить\">+</button>\n  <button id=\"reset\" type=\"button\">Сбросить вид</button>\n </div>\n</div>\n<p class=\"caption\">Линии служат для анимации. Описания носят справочный характер.</p>";
+shadow.innerHTML = "<style>\n:host{display:block;padding:clamp(55px,9vh,104px) var(--gutter,24px);background:#ededed;color:#141414;font:16px/1.35 Arial,sans-serif}\n*,*::before,*::after{box-sizing:border-box}\nh2,h3,p{margin:0}\nh2{font-size:clamp(30px,3.1vw,59px);font-weight:400;letter-spacing:-.05em;text-align:center}\n.intro{text-align:center;color:#4b4b4b;margin:12px auto 27px;max-width:42ch;text-wrap:balance}\n.stage{position:relative;isolation:isolate;overflow:hidden;margin:auto;max-width:1300px;height:clamp(420px,68svh,770px);border:1px solid #bdbdbd;background:radial-gradient(ellipse at 64% 34%,#fff9,transparent 60%),radial-gradient(ellipse at 28% 70%,#fff6,transparent 52%),linear-gradient(154deg,#a4a4a4,#cecece 58%,#f6f6f6 98%)}\ncanvas,.labels{position:absolute;inset:0;width:100%;height:100%;touch-action:none}\n.labels{pointer-events:none}\n.graph-label{position:absolute;top:0;left:0;pointer-events:auto;max-width:min(185px,72%);border:1px solid #a8a8a8;background:#fafafa;color:#151515;border-radius:4px;padding:4px 8px;font:13px/1.18 Arial,sans-serif;text-align:left;overflow-wrap:anywhere;cursor:pointer}\n.graph-label:hover,.graph-label:focus-visible{background:#141414;color:#fff;border-color:#141414}\nbutton,select{font:inherit;color:inherit}\nbutton{cursor:pointer}\nbutton:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #141414;outline-offset:2px}\ncanvas:focus-visible{outline-offset:-3px}\n.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:14px auto 0;max-width:1300px}\n.controls{display:flex;align-items:center;gap:6px}\n.controls button,select{min-height:40px;border:1px solid #d6d6d6;border-radius:5px;background:#fdfdfd;padding:0 10px}\n.controls button:hover,select:hover{background:#e9e9e9}\n#spin[aria-pressed=true]{background:#202020;color:#fff;border-color:#202020}\n#out,#in{min-width:40px}\nselect{max-width:min(100%,420px);font-size:14px}\n.caption{max-width:1300px;margin:10px auto 0;font-size:13px;color:#555}\ndialog{position:fixed;inset:0;margin:auto;width:min(520px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:clamp(24px,5vw,46px);border:1px solid #bdbdbd;border-radius:5px;background:#fafafa;color:#141414;box-shadow:0 18px 80px #0004}\ndialog::backdrop{background:#1116}\ndialog[open]{animation:arrive 180ms ease-out}\n@keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}\ndialog h3{font-size:clamp(25px,3.3vw,37px);line-height:1.04;font-weight:400;letter-spacing:-.037em;margin:0 20px 14px 0}\ndialog p{line-height:1.52;margin-bottom:18px}\ndialog a{color:inherit;text-underline-offset:.2em;font-size:14px}\n#close{position:absolute;top:8px;right:8px;width:35px;height:35px;border:0;background:transparent;border-radius:5px;font-size:25px;line-height:1}\n#close:hover{background:#ededed}\n@media(max-width:600px){.stage{height:clamp(350px,55svh,540px)}.graph-label{font-size:12px;padding:4px 6px;max-width:145px}.controls button{font-size:13px}}\n@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}\n</style>\n<h2 id=\"atlas-heading\">Карта психических расстройств</h2>\n<p class=\"intro\">Нажмите на название или точку, чтобы прочитать описание. Перетаскивайте точки, чтобы двигать сеть.</p>\n<div class=\"stage\">\n <canvas id=\"canvas\" tabindex=\"0\" aria-label=\"Интерактивная сеть. Используйте стрелки для поворота, плюс и минус для изменения масштаба.\"></canvas>\n <div class=\"labels\"></div>\n <dialog id=\"details\" aria-labelledby=\"disorder-title\" aria-describedby=\"disorder-text\">\n  <button id=\"close\" type=\"button\" aria-label=\"Закрыть описание\">×</button>\n  <h3 id=\"disorder-title\"></h3><p id=\"disorder-text\"></p><a id=\"disorder-source\" target=\"_blank\" rel=\"noopener\"></a>\n </dialog>\n</div>\n<div class=\"toolbar\">\n <select id=\"topics\" aria-label=\"Выбрать расстройство\"><option value=\"\">Выбрать расстройство</option></select>\n <div class=\"controls\" aria-label=\"Управление картой\">\n  <button id=\"spin\" type=\"button\" aria-pressed=\"true\">Автовращение</button>\n  <button id=\"out\" type=\"button\" aria-label=\"Уменьшить\">−</button>\n  <button id=\"in\" type=\"button\" aria-label=\"Увеличить\">+</button>\n  <button id=\"reset\" type=\"button\">Сбросить вид</button>\n </div>\n</div>\n<p class=\"caption\">Описания носят справочный характер.</p>";
 const $ = selector => shadow.querySelector(selector);
 const sources = {
   "anxiety": [
@@ -218,19 +218,19 @@ function showDetails(disorder, trigger) {
  const source=$("#disorder-source");
  source.textContent="Источник · "+name;
  source.href=href;
- if(!details.open) details.show();
+ if(!details.open) details.showModal();
  closeButton.focus({preventScroll:true});
 }
-function closeDetails() {
- if(!details.open) return;
- details.close();
+closeButton.addEventListener("click",()=>details.close());
+details.addEventListener("close",()=>{
  (returnFocus?.isConnected && !returnFocus.hidden ? returnFocus : topics).focus({preventScroll:true});
-}
-closeButton.onclick=closeDetails;
-details.addEventListener("keydown",event=>{
- if(event.key==="Escape") {event.preventDefault();closeDetails();}
 });
 const disorders=groups.flatMap(g=>g.labels);
+const disordersByName=new Map(disorders.map(disorder=>[disorder.short,disorder]));
+for(const button of document.querySelectorAll("[data-disorder]")){
+ const disorder=disordersByName.get(button.dataset.disorder);
+ if(disorder) button.addEventListener("click",()=>showDetails(disorder,button));
+}
 for(const [index,disorder] of disorders.entries()){
  const option=new Option(disorder.title,String(index));
  topics.add(option);
@@ -297,12 +297,11 @@ for (let i=0;i<groups.length;i++) {
 for (const e of edges) e.weight=(e.a.g===e.b.g ? .29 : .16) / Math.sqrt(e.a.degree*e.b.degree);
 for(const n of nodes.filter(node=>node.label)) {
  const label=document.createElement("button");
- label.type="button";label.className="graph-label";label.textContent=n.label.short;
- label.setAttribute("aria-label",n.label.title);
- label.addEventListener("pointerdown",event=>beginDrag(event,n));
- label.addEventListener("click",event=>{
-   if(event.detail===0) showDetails(n.disorder,label);
- });
+ label.type="button";
+ label.className="graph-label";
+ label.textContent=n.label.title;
+ label.setAttribute("aria-haspopup","dialog");
+ label.addEventListener("click",()=>showDetails(n.disorder,label));
  labelLayer.append(label);
  n.labelButton=label;
 }
@@ -398,8 +397,8 @@ function draw() {
  const occupied=[];
  for(const n of [...hubs].sort((a,b)=>b.depth-a.depth)) {
    const button=n.labelButton;
-   // Keep a focused or captured label stable in the tab order.
-   const pinned=shadow.activeElement===button || drag?.node===n;
+   // Keep focused or hovered labels visible.
+   const pinned=shadow.activeElement===button || button.matches(":hover");
    const w=n.labelWidth,h=n.labelHeight;
    const gap=n.pr+5;
    const positions=[
@@ -462,11 +461,11 @@ function hit(p) {
  }
  return best;
 }
-function beginDrag(event, explicitNode) {
+function beginDrag(event) {
  if(drag||event.button!==0) return;
  project();
- const p=point(event),node=explicitNode||hit(p);
- drag={id:event.pointerId,node,start:p,yaw,depth:node?.depth,dx:node?node.sx-p.x:0,dy:node?node.sy-p.y:0,moved:false,trigger:explicitNode?.labelButton||canvas};
+ const p=point(event),node=hit(p);
+ drag={id:event.pointerId,node,start:p,yaw,depth:node?.depth,dx:node?node.sx-p.x:0,dy:node?node.sy-p.y:0,moved:false};
  hover=null;
  canvas.setPointerCapture(event.pointerId);
  canvas.style.cursor="grabbing";
@@ -497,7 +496,7 @@ canvas.addEventListener("pointermove",event=>{
 function release(event) {
  if(drag?.id!==event.pointerId) return;
  if(drag.node && drag.moved) activeFrames=420;
- if(event.type==="pointerup" && drag.node && !drag.moved) showDetails(drag.node.disorder,drag.trigger);
+ if(event.type==="pointerup" && drag.node && !drag.moved) showDetails(drag.node.disorder,canvas);
  drag=null;hover=null;targetX=targetY=targetZ=0;
  canvas.style.cursor="";
 }
