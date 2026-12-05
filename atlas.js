@@ -26,7 +26,8 @@ dialog :focus-visible{outline-color:#d6d6d6}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){dialog{background:rgba(28,28,28,.94)}}
 dialog[open]{animation:arrive 180ms ease-out}
 @keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-.detail-scroll{height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d6d6d65 transparent;padding:54px 51px 48px}
+.detail-scroll::-webkit-scrollbar{display:none;width:0;height:0}
+.detail-scroll{height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;padding:54px 51px 48px}
 dialog h3{font:400 15px/1.3 Arial,sans-serif;letter-spacing:0;margin:0 0 12px;overflow-wrap:anywhere}
 dialog p,dialog li{font:400 12px/1.42 Arial,sans-serif;color:#d6d6d6}
 #disorder-text{margin:0}
