@@ -276,7 +276,7 @@ footer::before {
     const first=Math.floor(position);
     const next=Math.min(first+1,50);
     const blend=smooth(position-first);
-    const scale=Math.min(w/620,h/440);
+    const scale=w/h<.85?h/440:Math.min(w/620,h/440);
     const breath=reduced.matches?0:Math.sin(elapsed/2100)*.008*transition;
     const x=w*.5-390*scale;
     const y=h*1.08-414*scale;
