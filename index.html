@@ -203,7 +203,7 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
  .hero{height:auto;min-height:420px}.hero-copy{min-height:420px;padding-block:35px}
  .specialists{padding-block:40px}.therapy-cases{padding-top:40px}.field-footer{padding-top:27px}
 }
-</style><link rel="stylesheet" href="./practice.css?v=editorial-grid"><script src="./atlas.js?v=opening" defer></script><script src="./practice.js?v=compact" defer></script><script src="./case-flower.js" defer></script></head><body>
+</style><link rel="stylesheet" href="./practice.css?v=visit-map"><script src="./atlas.js?v=opening" defer></script><script src="./practice.js?v=visit-map" defer></script><script src="./case-flower.js" defer></script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="brain" viewBox="0 0 66 66"><g fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M25 4C18 4 11 11 10 18C2 24 1 36 7 44C8 55 18 63 26 62C32 59 32 48 28 40C24 31 16 28 15 21C13 15 18 8 24 6C30 3 33 8 30 14C25 23 25 26 32 33C40 41 41 47 37 56C34 64 42 63 47 60C55 55 59 50 59 43C66 35 65 23 58 17C56 10 49 4 40 4C34 5 35 12 38 17C43 25 52 27 57 20"/><path d="M7 44C12 38 20 38 25 43M10 19C9 26 14 29 18 32C24 37 20 40 16 40M32 34C38 38 39 29 46 27L53 24M40 47C42 41 50 45 58 38M38 57C42 48 52 49 57 46"/></g></symbol></svg>
 <main><section class="hero" id="start" aria-label="Знакомство с intervision"><img id="heroPhoto" class="hero-photo" src="./assets/hero-session.webp" alt="" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async">
 
@@ -375,33 +375,39 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
         <p class="landing-info-note" data-reveal>На первой встрече можно задать вопросы о работе специалиста и обсудить, какая поддержка вам нужна.</p>
       </div>
     </div>
-    <div class="visit-steps">
-      <details name="first-visit-steps">
-        <summary><span class="visit-label">Начало</span><span>Знакомимся</span></summary>
-        <div class="visit-panel">
+    <div class="visit-flow" data-step="0">
+      <div class="visit-map" role="tablist" aria-label="Этапы первой встречи">
+        <svg class="visit-curve" viewBox="0 0 700 260" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 204C61 212 84 177 126 166C214 143 242 72 350 72C459 72 492 150 574 150C630 150 666 126 700 105"/>
+          <path class="visit-route-segment" d="M0 204C61 212 84 177 126 166" pathLength="1"/>
+          <path class="visit-route-segment" d="M126 166C214 143 242 72 350 72" pathLength="1"/>
+          <path class="visit-route-segment" d="M350 72C459 72 492 150 574 150" pathLength="1"/>
+        </svg>
+        <button class="visit-node visit-node-one" type="button" id="visit-tab-start" role="tab" aria-selected="true" aria-controls="visit-panel-start">
+          <span class="visit-dot" aria-hidden="true"></span><span>Знакомство</span>
+        </button>
+        <button class="visit-node visit-node-two" type="button" id="visit-tab-talk" role="tab" aria-selected="false" aria-controls="visit-panel-talk" tabindex="-1">
+          <span class="visit-dot" aria-hidden="true"></span><span>Разговор</span>
+        </button>
+        <button class="visit-node visit-node-three" type="button" id="visit-tab-next" role="tab" aria-selected="false" aria-controls="visit-panel-next" tabindex="-1">
+          <span class="visit-dot" aria-hidden="true"></span><span>Следующий шаг</span>
+        </button>
+      </div>
+      <div class="visit-explainer">
+        <div class="visit-panel" id="visit-panel-start" role="tabpanel" aria-labelledby="visit-tab-start" tabindex="0">
+          <h3>Знакомимся.</h3>
           <p>Специалист расскажет, как работает, и спросит, что привело вас на встречу. Можно рассказать столько, сколько вам комфортно.</p>
         </div>
-      </details>
-      <details name="first-visit-steps" open>
-        <summary><span class="visit-label">Разговор</span><span>Обсуждаем, что важно сейчас</span></summary>
-        <div class="visit-panel">
-          <aside class="visit-format">
-            <svg viewBox="0 0 66 66" aria-hidden="true"><use href="#brain"/></svg>
-            <span>Формат встречи <strong>Онлайн</strong></span>
-          </aside>
-          <div class="visit-panel-copy">
-            <strong>В своём темпе.</strong>
-            <p>Вместе разбираетесь, что вызывает трудности и каких изменений вам хотелось бы. Можно задать вопросы о подходе и формате консультаций.</p>
-          </div>
-          <a class="landing-book-link" href="#team">Выбрать специалиста</a>
+        <div class="visit-panel" id="visit-panel-talk" role="tabpanel" aria-labelledby="visit-tab-talk" tabindex="0" hidden>
+          <h3>Говорим о важном.</h3>
+          <p>Вместе разбираетесь, что вызывает трудности и каких изменений вам хотелось бы. Можно задать вопросы о подходе и формате консультаций.</p>
         </div>
-      </details>
-      <details name="first-visit-steps">
-        <summary><span class="visit-label">Итог</span><span>Решаем, как двигаться дальше</span></summary>
-        <div class="visit-panel">
-          <p>В конце обсуждаете возможные следующие шаги и решаете, хотите ли продолжить работу с этим специалистом.</p>
+        <div class="visit-panel" id="visit-panel-next" role="tabpanel" aria-labelledby="visit-tab-next" tabindex="0" hidden>
+          <h3>Намечаем следующий шаг.</h3>
+          <p>В конце обсуждаете, что можно сделать дальше, и решаете, хотите ли продолжить работу с этим специалистом.</p>
         </div>
-      </details>
+        <a class="landing-book-link" href="#team">Выбрать специалиста</a>
+      </div>
     </div>
   </div>
 </section>

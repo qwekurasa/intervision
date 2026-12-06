@@ -16,6 +16,47 @@
     }
   }
 
+  const visitFlow = document.querySelector('.visit-flow');
+  if (visitFlow) {
+    const tabs = [...visitFlow.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+    const activate = index => {
+      tabs.forEach((tab, position) => {
+        const selected = index === position;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[position].hidden = !selected;
+      });
+      visitFlow.dataset.step = index;
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(index));
+      tab.addEventListener('keydown', event => {
+        const destinations = {
+          ArrowRight: (index + 1) % tabs.length,
+          ArrowLeft: (index + tabs.length - 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        };
+        if (!Object.hasOwn(destinations, event.key)) return;
+        event.preventDefault();
+        const next = destinations[event.key];
+        activate(next);
+        tabs[next].focus();
+      });
+    });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        visitFlow.classList.add('visit-map-seen');
+        observer.disconnect();
+      }, { threshold: .22 });
+      observer.observe(visitFlow);
+    } else {
+      visitFlow.classList.add('visit-map-seen');
+    }
+  }
+
   // Keep a single interpolation running as new wheel steps extend its destination.
   let wheelFrame = 0;
   let wheelTarget = 0;

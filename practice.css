@@ -178,7 +178,7 @@ html { scroll-padding-top: 20px; }
   text-decoration: underline;
   text-underline-offset: .24em;
 }
-.hero-nav-book span, .visit-steps summary::after {
+.hero-nav-book span {
   width: 9px;
   height: 9px;
   border-top: 1px solid currentColor;
@@ -288,61 +288,116 @@ html { scroll-padding-top: 20px; }
   opacity: .68;
 }
 
-.visit-steps { margin-top: clamp(36px, 5vw, 72px); }
-.visit-steps details { border-top: 1px solid #353535; }
-.visit-steps details:last-child { border-bottom: 1px solid #353535; }
-.visit-steps details[open] {
-  margin-block: 4px;
-  border: 1px solid #3c3c3c;
-  border-radius: var(--frame-radius);
+.visit-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 295px;
+  margin-top: clamp(32px, 5vw, 72px);
+  border-block: 1px solid #383838;
+}
+.visit-map {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 250px;
+  overflow: hidden;
   background: #000;
 }
-.visit-steps summary, .visit-panel {
-  display: grid;
-  grid-template-columns: var(--editorial-side) minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: var(--editorial-gap);
-  padding-inline: clamp(10px, 2.1vw, 30px);
-}
-.visit-steps summary {
-  min-height: 64px;
-  padding-block: 12px;
-  list-style: none;
-  font-size: clamp(16px, 2.2vw, 30px);
-  line-height: 1.05;
-  letter-spacing: -.04em;
-}
-.visit-steps summary::-webkit-details-marker { display: none; }
-.visit-label { color: #aaa; font-size: 12px; letter-spacing: 0; }
-.visit-steps summary::after {
+.visit-map::before {
   content: '';
-  color: #bbb;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle, #ddd 1px, transparent 1.4px) center / 11px 11px;
+  mask-image: radial-gradient(ellipse at 47% 54%, #000 4%, transparent 74%);
+  opacity: .20;
+  pointer-events: none;
 }
-.visit-steps details[open] summary::after { transform: rotate(90deg); }
-.visit-panel { padding-block: 9px 27px; align-items: end; }
-.visit-panel > p, .visit-panel-copy { grid-column: 2; }
-.visit-panel p { max-width: 520px; color: #b7b7b7; font-size: 13px; line-height: 1.55; }
-.visit-panel-copy strong { display: block; margin-bottom: 8px; font-size: clamp(27px, 3.5vw, 52px); font-weight: 400; line-height: 1; letter-spacing: -.06em; }
-.visit-format {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: fit-content;
-  max-width: 100%;
-  padding: 14px;
-  border: 1px solid #414141;
+.visit-curve {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #414141;
+  stroke-width: 1.15;
+  pointer-events: none;
+}
+.visit-route-segment {
+  stroke: #eee;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: .9;
+}
+.visit-route-segment:nth-child(2),
+.visit-flow:is([data-step="1"], [data-step="2"]) .visit-route-segment:nth-child(3),
+.visit-flow[data-step="2"] .visit-route-segment:nth-child(4) { stroke-dashoffset: 0; }
+.visit-node {
+  position: absolute;
+  top: var(--node-y);
+  left: var(--node-x);
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 7px;
+  min-height: 48px;
+  padding: 8px 7px 4px;
+  border: 0;
   border-radius: var(--frame-radius);
-  color: #bcbcbc;
-  font-size: 11px;
+  background: transparent;
+  color: #b6b6b6;
+  font: inherit;
+  font-size: clamp(11px, 1.2vw, 14px);
+  white-space: nowrap;
+  transform: translate(-50%, -17px);
 }
-.visit-format svg { width: 23px; height: 23px; color: #eee; flex: none; }
-.visit-format strong { display: block; margin-top: 3px; color: #eee; font-size: 14px; font-weight: 400; }
+.visit-node-one { --node-x: 18%; --node-y: 63.85%; }
+.visit-node-two { --node-x: 50%; --node-y: 27.7%; }
+.visit-node-three { --node-x: 82%; --node-y: 57.7%; }
+.visit-node[aria-selected="true"], .visit-node:hover { color: #fff; }
+.visit-node > span:last-child { padding: 3px 6px; border-radius: 999px; background: #000; }
+.visit-dot {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #a2a2a2;
+  border-radius: 50%;
+  background: #000;
+}
+.visit-node[aria-selected="true"] .visit-dot {
+  border-color: #fff;
+  background: #fff;
+  box-shadow: 0 0 0 5px #fff3, 0 0 20px #fff7;
+}
+.visit-explainer {
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+  gap: 20px;
+  min-width: 0;
+  padding: clamp(22px, 3.2vw, 42px);
+  border-left: 1px solid #383838;
+}
+.visit-panel h3 {
+  margin-bottom: 12px;
+  font-size: clamp(28px, 3.7vw, 52px);
+  line-height: 1;
+  letter-spacing: -.055em;
+  font-weight: 400;
+}
+.visit-panel p { max-width: 380px; color: #b7b7b7; font-size: 14px; line-height: 1.55; }
 .landing-book-link { gap: 8px; background: #000; }
-.visit-panel .landing-book-link { background: #eee; color: #111; }
+.visit-explainer .landing-book-link { background: #eee; color: #111; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .visit-steps summary::after { transition: transform .22s ease; }
-  .visit-steps details[open] .visit-panel { animation: text-appear .26s ease both; }
+  .visit-flow:not(.visit-map-seen) .visit-route-segment { stroke-dashoffset: 1; }
+  .visit-route-segment { transition: stroke-dashoffset .65s cubic-bezier(.22,1,.36,1); }
+  .visit-dot, .visit-node { transition: background-color .25s, box-shadow .25s, color .25s; }
+  .visit-panel:not([hidden]) { animation: visit-copy-in .35s ease both; }
+  @keyframes visit-copy-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
 }
 @media (max-width: 650px) {
   .hero-nav {
@@ -361,9 +416,9 @@ html { scroll-padding-top: 20px; }
   .topics-intro .landing-book-link { grid-row: 4; }
   .topics-team { flex-wrap: wrap; gap: 10px; }
   .topic-tile { min-height: 240px; }
-  .visit-steps summary { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; min-height: 60px; }
-  .visit-label { grid-column: 1 / -1; }
-  .visit-panel { grid-template-columns: 1fr; gap: 16px; }
-  .visit-panel > p, .visit-panel-copy { grid-column: 1; }
-  .visit-panel .landing-book-link { justify-self: start; }
+  .visit-flow { grid-template-columns: 1fr; }
+  .visit-map { min-height: 190px; }
+  .visit-explainer { min-height: 210px; padding-inline: 8px; border-left: 0; border-top: 1px solid #383838; }
+  .visit-node { font-size: 10px; padding-inline: 2px; }
+  .visit-node > span:last-child { padding-inline: 3px; }
 }
