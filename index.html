@@ -113,7 +113,7 @@ button, summary { cursor: pointer; }
 .cases-caption>p{max-width:650px}
 .cases-caption>span{display:block;margin-top:5px}
 .cases-caption nav{display:flex;gap:16px;margin-top:10px;font-size:10px}
-.field-footer{position:relative;isolation:isolate;min-height:100svh;display:grid;align-content:end;background:#000;color:#ddd;padding:0 var(--gutter) clamp(70px,17svh,185px);overflow:hidden}
+.field-footer{position:relative;isolation:isolate;min-height:75svh;display:grid;align-content:end;background:#000;color:#ddd;padding:0 var(--gutter) clamp(70px,17svh,185px);overflow:hidden}
 .footer-landscape{position:absolute;z-index:-2;bottom:0;left:0;width:100%;height:auto;min-height:56svh;object-fit:cover;object-position:center bottom;pointer-events:none}
 .field-footer::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(to bottom,#000 0%,#000 26%,transparent 65%);pointer-events:none}
 .footer-content{display:flex;align-items:start;justify-content:space-between;gap:55px;width:100%;max-width:1800px;margin:auto}
@@ -150,9 +150,9 @@ button, summary { cursor: pointer; }
 
 .specialist-profile>img{background:#000}
 .case-face{display:block;width:92px;height:118px;background:currentColor;-webkit-mask-image:var(--face);mask-image:var(--face);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
-.field-footer{display:flex;flex-direction:column;justify-content:space-between;align-content:normal;padding-top:clamp(54px,7svh,86px)}
-.field-footer .footer-content{margin:clamp(70px,13svh,155px) auto 0}
-@media(max-width:650px){.case-face{width:62px;height:90px}.field-footer{padding-top:48px}.field-footer .footer-content{margin-top:100px}}
+.field-footer{display:flex;flex-direction:column;justify-content:space-between;align-content:normal;padding-top:clamp(40.5px,5.25svh,64.5px)}
+.field-footer .footer-content{margin:clamp(52.5px,9.75svh,116.25px) auto 0}
+@media(max-width:650px){.case-face{width:62px;height:90px}.field-footer{padding-top:36px}.field-footer .footer-content{margin-top:75px}}
 .case-art .case-face-svg{display:block;width:92px;height:118px;flex-shrink:0}@media(max-width:600px){.case-art .case-face-svg{width:62px;height:90px}}
 /* Fluid layout and touch interaction */
 :root{--gutter:max(clamp(20px,3.8vw,78px),env(safe-area-inset-left),env(safe-area-inset-right))}
@@ -187,8 +187,8 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
  .case-result{clear:both;margin-top:18px}.case-inner ul{padding-left:19px}.case-inner li{margin-bottom:5px}
  .cases-caption{font-size:12px;line-height:1.5}.cases-caption nav{font-size:12px;gap:10px 18px}.cases-caption nav a{min-height:44px;display:flex;align-items:center}
  .case-count{font-size:12px}.case-navigation{margin-top:20px}.cases-caption>span{margin-top:10px}
- .field-footer{padding-top:40px;padding-bottom:max(32px,env(safe-area-inset-bottom))}
- .field-footer .footer-content{margin-top:72px;padding-bottom:210px;gap:30px}
+ .field-footer{padding-top:30px;padding-bottom:max(32px,env(safe-area-inset-bottom))}
+ .field-footer .footer-content{margin-top:54px;padding-bottom:210px;gap:30px}
  .footer-brand .brand{font-size:24px}.footer-brand p{font-size:12px;line-height:1.5;margin-top:18px}.footer-brand p br{display:none}
  .footer-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;font-size:13px;line-height:1.4}
  .footer-nav a,.footer-nav span{min-height:44px;align-items:center}
@@ -197,9 +197,9 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
 @media(max-width:350px){.case-inner{padding:22px 16px}.hero .brand{font-size:26px}.hero .intro{font-size:14px}.specialist-profile>img{height:280px}.footer-nav{gap:18px 12px;font-size:12px}}
 @media(max-height:500px) and (orientation:landscape){
  .hero{height:auto;min-height:420px}.hero-copy{min-height:420px;padding-block:35px}
- .specialists,.therapy-cases{padding-block:40px}.field-footer{padding-top:36px}
+ .specialists,.therapy-cases{padding-block:40px}.field-footer{padding-top:27px}
 }
-</style><link rel="stylesheet" href="./practice.css?v=glass"><script src="./atlas.js?v=glass" defer></script><script src="./practice.js?v=glass" defer></script></head><body>
+</style><link rel="stylesheet" href="./practice.css?v=glass-map"><script src="./atlas.js?v=glass" defer></script><script src="./practice.js?v=glass-map" defer></script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="brain" viewBox="0 0 66 66"><g fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M25 4C18 4 11 11 10 18C2 24 1 36 7 44C8 55 18 63 26 62C32 59 32 48 28 40C24 31 16 28 15 21C13 15 18 8 24 6C30 3 33 8 30 14C25 23 25 26 32 33C40 41 41 47 37 56C34 64 42 63 47 60C55 55 59 50 59 43C66 35 65 23 58 17C56 10 49 4 40 4C34 5 35 12 38 17C43 25 52 27 57 20"/><path d="M7 44C12 38 20 38 25 43M10 19C9 26 14 29 18 32C24 37 20 40 16 40M32 34C38 38 39 29 46 27L53 24M40 47C42 41 50 45 58 38M38 57C42 48 52 49 57 46"/></g></symbol></svg>
 <header class="site-header">
   <a class="header-brand" href="#start"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg>intervision</a>
@@ -344,10 +344,22 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
     <header class="why-heading"><h2 id="why-title" data-reveal>Почему мы</h2>
       <p data-reveal>На первой встрече можно начать с того, что беспокоит сейчас. Дальше вы вместе со специалистом определите, с чем и в каком темпе работать.</p>
     </header>
-    <div class="why-grid">
-      <article><h3 data-reveal>Специалист под ваш запрос</h3><p data-reveal>В профилях указаны опыт, подход и темы, с которыми работает каждый специалист.</p></article>
-      <article><h3 data-reveal>Решения принимаем вместе</h3><p data-reveal>Обсуждаем ваши ожидания, выбираем цели и пересматриваем их по ходу работы.</p></article>
-      <article><h3 data-reveal>Консультации онлайн</h3><p data-reveal>Выберите удобное время в календаре и найдите запись в личном кабинете.</p></article>
+    <div class="why-map">
+      <div class="why-hub" aria-hidden="true"><svg viewBox="0 0 66 66"><use href="#brain"/></svg></div>
+      <div class="why-nodes">
+        <details name="why-reasons" open>
+          <summary>Специалист под ваш запрос</summary>
+          <p>В профилях указаны опыт, подход и темы, с которыми работает каждый специалист.</p>
+        </details>
+        <details name="why-reasons">
+          <summary>Решения принимаем вместе</summary>
+          <p>Обсуждаем ваши ожидания, выбираем цели и пересматриваем их по ходу работы.</p>
+        </details>
+        <details name="why-reasons">
+          <summary>Консультации онлайн</summary>
+          <p>Выберите удобное время в календаре и найдите запись в личном кабинете.</p>
+        </details>
+      </div>
     </div>
   </div>
 </section>

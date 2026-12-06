@@ -16,6 +16,50 @@
     }
   }
 
+  // Ease discrete mouse-wheel steps while leaving continuous trackpad and touch input native.
+  let wheelFrame = 0;
+  let wheelTarget = 0;
+  function stopWheelScroll() {
+    cancelAnimationFrame(wheelFrame);
+    wheelFrame = 0;
+  }
+
+  window.addEventListener('wheel', event => {
+    const { deltaMode, deltaX, deltaY } = event;
+    const steps = deltaMode === WheelEvent.DOM_DELTA_LINE ||
+      (deltaMode === WheelEvent.DOM_DELTA_PIXEL && (deltaY % 100 === 0 || deltaY % 120 === 0));
+    const nestedScroll = event.composedPath().some(node =>
+      node instanceof Element && (node.matches('dialog, .case-inner') ||
+        (node.scrollHeight > node.clientHeight && /^(auto|scroll)$/.test(getComputedStyle(node).overflowY))));
+    if (!steps || !deltaY || deltaX || event.ctrlKey || event.metaKey || event.shiftKey ||
+        event.defaultPrevented || !event.cancelable || reducedMotion.matches || nestedScroll) {
+      stopWheelScroll();
+      return;
+    }
+
+    const start = scrollY;
+    const delta = deltaMode === WheelEvent.DOM_DELTA_LINE ? deltaY * 16 : deltaY;
+    const base = wheelFrame && Math.sign(wheelTarget - start) === Math.sign(delta) ? wheelTarget : start;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    wheelTarget = Math.min(max, Math.max(0, base + delta));
+    stopWheelScroll();
+    if (wheelTarget === start) return;
+    event.preventDefault();
+
+    const began = performance.now();
+    const distance = wheelTarget - start;
+    function scrollStep(now) {
+      const progress = Math.min(1, (now - began) / 135);
+      scrollTo({ top: start + distance * (1 - (1 - progress) ** 2), behavior: 'instant' });
+      wheelFrame = progress < 1 ? requestAnimationFrame(scrollStep) : 0;
+    }
+    wheelFrame = requestAnimationFrame(scrollStep);
+  }, { passive: false });
+  for (const type of ['keydown', 'pointerdown', 'touchstart', 'hashchange']) {
+    window.addEventListener(type, stopWheelScroll, { passive: true });
+  }
+  reducedMotion.addEventListener('change', stopWheelScroll);
+
   const storageKey = 'intervision.demo-bookings.v1';
   const booking = document.querySelector('#booking-dialog');
   const account = document.querySelector('#account-dialog');
