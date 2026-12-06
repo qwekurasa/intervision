@@ -2,7 +2,7 @@
 "use strict";
 const host = document.getElementById("atlas");
 const shadow = host.attachShadow({mode:"open"});
-const photosUrl = new URL("./assets/disorder-photos.png", document.currentScript.src).href;
+const photosUrl = new URL("./assets/disorder-photos.webp", document.currentScript.src).href;
 shadow.innerHTML = `
 <style>
 :host{display:grid;grid-template-columns:minmax(210px,280px) minmax(0,1fr);align-items:center;column-gap:clamp(24px,3vw,58px);height:100svh;min-height:100svh;padding-inline:var(--gutter,clamp(24px,3.8vw,78px));background:#000;color:#f2f2f2;font:16px/1.35 Arial,sans-serif}
