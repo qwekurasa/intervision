@@ -181,7 +181,7 @@
 
   let pending;
   const cards = [...document.querySelectorAll('[data-specialist]')];
-  const names = new Map(cards.map(card => [card.dataset.specialist, card.querySelector('h3').textContent]));
+  const names = new Map(cards.map(card => [card.dataset.specialist, card.querySelector('.specialist-name').textContent]));
   const calendars = new Map(cards.map(card => [card.dataset.specialist, createCalendar(card)]));
 
   function renderAccount() {

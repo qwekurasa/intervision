@@ -59,6 +59,34 @@ dialog p,dialog li{font:400 12px/1.42 Arial,sans-serif;color:#d6d6d6}
  .map-intro{width:min(420px,100%);padding:0;margin:0}
  .stage{height:100%;min-height:0}
 }
+
+.mobile-disorders,.map-tools{display:none}
+:host{min-width:0}
+@media(max-width:900px){
+ :host{height:auto;min-height:100svh;grid-template-rows:auto auto;gap:22px;padding-block:36px}
+ .stage{height:clamp(420px,68svh,700px);width:100%;min-width:0}
+ .map-intro{width:min(620px,100%)}.map-intro p{font-size:14px;line-height:1.5}.map-intro h2{font-size:18px}
+}
+@media(max-width:600px){
+ :host{grid-template-rows:auto auto auto;gap:20px;padding-block:36px}
+ .stage{height:clamp(300px,48svh,450px)}.labels{display:none}
+ .map-intro h2{font-size:19px}.map-intro p{font-size:14px;line-height:1.5}
+ .mobile-disorders{display:block;width:100%;min-width:0;border-top:1px solid #333;border-bottom:1px solid #333}
+ .mobile-disorders summary{padding:16px 30px 16px 0;min-height:52px;font:14px/1.4 Arial,sans-serif;cursor:pointer;list-style:none;position:relative}
+ .mobile-disorders summary::-webkit-details-marker{display:none}.mobile-disorders summary:after{content:'+';position:absolute;right:4px;top:14px;font-size:20px;color:#aaa}.mobile-disorders[open] summary:after{content:'−'}
+ .mobile-disorders-list{display:grid;grid-template-columns:1fr;gap:0;padding:0 0 12px}
+ .mobile-disorders-list button{display:block;min-height:48px;width:100%;text-align:left;background:none;border:0;border-top:1px solid #222;padding:12px 0;font:14px/1.45 Arial,sans-serif;color:#ccc}
+ .mobile-disorders-list button:focus-visible,summary:focus-visible{outline:2px solid #bbb;outline-offset:3px}
+ .map-tools{display:flex;position:absolute;bottom:0;right:0;gap:6px;z-index:3}
+ .map-tools button{display:grid;place-items:center;min-width:44px;height:44px;padding:0 12px;background:#000d;border:1px solid #333;border-radius:6px;color:#ccc;font:14px Arial,sans-serif}
+ dialog{width:calc(100% - 20px);height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:18px}
+ .detail-scroll{padding:60px 20px 30px;-webkit-overflow-scrolling:touch}
+ #close{width:48px;height:48px;border-radius:0 17px 0 12px;background:#151515c9}#close:before,#close:after{top:23px;left:15px}
+ dialog h3{font-size:19px;line-height:1.35}dialog p,dialog li,.detail-section h4{font-size:14px;line-height:1.55}
+ .detail-meta p,.detail-meta a{font-size:12px;line-height:1.5}.detail-meta a{display:inline-flex;align-items:center;min-height:44px}.detail-meta nav{gap:4px 14px}
+ .photos{gap:6px;margin:24px 0}.photo-image{aspect-ratio:7/9}
+}
+@media(max-height:500px) and (orientation:landscape){:host{min-height:600px}.stage{height:420px}dialog{height:calc(100dvh - 16px);max-height:calc(100dvh - 16px)}.detail-scroll{padding-top:50px}}
 </style>
 <header class="map-intro">
  <h2>Интерактивная карта</h2>
@@ -1073,6 +1101,17 @@ for(const n of nodes.filter(node=>node.label)) {
  n.labelButton=label;
 }
 const hubs=nodes.filter(n=>n.labelButton);
+const compactGraph=matchMedia("(max-width:600px)");
+const mobilePicker=document.createElement("details");mobilePicker.className="mobile-disorders";
+const pickerSummary=document.createElement("summary");pickerSummary.textContent="Выбрать расстройство";mobilePicker.append(pickerSummary);
+const pickerList=document.createElement("div");pickerList.className="mobile-disorders-list";mobilePicker.append(pickerList);
+for(const hub of hubs){const button=document.createElement("button");button.type="button";button.textContent=hub.disorder.title;button.addEventListener("click",()=>showDetails(hub.disorder,button));pickerList.append(button);}
+$(".stage").after(mobilePicker);
+const mapTools=document.createElement("div");mapTools.className="map-tools";mapTools.setAttribute("role","group");mapTools.setAttribute("aria-label","Управление картой");
+const smaller=document.createElement("button");smaller.type="button";smaller.textContent="−";smaller.setAttribute("aria-label","Уменьшить карту");smaller.addEventListener("click",()=>changeZoom(1/1.16));
+const larger=document.createElement("button");larger.type="button";larger.textContent="+";larger.setAttribute("aria-label","Увеличить карту");larger.addEventListener("click",()=>changeZoom(1.16));
+const pause=document.createElement("button");pause.type="button";pause.textContent="Пауза";pause.setAttribute("aria-pressed","false");pause.addEventListener("click",()=>{auto=!auto;rotationRate=0;pause.textContent=auto?"Пауза":"Вращать";pause.setAttribute("aria-pressed",String(!auto));});
+mapTools.append(smaller,larger,pause);$(".stage").append(mapTools);
 const edgeGroups=[null,...groups].map(group=>({
  color:group?.color||"#c8c8c8",alpha:group ? .19 : .10,
  links:edges.filter(({a,b})=>(a.g===b.g?a.g:null)===group)
@@ -1081,6 +1120,7 @@ const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
 const initialYaw=-.15, tau=Math.PI*2;
 const cosTilt=Math.cos(.14), sinTilt=Math.sin(.14), cameraDepth=1100;
 let yaw=initialYaw,zoom=1,rotationRate=0,auto=!reducedMotion.matches;
+pause.textContent=auto?"Пауза":"Вращать";pause.setAttribute("aria-pressed",String(!auto));
 let width,height,cx,cy,baseScale,stretch,dpr,drag=null,hover=null,activeFrames=0,clock=0,last=0;
 let offsetX=0,offsetY=0,offsetZ=0;
 let targetX=0,targetY=0,targetZ=0;
@@ -1220,7 +1260,7 @@ function draw() {
    ctx.fillStyle=n.g.color;
    ctx.beginPath();ctx.arc(n.sx,n.sy,n.pr,0,tau);ctx.fill();
  }
- for (const {node, x, y, w, h} of layoutLabels()) {
+ for (const {node, x, y, w, h} of (compactGraph.matches ? [] : layoutLabels())) {
    node.labelButton.style.transform = "translate(" + x + "px," + y + "px)";
 
    const edgeX = Math.max(x, Math.min(x + w, node.sx));
