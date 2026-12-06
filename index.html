@@ -4,6 +4,7 @@
   color: #f2f2f2;
   background: #000;
   color-scheme: dark;
+  --frame-radius: 10px;
   --gutter: clamp(24px, 3.8vw, 78px);
 }
 * { box-sizing: border-box; }
@@ -65,13 +66,14 @@ button, summary { cursor: pointer; }
 }
 
 
-.specialists,.therapy-cases{min-height:100svh;background:#000;color:#ddd}
+.specialists,.therapy-cases{background:#000;color:#ddd}
+.specialists{min-height:100svh}
 .section-shell{width:min(calc(100% - var(--gutter)*2),1504px);margin:auto}
 .specialists{display:grid;align-content:center;padding:clamp(64px,9svh,110px) 0}
 .section-heading h2,.cases-heading h2{font:400 20px/1.3 Arial,sans-serif;letter-spacing:-.02em;color:#eee}
 .section-heading>p{max-width:530px;font-size:13px;line-height:1.25;color:#aaa;margin-top:18px}
 .specialist-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:60px}
-.specialist-card{position:relative;overflow:hidden;border:1px solid #494949;border-radius:10px;background:#000}
+.specialist-card{position:relative;overflow:hidden;border:1px solid #494949;border-radius:var(--frame-radius);background:#000}
 .card-mark{position:absolute;top:10px;left:10px;z-index:1;display:grid;place-items:center;width:25px;height:25px;padding:3px;border-radius:50%;background:#000;color:#eee}
 .card-mark svg{width:100%;height:100%}
 .specialist-profile>img{display:block;width:100%;height:clamp(230px,30svh,358px);object-fit:contain;object-position:center bottom;filter:grayscale(1)}
@@ -83,13 +85,13 @@ button, summary { cursor: pointer; }
 
 .specialists-note{max-width:510px;margin-top:60px;font-size:13px;line-height:1.25;color:#aaa}
 .specialists-note small{display:block;font-size:11px;color:#666;margin-top:13px}
-.therapy-cases{display:flex;flex-direction:column;justify-content:center;padding:clamp(56px,8svh,100px) 0;overflow:hidden}
+.therapy-cases{display:flex;flex-direction:column;justify-content:center;padding:clamp(56px,8svh,100px) 0 16px;overflow:hidden}
 .cases-heading{text-align:center;padding:0 24px;margin-bottom:clamp(46px,8svh,90px)}
 .cases-heading>p{font-size:12px;color:#777;margin-top:12px}
 .case-track{--case-gutter:max(var(--gutter),calc((100vw - 1504px)/2));--case-size:min(620px,calc(100vw - 48px));display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-y;cursor:grab;padding:3px var(--case-gutter);padding-right:calc(100% - var(--case-gutter) - var(--case-size));outline-offset:-3px}
 .case-track::-webkit-scrollbar,.case-inner::-webkit-scrollbar{display:none}
 .case-track.is-dragging{scroll-snap-type:none;cursor:grabbing;user-select:none;scroll-behavior:auto}
-.case-card{flex:0 0 min(620px,calc(100vw - 48px));scroll-snap-align:start;scroll-margin-inline:max(var(--gutter),calc((100vw - 1504px)/2));border:1px solid #494949;border-radius:10px;background:#000}
+.case-card{flex:0 0 min(620px,calc(100vw - 48px));scroll-snap-align:start;scroll-margin-inline:max(var(--gutter),calc((100vw - 1504px)/2));border:1px solid #494949;border-radius:var(--frame-radius);background:#000}
 .case-inner{height:clamp(450px,52svh,560px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:34px 40px;color:#bbb}
 .case-inner h3{display:flex;align-items:baseline;gap:5px;font:700 12px/1.25 Arial,sans-serif;color:#eee;margin:0 0 13px}
 .case-inner h3>span{font-size:20px;letter-spacing:-.05em}
@@ -104,18 +106,18 @@ button, summary { cursor: pointer; }
 .case-inner h4:not(:first-child){margin-top:7px}
 .case-result{margin-top:7px}
 .case-result h4{font-weight:700}
-.case-navigation{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:27px}
-.case-navigation button{border:1px solid #404040;background:#000;color:#bbb;border-radius:50%;width:34px;height:34px;font-size:18px;line-height:1;transition:color .2s,border-color .2s}
-.case-navigation button:hover{border-color:#aaa;color:#fff}
-.case-navigation button:disabled{opacity:.25;cursor:default}
-.case-count{font:11px/1 Arial,sans-serif;font-variant-numeric:tabular-nums;color:#777}
-.cases-caption{width:min(calc(100% - var(--gutter)*2),1504px);margin:18px auto 0;color:#666;font-size:11px;line-height:1.4}
-.cases-caption>p{max-width:650px}
-.cases-caption>span{display:block;margin-top:5px}
-.cases-caption nav{display:flex;gap:16px;margin-top:10px;font-size:10px}
-.field-footer{position:relative;isolation:isolate;min-height:75svh;display:grid;align-content:end;background:#000;color:#ddd;padding:clamp(40.5px,5.25svh,64.5px) var(--gutter) clamp(60px,13svh,145px);overflow:hidden}
+
+
+
+
+
+
+
+
+
+.field-footer{position:relative;isolation:isolate;min-height:clamp(210px,30svh,290px);display:grid;align-content:end;background:#000;color:#ddd;padding:24px var(--gutter) clamp(36px,6svh,68px);overflow:hidden}
 .footer-landscape{position:absolute;z-index:-2;bottom:0;left:0;width:100%;height:auto;min-height:56svh;object-fit:cover;object-position:center bottom;pointer-events:none}
-.field-footer::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(to bottom,#000 0%,#000 26%,transparent 65%);pointer-events:none}
+.field-footer::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(to bottom,#000 0%,#0009 20%,transparent 75%);pointer-events:none}
 .footer-content{display:flex;align-items:start;justify-content:space-between;gap:55px;width:100%;max-width:1800px;margin:auto}
 .footer-brand .brand{font-size:24.7px;text-decoration:none;gap:.22em;letter-spacing:0}
 .footer-brand svg{width:1em;height:1.2em}
@@ -136,13 +138,13 @@ button, summary { cursor: pointer; }
  .specialist-profile>img{height:240px}.specialist-info{padding:10px 12px 14px}
  .specialist-info h3{font-size:17px}.specialist-info p{font-size:11px}
  .specialists-note{margin-top:32px;font-size:12px}
- .therapy-cases{padding-block:50px}.cases-heading{margin-bottom:35px}
+ .therapy-cases{padding-top:50px}.cases-heading{margin-bottom:35px}
  .case-track{gap:14px;padding-inline:24px}.case-card{scroll-margin-inline:24px}
  .case-inner{padding:24px 23px;height:clamp(490px,65svh,620px)}
  .case-body{grid-template-columns:62px minmax(0,1fr);gap:16px}.case-art svg{width:62px;height:90px}
  .case-inner p,.case-inner li,.case-inner h4,.case-facts{font-size:12px;line-height:1.35}
  .footer-content{flex-direction:column;gap:35px}.footer-brand .brand{font-size:20.15px}
- .footer-nav{font-size:8.45px;gap:22px}.field-footer{padding-bottom:90px}
+ .footer-nav{font-size:8.45px;gap:22px}.field-footer{padding-bottom:44px}
  .footer-landscape{min-height:50svh;height:65svh;width:100%;object-fit:cover}
  .footer-brand p{font-size:9.75px;line-height:1.35}
 }
@@ -157,8 +159,8 @@ button, summary { cursor: pointer; }
 :root{--gutter:max(clamp(20px,3.8vw,78px),env(safe-area-inset-left),env(safe-area-inset-right))}
 body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-width:0}
 .specialist-info{overflow-wrap:anywhere}
-.case-track{touch-action:pan-x pan-y;align-items:flex-start}.case-card{min-width:0}.cases-caption nav{flex-wrap:wrap}
-.case-navigation button{width:44px;height:44px}
+.case-track{touch-action:pan-x pan-y;align-items:flex-start}.case-card{min-width:0}
+
 .footer-nav a,.footer-nav span{overflow-wrap:anywhere}
 @media(min-width:1600px){.hero-copy{max-width:1800px;margin:auto}.field-footer .footer-content{max-width:1800px}}
 @media(max-width:1100px){.specialist-info h3{font-size:21px}.specialist-info p,}
@@ -177,17 +179,17 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
  .specialist-info h3{font-size:21px}.specialist-info p,
  .section-heading h2,.cases-heading h2{font-size:22px}.section-heading>p{font-size:14px;line-height:1.5;margin-top:14px}
  .specialists-note{margin-top:30px;font-size:14px}.specialists-note small{font-size:12px;line-height:1.5}
- .therapy-cases{padding-block:44px;min-height:100svh}.cases-heading{padding-inline:var(--gutter);margin-bottom:28px}.cases-heading>p{font-size:13px}
+ .therapy-cases{padding-top:44px}.cases-heading{padding-inline:var(--gutter);margin-bottom:28px}.cases-heading>p{font-size:13px}
  .case-track{--case-size:calc(100vw - var(--gutter)*2);padding-inline:var(--gutter);gap:14px;scroll-padding-inline:var(--gutter)}
  .case-card{flex-basis:var(--case-size);scroll-margin-inline:0}.case-inner{height:auto;overflow:visible;padding:24px 20px}
  .case-inner h3{font-size:14px;line-height:1.4;gap:8px;margin-bottom:16px}.case-inner h3>span{font-size:22px}
  .case-inner p,.case-inner li,.case-inner h4,.case-facts{font-size:14px;line-height:1.5}.case-inner h4{margin-bottom:7px}.case-inner p{margin-bottom:14px}
  .case-body{display:flow-root}.case-art{float:right;width:52px;margin:6px 0 12px 12px}.case-art .case-face-svg{width:52px;height:72px}
  .case-result{clear:both;margin-top:18px}.case-inner ul{padding-left:19px}.case-inner li{margin-bottom:5px}
- .cases-caption{font-size:12px;line-height:1.5}.cases-caption nav{font-size:12px;gap:10px 18px}.cases-caption nav a{min-height:44px;display:flex;align-items:center}
- .case-count{font-size:12px}.case-navigation{margin-top:20px}.cases-caption>span{margin-top:10px}
+
+
  .field-footer{padding-top:30px;padding-bottom:max(32px,env(safe-area-inset-bottom))}
- .field-footer .footer-content{padding-bottom:92px;gap:30px}
+ .field-footer .footer-content{padding-bottom:32px;gap:30px}
  .footer-brand .brand{font-size:24px}.footer-brand p{font-size:12px;line-height:1.5;margin-top:18px}.footer-brand p br{display:none}
  .footer-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;font-size:13px;line-height:1.4}
  .footer-nav a,.footer-nav span{min-height:44px;align-items:center}
@@ -196,9 +198,9 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
 @media(max-width:350px){.case-inner{padding:22px 16px}.hero .brand{font-size:26px}.hero .intro{font-size:14px}.specialist-profile>img{height:280px}.footer-nav{gap:18px 12px;font-size:12px}}
 @media(max-height:500px) and (orientation:landscape){
  .hero{height:auto;min-height:420px}.hero-copy{min-height:420px;padding-block:35px}
- .specialists,.therapy-cases{padding-block:40px}.field-footer{padding-top:27px}
+ .specialists{padding-block:40px}.therapy-cases{padding-top:40px}.field-footer{padding-top:27px}
 }
-</style><link rel="stylesheet" href="./practice.css?v=graphite-halo"><script src="./atlas.js?v=glass" defer></script><script src="./practice.js?v=graphite" defer></script></head><body>
+</style><link rel="stylesheet" href="./practice.css?v=compact"><script src="./atlas.js?v=compact" defer></script><script src="./practice.js?v=compact" defer></script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="brain" viewBox="0 0 66 66"><g fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M25 4C18 4 11 11 10 18C2 24 1 36 7 44C8 55 18 63 26 62C32 59 32 48 28 40C24 31 16 28 15 21C13 15 18 8 24 6C30 3 33 8 30 14C25 23 25 26 32 33C40 41 41 47 37 56C34 64 42 63 47 60C55 55 59 50 59 43C66 35 65 23 58 17C56 10 49 4 40 4C34 5 35 12 38 17C43 25 52 27 57 20"/><path d="M7 44C12 38 20 38 25 43M10 19C9 26 14 29 18 32C24 37 20 40 16 40M32 34C38 38 39 29 46 27L53 24M40 47C42 41 50 45 58 38M38 57C42 48 52 49 57 46"/></g></symbol></svg>
 <main><section class="hero" id="start" aria-label="Знакомство с intervision"><img id="heroPhoto" class="hero-photo" src="./assets/hero-session.webp" alt="" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async">
 
@@ -207,9 +209,7 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
 </section>
 <section id="atlas" aria-label="Карта психических расстройств"></section>
 <section class="specialists" id="team" aria-labelledby="team-title"><div class="section-shell">
-<header class="section-heading team-heading"><div><h2 id="team-title" data-reveal>Психологи и психотерапевты</h2><p data-reveal>Выберите специалиста, с которым хотелось бы начать разговор.</p></div>
-  <button class="account-button" type="button" id="open-account">Личный кабинет</button>
-</header>
+<header class="section-heading"><h2 id="team-title" data-reveal>Психологи и психотерапевты</h2><p data-reveal>Выберите специалиста, с которым хотелось бы начать разговор.</p></header>
 <div class="specialist-grid"><article class="specialist-card" data-specialist="1"><div class="specialist-profile"><span class="card-mark"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg></span><img loading="lazy" src="./assets/specialist-strict-1.webp" alt=""><div class="specialist-info"><h3 id="specialist-1"><span class="specialist-name">Ася Ли</span> <em>32</em></h3><span>Психолог</span><p>7 лет практики. Работает с тревогой и паническими атаками в когнитивно-поведенческом подходе.</p></div></div><div class="booking-calendar" role="group" aria-labelledby="specialist-1"></div></article>
 <article class="specialist-card" data-specialist="2"><div class="specialist-profile"><span class="card-mark"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg></span><img loading="lazy" src="./assets/specialist-strict-2.webp" alt=""><div class="specialist-info"><h3 id="specialist-2"><span class="specialist-name">Майя Коул</span> <em>36</em></h3><span>Психолог</span><p>10 лет практики. Использует терапию принятия и ответственности в работе с утратой и переменами.</p></div></div><div class="booking-calendar" role="group" aria-labelledby="specialist-2"></div></article>
 <article class="specialist-card" data-specialist="3"><div class="specialist-profile"><span class="card-mark"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg></span><img loading="lazy" src="./assets/specialist-strict-3.webp" alt=""><div class="specialist-info"><h3 id="specialist-3"><span class="specialist-name">Нина Юн</span> <em>34</em></h3><span>Психолог</span><p>8 лет практики. Работает с образом тела и нарушениями пищевого поведения.</p></div></div><div class="booking-calendar" role="group" aria-labelledby="specialist-3"></div></article>
@@ -217,7 +217,7 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
 <div class="specialists-note"><p>Здесь можно выбрать специалиста по своему запросу: тревога, выгорание, отношения, самооценка и другие трудности. В карточках указаны специализация, опыт и подход к работе. Первая встреча помогает обсудить запрос, задать вопросы и понять, комфортно ли вам работать вместе.</p><small>Профили и расписание демонстрационные.</small></div>
 </div></section>
 <section class="therapy-cases" id="cases" aria-labelledby="cases-title">
-<header class="cases-heading"><h2 id="cases-title" data-reveal>Процесс лечения пациентов</h2><p data-reveal>Разные запросы. Индивидуальный путь работы.</p></header>
+<header class="cases-heading"><h2 id="cases-title" data-reveal>Процесс лечения пациентов</h2><p data-reveal>Вымышленные примеры работы с разными запросами.</p></header>
 <div class="case-track" tabindex="0" role="region" aria-label="Девять иллюстративных кейсов. Перетаскивайте карточки или используйте стрелки."><article class="case-card" aria-label="Кейс 1 из 9: Жизнь в ожидании панической атаки">
 <div class="case-inner" tabindex="0">
 <h3><span>01</span> Жизнь в ожидании панической атаки</h3>
@@ -326,8 +326,6 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
 <h4>Как мы работали</h4><ul><li>Разбор повторяющегося цикла конфликтов.</li><li>Навыки эмоциональной регуляции и ассертивного общения.</li><li>Репетиции сложных разговоров и работа с личными границами.</li></ul><p>Мы замечали ранние признаки напряжения, учились брать паузу и формулировать конкретные просьбы. Проверяли новые способы общения между встречами.</p>
 </div></div><div class="case-result"><h4>Результат</h4><p>В этом сценарии клиент стал раньше говорить о недовольстве и спокойнее обозначать границы. Конфликты не исчезли полностью, но появилось больше способов договариваться.</p></div>
 </div></article></div>
-<div class="case-navigation"><button type="button" class="case-prev" aria-label="Предыдущий кейс">←</button><span class="case-count" aria-live="polite">01 / 09</span><button type="button" class="case-next" aria-label="Следующий кейс">→</button></div>
-<div class="cases-caption"><p>Иллюстративные сценарии: персонажи, сроки и результаты вымышлены. Реальный план терапии и её продолжительность подбираются индивидуально.</p><span>Перетащите карточки мышью или используйте стрелки.</span><nav aria-label="Описания подходов"><a href="https://www.nimh.nih.gov/health/topics/psychotherapies" target="_blank" rel="noopener noreferrer">О психотерапии · NIMH</a><a href="https://www.nhs.uk/tests-and-treatments/cognitive-behavioural-therapy-cbt/" target="_blank" rel="noopener noreferrer">О КПТ · NHS</a></nav></div>
 </section>
 </main>
 <footer class="field-footer" id="footer">
@@ -338,31 +336,18 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
   <form method="dialog" class="dialog-close"><button type="submit" aria-label="Закрыть">×</button></form>
   <h2 id="booking-title">Подтвердите запись</h2>
   <p id="booking-details"></p>
-  <p class="dialog-note">Это демо-запись. Она сохранится в этом браузере и будет доступна в личном кабинете.</p>
+  <p class="dialog-note">Это демо-запись. Она сохранится в календаре в этом браузере.</p>
   <button type="button" class="dialog-action" id="confirm-booking">Подтвердить</button>
   <p class="dialog-error" role="status" id="booking-error"></p>
-</dialog>
-<dialog class="practice-dialog" id="account-dialog" aria-labelledby="account-title">
-  <form method="dialog" class="dialog-close"><button type="submit" aria-label="Закрыть">×</button></form>
-  <h2 id="account-title">Личный кабинет</h2>
-  <p class="dialog-note">Демо-записи в этом браузере</p>
-  <ul id="account-bookings" aria-label="Мои записи"></ul>
-  <p class="dialog-error" role="status" id="account-status"></p>
-  <a class="dialog-action" href="#team" id="account-team">К специалистам</a>
 </dialog>
 <p id="booking-status" class="visually-hidden" role="status"></p>
 <script>
 (() => {
  const track=document.querySelector('.case-track');
  const cards=[...track.querySelectorAll('.case-card')];
- const previous=document.querySelector('.case-prev'),next=document.querySelector('.case-next');
- const count=document.querySelector('.case-count');
  const stride=()=>cards[0].getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap);
  const current=()=>Math.max(0,Math.min(cards.length-1,Math.round(track.scrollLeft/stride())));
  const go=index=>track.scrollTo({left:Math.max(0,Math.min(cards.length-1,index))*stride(),behavior:'instant'});
- function update(){const i=current();count.textContent=String(i+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');previous.disabled=i===0;next.disabled=track.scrollLeft>=track.scrollWidth-track.clientWidth-3;}
- previous.addEventListener('click',()=>go(current()-1));next.addEventListener('click',()=>go(current()+1));
- track.addEventListener('scroll',update,{passive:true});addEventListener('resize',update);
  track.addEventListener('keydown',event=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(event.key)){event.preventDefault();event.stopPropagation();go(event.key==='Home'?0:event.key==='End'?cards.length-1:current()+(event.key==='ArrowRight'?1:-1));}});
  let drag=null;
  track.addEventListener('pointerdown',event=>{
@@ -380,6 +365,5 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
   const moved=drag.moved;drag=null;track.classList.remove('is-dragging');if(moved)go(current());
  }
  for(const type of ['pointerup','pointercancel','lostpointercapture'])track.addEventListener(type,release);
- update();
 })();
 </script></body></html>

@@ -87,11 +87,7 @@
 
   const storageKey = 'intervision.demo-bookings.v1';
   const booking = document.querySelector('#booking-dialog');
-  const account = document.querySelector('#account-dialog');
-  const accountButton = document.querySelector('#open-account');
-  const bookingList = document.querySelector('#account-bookings');
   const bookingError = document.querySelector('#booking-error');
-  const accountStatus = document.querySelector('#account-status');
   const confirmation = document.querySelector('#confirm-booking');
   const liveStatus = document.querySelector('#booking-status');
   const moscowDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Moscow', dateStyle: 'short' });
@@ -160,12 +156,14 @@
       <div class="calendar-days" role="group" aria-label="Дата консультации"></div>
       <p class="calendar-zone">Время по Москве</p>
       <div class="calendar-times" role="group" aria-label="Время консультации"></div>
+      <ul class="calendar-entries" aria-label="Демо-записи на выбранную дату"></ul>
       <button class="calendar-book" type="button">Записаться</button>
     `;
     const [previous, month, next] = root.querySelector('.calendar-nav').children;
     const dayGrid = root.querySelector('.calendar-days');
     const timeGrid = root.querySelector('.calendar-times');
     const book = root.querySelector('.calendar-book');
+    const bookedList = root.querySelector('.calendar-entries');
     let page = 0;
     let selectedDate;
     let selectedTime;
@@ -174,8 +172,9 @@
       const entries = readBookings();
       const dates = daysFromTomorrow().slice(page * pageSize, (page + 1) * pageSize);
       const schedule = dates.map(date => availableTimes(id, date, entries));
-      const firstAvailable = schedule.findIndex(slots => slots.length);
-      if (!schedule[dates.indexOf(selectedDate)]?.length) selectedDate = dates[firstAvailable];
+      const bookingsByDay = dates.map(date => entries.filter(entry => entry.id === id && entry.date === date));
+      const selectable = schedule.map((slots, index) => Boolean(slots.length || bookingsByDay[index].length));
+      if (!selectable[dates.indexOf(selectedDate)]) selectedDate = dates[selectable.indexOf(true)];
       const slots = schedule[dates.indexOf(selectedDate)] ?? [];
       if (!slots.includes(selectedTime)) selectedTime = undefined;
       const firstMonth = monthLabel.format(new Date(dates[0]));
@@ -192,9 +191,10 @@
         weekday.textContent = weekdayLabel.format(dateObject);
         number.textContent = dateObject.getUTCDate();
         day.append(weekday, number);
-        day.setAttribute('aria-label', dateLabel.format(dateObject));
+        const label = dateLabel.format(dateObject);
+        day.setAttribute('aria-label', bookingsByDay[index].length ? `${label}, есть демо-запись` : label);
         day.setAttribute('aria-pressed', String(date === selectedDate));
-        day.disabled = !schedule[index].length;
+        day.disabled = !selectable[index];
         day.addEventListener('click', () => {
           if (selectedDate === date) return;
           selectedDate = date;
@@ -222,6 +222,31 @@
         empty.textContent = 'На эти даты нет свободного времени';
         timeGrid.replaceChildren(empty);
       }
+      const booked = bookingsByDay[dates.indexOf(selectedDate)] ?? [];
+      bookedList.replaceChildren(...booked.map(entry => {
+        const row = document.createElement('li');
+        const details = document.createElement('span');
+        details.textContent = `${entry.time} · Записано`;
+        const cancel = button('Отменить');
+        cancel.setAttribute('aria-label', `Отменить запись: ${describe(entry)}`);
+        cancel.addEventListener('click', async () => {
+          cancel.disabled = true;
+          try {
+            await withBookingLock(() => {
+              const remaining = readBookings().filter(saved => !sameSlot(saved, entry));
+              localStorage.setItem(storageKey, JSON.stringify(remaining));
+            });
+            render();
+            focusDay();
+            liveStatus.textContent = 'Демо-запись отменена.';
+          } catch {
+            cancel.disabled = false;
+            liveStatus.textContent = 'Не удалось сохранить изменения в браузере.';
+          }
+        });
+        row.append(details, cancel);
+        return row;
+      }));
       book.disabled = !selectedTime;
     }
 
@@ -244,56 +269,18 @@
       booking.showModal();
     });
 
+    function focusDay() {
+      (dayGrid.querySelector('button[aria-pressed="true"]') ?? (next.disabled ? previous : next)).focus();
+    }
+
     render();
-    return { render, focus: () => (dayGrid.querySelector('button[aria-pressed="true"]') ?? next).focus() };
+    return { render, focus: focusDay };
   }
 
   let pending;
   const cards = [...document.querySelectorAll('[data-specialist]')];
   const names = new Map(cards.map(card => [card.dataset.specialist, card.querySelector('.specialist-name').textContent]));
   const calendars = new Map(cards.map(card => [card.dataset.specialist, createCalendar(card)]));
-
-  function renderAccount() {
-    const entries = readBookings().sort((a, b) =>
-      (a.date + a.time).localeCompare(b.date + b.time));
-    if (!entries.length) {
-      const empty = document.createElement('li');
-      empty.textContent = 'У вас пока нет записей.';
-      bookingList.replaceChildren(empty);
-      return;
-    }
-    bookingList.replaceChildren(...entries.map(entry => {
-      const row = document.createElement('li');
-      const details = document.createElement('p');
-      details.textContent = describe(entry);
-      const cancel = button('Отменить');
-      cancel.setAttribute('aria-label', `Отменить запись: ${details.textContent}`);
-      cancel.addEventListener('click', async () => {
-        cancel.disabled = true;
-        try {
-          await withBookingLock(() => {
-            const remaining = readBookings().filter(saved => !sameSlot(saved, entry));
-            localStorage.setItem(storageKey, JSON.stringify(remaining));
-          });
-          calendars.get(entry.id).render();
-          renderAccount();
-          accountStatus.textContent = 'Запись отменена.';
-          (bookingList.querySelector('button') ?? document.querySelector('#account-team')).focus();
-        } catch {
-          cancel.disabled = false;
-          accountStatus.textContent = 'Не удалось сохранить изменения в браузере.';
-        }
-      });
-      row.append(details, cancel);
-      return row;
-    }));
-  }
-
-  function showAccount(message = '') {
-    renderAccount();
-    accountStatus.textContent = message;
-    account.showModal();
-  }
 
   confirmation.addEventListener('click', async () => {
     const entry = pending;
@@ -312,15 +299,13 @@
         bookingError.textContent = 'Это время уже недоступно. Выберите другое.';
         return;
       }
-      calendars.get(entry.id).render();
+      const calendar = calendars.get(entry.id);
+      calendar.render();
       if (booking.open && pending === entry) {
         booking.close();
-        accountButton.focus({ preventScroll: true });
-        showAccount('Демо-запись сохранена.');
-      } else {
-        liveStatus.textContent = 'Демо-запись сохранена в личном кабинете.';
-        if (account.open) renderAccount();
+        calendar.focus();
       }
+      liveStatus.textContent = 'Демо-запись сохранена в календаре.';
     } catch {
       bookingError.textContent = 'Не удалось сохранить запись в браузере.';
     } finally {
@@ -330,15 +315,12 @@
   });
 
   booking.addEventListener('close', () => {
-    if (!account.open && document.activeElement === document.body && pending) {
+    if (document.activeElement === document.body && pending) {
       calendars.get(pending.id).focus();
     }
   });
-  accountButton.addEventListener('click', () => showAccount());
-  document.querySelector('#account-team').addEventListener('click', () => account.close());
   window.addEventListener('storage', event => {
     if (event.key !== storageKey && event.key !== null) return;
     calendars.forEach(calendar => calendar.render());
-    if (account.open) renderAccount();
   });
 })();

@@ -1,18 +1,5 @@
 html { scroll-padding-top: 20px; }
-.team-heading { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
-.team-heading p { max-width: 530px; margin-top: 18px; color: #aaa; font-size: 13px; line-height: 1.4; }
 .dialog-action { text-decoration: none; }
-.account-button {
-  min-height: 36px;
-  padding: 4px 11px;
-  border: 1px solid #ffffff40;
-  border-radius: 7px;
-  background: #ffffff10;
-  color: inherit;
-  font: inherit;
-  font-size: 13px;
-}
-.account-button:hover { background: #ffffff28; }
 
 .specialist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .specialist-card {
@@ -32,7 +19,7 @@ html { scroll-padding-top: 20px; }
   min-width: 0;
   padding: 16px 14px;
   border: 1px solid #ffffff38;
-  border-radius: 14px;
+  border-radius: var(--frame-radius);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -56,7 +43,7 @@ html { scroll-padding-top: 20px; }
 .calendar-nav { display: grid; grid-template-columns: 32px 1fr 32px; align-items: center; gap: 4px; text-align: center; font-size: 13px; }
 .booking-calendar button {
   border: 1px solid #686868;
-  border-radius: 8px;
+  border-radius: var(--frame-radius);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -72,10 +59,14 @@ html { scroll-padding-top: 20px; }
 }
 .calendar-times { display: flex; flex-wrap: wrap; gap: 5px; min-height: 34px; align-items: center; }
 .booking-calendar .calendar-time { padding: 6px 8px; min-height: 36px; font-size: 13px; }
+.calendar-entries { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.calendar-entries:empty { display: none; }
+.calendar-entries li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 13px; }
+.booking-calendar .calendar-entries button { min-height: 34px; padding: 4px 8px; }
 .calendar-empty, .calendar-zone { color: #bcbcbc; font-size: 12px; }
 .dialog-action {
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--frame-radius);
   background: #dedede;
   color: #161616;
   padding: 10px 12px;
@@ -85,7 +76,7 @@ html { scroll-padding-top: 20px; }
 .booking-calendar .calendar-book { width: 100%; min-height: 44px; margin-top: auto; font-size: 14px; }
 .dialog-action:hover { background: #fff; }
 
-.practice-dialog { width: min(460px, calc(100% - 28px)); max-height: calc(100dvh - 28px); padding: 28px; border: 1px solid #484848; border-radius: 18px; background: #191919; color: #ededed; }
+.practice-dialog { width: min(460px, calc(100% - 28px)); max-height: calc(100dvh - 28px); padding: 28px; border: 1px solid #484848; border-radius: var(--frame-radius); background: #191919; color: #ededed; }
 .practice-dialog::backdrop { background: #000a; }
 .practice-dialog h2 { margin-right: 36px; font: 400 30px/1.1 Arial, sans-serif; }
 .dialog-close { position: absolute; top: 14px; right: 14px; }
@@ -95,10 +86,6 @@ html { scroll-padding-top: 20px; }
 .dialog-action { display: inline-block; margin-top: 18px; }
 .dialog-error { margin-top: 10px; font-size: 13px; }
 .dialog-error:empty { display: none; }
-#account-bookings { padding: 0; margin: 15px 0 0; list-style: none; }
-#account-bookings li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0; border-top: 1px solid #484848; font-size: 14px; }
-#account-bookings li p { flex: 1 1 180px; }
-#account-bookings button { padding: 6px 9px; border: 1px solid #595959; border-radius: 6px; background: transparent; color: inherit; font: inherit; }
 
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) {
