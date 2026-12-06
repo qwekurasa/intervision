@@ -89,10 +89,10 @@ button, summary { cursor: pointer; }
 .cases-heading{text-align:center;padding:0 24px;margin-bottom:clamp(46px,8svh,90px)}
 .cases-heading>p{font-size:12px;color:#777;margin-top:12px}
 .case-track{--case-gutter:max(var(--gutter),calc((100vw - 1504px)/2));--case-size:min(620px,calc(100vw - 48px));display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-y;cursor:grab;padding:3px var(--case-gutter);padding-right:calc(100% - var(--case-gutter) - var(--case-size));outline-offset:-3px}
-.case-track::-webkit-scrollbar,.case-inner::-webkit-scrollbar{display:none}
+.case-track::-webkit-scrollbar{display:none}
 .case-track.is-dragging{scroll-snap-type:none;cursor:grabbing;user-select:none;scroll-behavior:auto}
 .case-card{flex:0 0 min(620px,calc(100vw - 48px));scroll-snap-align:start;scroll-margin-inline:max(var(--gutter),calc((100vw - 1504px)/2));border:1px solid #494949;border-radius:var(--frame-radius)}
-.case-inner{height:clamp(450px,52svh,560px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:34px 40px;color:#bbb}
+.case-inner{padding:34px 40px 24px;color:#bbb}
 .case-inner h3{display:flex;align-items:baseline;gap:5px;font:700 12px/1.25 Arial,sans-serif;color:#eee;margin:0 0 13px}
 .case-inner h3>span{font-size:20px;letter-spacing:-.05em}
 .case-facts{font-size:12px;line-height:1.25;margin:0 0 10px}
@@ -106,6 +106,7 @@ button, summary { cursor: pointer; }
 .case-inner h4:not(:first-child){margin-top:7px}
 .case-result{margin-top:7px}
 .case-result h4{font-weight:700}
+.case-inner .case-result p:last-child{margin-bottom:0}
 
 
 
@@ -140,7 +141,7 @@ button, summary { cursor: pointer; }
  .specialists-note{margin-top:32px;font-size:12px}
  .therapy-cases{padding-top:50px}.cases-heading{margin-bottom:35px}
  .case-track{gap:14px;padding-inline:24px}.case-card{scroll-margin-inline:24px}
- .case-inner{padding:24px 23px;height:clamp(490px,65svh,620px)}
+ .case-inner{padding:24px 23px}
  .case-body{grid-template-columns:62px minmax(0,1fr);gap:16px}.case-art svg{width:62px;height:90px}
  .case-inner p,.case-inner li,.case-inner h4,.case-facts{font-size:12px;line-height:1.35}
  .footer-content{flex-direction:column;gap:35px}.footer-brand .brand{font-size:20.15px}
@@ -181,7 +182,7 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
  .specialists-note{margin-top:30px;font-size:14px}.specialists-note small{font-size:12px;line-height:1.5}
  .therapy-cases{padding-top:44px}.cases-heading{padding-inline:var(--gutter);margin-bottom:28px}.cases-heading>p{font-size:13px}
  .case-track{--case-size:calc(100vw - var(--gutter)*2);padding-inline:var(--gutter);gap:14px;scroll-padding-inline:var(--gutter)}
- .case-card{flex-basis:var(--case-size);scroll-margin-inline:0}.case-inner{height:auto;overflow:visible;padding:24px 20px}
+ .case-card{flex-basis:var(--case-size);scroll-margin-inline:0}.case-inner{padding:24px 20px}
  .case-inner h3{font-size:14px;line-height:1.4;gap:8px;margin-bottom:16px}.case-inner h3>span{font-size:22px}
  .case-inner p,.case-inner li,.case-inner h4,.case-facts{font-size:14px;line-height:1.5}.case-inner h4{margin-bottom:7px}.case-inner p{margin-bottom:14px}
  .case-body{display:flow-root}.case-art{float:right;width:52px;margin:6px 0 12px 12px}.case-art .case-face-svg{width:52px;height:72px}
@@ -200,7 +201,7 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
  .hero{height:auto;min-height:420px}.hero-copy{min-height:420px;padding-block:35px}
  .specialists{padding-block:40px}.therapy-cases{padding-top:40px}.field-footer{padding-top:27px}
 }
-</style><link rel="stylesheet" href="./practice.css?v=lily"><script src="./atlas.js?v=compact" defer></script><script src="./practice.js?v=compact" defer></script><script src="./case-flower.js" defer></script></head><body>
+</style><link rel="stylesheet" href="./practice.css?v=lava"><script src="./atlas.js?v=compact" defer></script><script src="./practice.js?v=compact" defer></script><script src="./case-flower.js" defer></script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="brain" viewBox="0 0 66 66"><g fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M25 4C18 4 11 11 10 18C2 24 1 36 7 44C8 55 18 63 26 62C32 59 32 48 28 40C24 31 16 28 15 21C13 15 18 8 24 6C30 3 33 8 30 14C25 23 25 26 32 33C40 41 41 47 37 56C34 64 42 63 47 60C55 55 59 50 59 43C66 35 65 23 58 17C56 10 49 4 40 4C34 5 35 12 38 17C43 25 52 27 57 20"/><path d="M7 44C12 38 20 38 25 43M10 19C9 26 14 29 18 32C24 37 20 40 16 40M32 34C38 38 39 29 46 27L53 24M40 47C42 41 50 45 58 38M38 57C42 48 52 49 57 46"/></g></symbol></svg>
 <main><section class="hero" id="start" aria-label="Знакомство с intervision"><img id="heroPhoto" class="hero-photo" src="./assets/hero-session.webp" alt="" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async">
 

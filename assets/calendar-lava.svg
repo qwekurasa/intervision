@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="flow" x1="0" x2="1" y1="0.9" y2="0.1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#292929" stop-opacity=".24"/>
+      <stop offset=".43" stop-color="#585858" stop-opacity=".88"/>
+      <stop offset=".68" stop-color="#444"/>
+      <stop offset="1" stop-color="#292929" stop-opacity=".6"/>
+    </linearGradient>
+    <filter id="soft" x="-35%" y="-25%" width="170%" height="150%">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+  </defs>
+  <g fill="url(#flow)" filter="url(#soft)">
+    <path d="M-55 515C-21 421 49 403 87 354C126 303 73 258 104 212C132 170 211 192 219 147C225 111 164 93 183 49C201 8 268-10 333-39L411-32C342 28 334 52 302 86C260 129 287 168 260 207C232 247 174 228 162 271C149 318 194 358 172 409C153 456 86 484 86 524Z"/>
+    <path opacity=".6" d="M381 497C298 481 232 436 232 388C233 339 291 317 293 268C295 237 265 220 272 177C282 132 333 104 383 84L395 118C352 143 320 178 322 215C324 253 349 285 331 330C318 367 274 378 290 409C305 439 358 457 397 460Z"/>
+  </g>
+</svg>

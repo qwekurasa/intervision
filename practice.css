@@ -27,18 +27,16 @@ html { scroll-padding-top: 20px; }
   box-shadow: inset 0 1px 0 #ffffff26, inset 0 0 18px #ffffff08, 0 0 24px #ffffff09;
   color: #ededed;
 }
-.booking-calendar::before {
+.booking-calendar::before, .booking-calendar::after {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 0;
+  inset: -15%;
   pointer-events: none;
-  background: radial-gradient(circle closest-side,
-    #333333c9 0%, #3b3b3bb8 20%, #5b5b5b99 43%, #7070708c 56%,
-    #59595970 67%, #3d3d3d48 82%, #3330 100%);
-  opacity: .42;
-  transform: translate(17%, -11%) scale(1.05);
+  background: url('./assets/calendar-lava.svg') center / 100% 100% no-repeat;
 }
+.booking-calendar::before { opacity: .43; transform: translate(-9%, 8%) rotate(-12deg); }
+.booking-calendar::after { opacity: .24; transform: translate(13%, -12%) rotate(158deg); }
 .calendar-title { font-size: 15px; font-weight: 600; }
 .calendar-nav { display: grid; grid-template-columns: 32px 1fr 32px; align-items: center; gap: 4px; text-align: center; font-size: 13px; }
 .booking-calendar button {
@@ -90,16 +88,18 @@ html { scroll-padding-top: 20px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .booking-calendar::before { animation: calendar-halo 8.5s ease-in-out infinite; animation-play-state: paused; }
-  .specialist-card:nth-child(even) .booking-calendar::before { animation-delay: -2.6s; }
-  .booking-calendar.is-in-view::before { animation-play-state: running; }
-  @keyframes calendar-halo {
-    0%, 100% { opacity: 0; transform: translate(-30%, -30%) scale(.48); }
-    14% { opacity: .58; transform: translate(-24%, -24%) scale(.66); }
-    34% { opacity: .82; transform: translate(23%, -15%) scale(1.38); }
-    53% { opacity: .74; transform: translate(36%, 18%) scale(1.57); }
-    75% { opacity: .64; transform: translate(-18%, 32%) scale(1.12); }
-    91% { opacity: .12; transform: translate(-36%, 17%) scale(.62); }
+  .booking-calendar::before { animation: calendar-lava-rise 14s ease-in-out infinite alternate; animation-play-state: paused; }
+  .booking-calendar::after { animation: calendar-lava-drift 17s ease-in-out -6s infinite alternate; animation-play-state: paused; }
+  .specialist-card:nth-child(even) .booking-calendar::before { animation-delay: -7s; }
+  .booking-calendar.is-in-view::before, .booking-calendar.is-in-view::after { animation-play-state: running; }
+  @keyframes calendar-lava-rise {
+    0% { opacity: .33; transform: translate(-20%, 19%) rotate(-17deg) scale(.93, 1.18); }
+    48% { opacity: .63; transform: translate(6%, -6%) rotate(8deg) scale(1.11, 1.04); }
+    100% { opacity: .45; transform: translate(19%, -23%) rotate(26deg) scale(.92, 1.26); }
+  }
+  @keyframes calendar-lava-drift {
+    from { opacity: .25; transform: translate(19%, -19%) rotate(156deg) scale(1.08, .92); }
+    to { opacity: .43; transform: translate(-14%, 23%) rotate(198deg) scale(.92, 1.21); }
   }
   @keyframes text-appear { from { opacity: 0; } to { opacity: 1; } }
   .text-pending { opacity: 0; }
