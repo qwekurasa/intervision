@@ -11,6 +11,12 @@ h2,h3,p{margin:0}
 .map-intro{width:100%;padding:0;margin:0;align-self:center}
 .map-intro h2{font:400 15px/1.3 Arial,sans-serif;color:#dedede}
 .map-intro p{margin-top:10px;font:400 12px/1.45 Arial,sans-serif;color:#aaa}
+@media(prefers-reduced-motion:no-preference){
+ :host(.atlas-copy-visible) .map-intro :is(h2,p){transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+ :host(.atlas-copy-visible) .map-intro p{transition-delay:.07s}
+ :host(.atlas-prelude:not(.atlas-copy-visible)) .map-intro :is(h2,p){opacity:0;transform:translateY(7px)}
+ :host(.atlas-prelude) :is(.graph-label,.map-tools,.mobile-disorders){visibility:hidden}
+}
 @media(max-width:600px){.map-intro p{font-size:13px}}
 .stage{position:relative;overflow:hidden;margin:auto;width:100%;max-width:1300px;height:100%;min-height:0}
 canvas,.labels{position:absolute;inset:0;width:100%;height:100%}
@@ -1243,24 +1249,26 @@ function layoutLabelColumns() {
    });
  });
 }
-function draw() {
+function draw(assembly = 1) {
+ const connections = Math.max(0, (assembly - .36) / .64);
+ const particleOpacity = Math.min(1, assembly * 3);
  ctx.clearRect(0,0,width,height);
  ctx.lineWidth=.62;
- for (const {color,alpha,links} of edgeGroups) {
+ if (connections > 0) for (const {color,alpha,links} of edgeGroups) {
    ctx.beginPath();
    for (const {a,b} of links) {
      ctx.moveTo(a.sx,a.sy);ctx.lineTo(b.sx,b.sy);
    }
    ctx.strokeStyle=color;
-   ctx.globalAlpha=alpha;
+   ctx.globalAlpha=alpha*connections;
    ctx.stroke();
  }
  for(const n of screenOrder) {
-   ctx.globalAlpha=Math.min(.94,Math.max(.42,.62+n.depth/640));
+   ctx.globalAlpha=particleOpacity*Math.min(.94,Math.max(.42,.62+n.depth/640));
    ctx.fillStyle=n.g.color;
    ctx.beginPath();ctx.arc(n.sx,n.sy,n.pr,0,tau);ctx.fill();
  }
- for (const {node, x, y, w, h} of (compactGraph.matches ? [] : layoutLabels())) {
+ for (const {node, x, y, w, h} of (assembly < 1 || compactGraph.matches ? [] : layoutLabels())) {
    node.labelButton.style.transform = "translate(" + x + "px," + y + "px)";
 
    const edgeX = Math.max(x, Math.min(x + w, node.sx));
@@ -1281,7 +1289,64 @@ function draw() {
  }
  ctx.globalAlpha=1;
 }
+const sparkHold = 125;
+const burstDuration = 770;
+let introFinished = reducedMotion.matches;
+let introStarted;
+if (!introFinished) host.classList.add("atlas-prelude");
+
+function finishIntro() {
+ introFinished = true;
+ host.classList.remove("atlas-prelude");
+}
+
+function drawSpark(elapsed) {
+ const burst = Math.max(0, (elapsed - sparkHold) / 190);
+ if (burst >= 1) return;
+ const radius = 15 + Math.min(elapsed / sparkHold, 1) * 8 + burst * 16;
+ const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+ glow.addColorStop(0, "#fff");
+ glow.addColorStop(.14, "#f5f5ff");
+ glow.addColorStop(.3, "#e5e9ff78");
+ glow.addColorStop(1, "#adb9f500");
+ ctx.globalAlpha = 1 - burst;
+ ctx.fillStyle = glow;
+ ctx.beginPath();ctx.arc(cx,cy,radius,0,tau);ctx.fill();
+ ctx.globalAlpha = 1;
+}
+
+function drawOpening(now) {
+ const elapsed = introStarted === undefined ? 0 : now - introStarted;
+ if (elapsed < sparkHold) {
+   ctx.clearRect(0,0,width,height);
+   drawSpark(elapsed);
+   return;
+ }
+
+ project();
+ const progress = Math.min(1, (elapsed - sparkHold) / (burstDuration - sparkHold));
+ const eased = 1 - (1 - progress) ** 3;
+ // Start from the spark, then unwind a slight twist as the points reach the map.
+ const angle = .24 * (1 - eased);
+ const cos = Math.cos(angle), sin = Math.sin(angle);
+ for (const node of screenOrder) {
+   const dx = node.sx - cx, dy = node.sy - cy;
+   node.sx = cx + (dx*cos - dy*sin)*eased;
+   node.sy = cy + (dx*sin + dy*cos)*eased;
+   node.pr *= .52 + .48*eased;
+ }
+ if (elapsed >= 490 && !host.classList.contains("atlas-copy-visible")) host.classList.add("atlas-copy-visible");
+ draw(progress);
+ drawSpark(elapsed);
+}
+
 function frame(now) {
+ if (!introFinished && introStarted !== undefined && now - introStarted >= burstDuration) finishIntro();
+ if (!introFinished) {
+   if (width && height) drawOpening(now);
+   if (visible) raf = requestAnimationFrame(frame);
+   return;
+ }
  const dt=last?Math.min(50,now-last):16.67;last=now;
  if(!drag && (details.open || (!labelLayer.matches(":hover") && !shadow.activeElement?.matches(".graph-label:focus-visible")))) {
    rotationRate+=(Number(auto)*.0001-rotationRate)*(1-Math.exp(-dt/530));
@@ -1299,9 +1364,13 @@ function frame(now) {
 let visible=false,raf=0;
 new IntersectionObserver(([entry])=>{
  visible=entry.isIntersecting;
+ if (!introFinished && introStarted === undefined && entry.intersectionRatio >= .20) introStarted = performance.now();
  if(visible && !raf){last=0;raf=requestAnimationFrame(frame);}
- if(!visible && raf){cancelAnimationFrame(raf);raf=0;}
-}).observe(canvas);
+ if(!visible && raf){
+   cancelAnimationFrame(raf);raf=0;
+   if (introStarted !== undefined && !introFinished) finishIntro();
+ }
+}, { threshold: [0, .20] }).observe(canvas);
 
 function point(event) {
  const rect=canvas.getBoundingClientRect();
@@ -1318,6 +1387,10 @@ function hit(p) {
 }
 function beginDrag(event) {
  if(drag||event.button!==0) return;
+ if (!introFinished) {
+   if (event.pointerType === "touch") return;
+   finishIntro();
+ }
  project();
  const p=point(event),node=hit(p);
  drag={id:event.pointerId,node,start:p,yaw,depth:node?.depth,dx:node?node.sx-p.x:0,dy:node?node.sy-p.y:0,moved:false};
@@ -1360,6 +1433,7 @@ canvas.addEventListener("pointerleave",()=>{if(!drag) hover=null;});
 reducedMotion.addEventListener("change", event => {
  auto = !event.matches;
  rotationRate = 0;
+ if (event.matches && !introFinished) finishIntro();
 });
 function changeZoom(factor) {if(!drag) zoom=Math.min(2.6,Math.max(.55,zoom*factor));}
 canvas.addEventListener("keydown",event=>{
