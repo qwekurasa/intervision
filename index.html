@@ -88,11 +88,13 @@ button, summary { cursor: pointer; }
 .therapy-cases{display:flex;flex-direction:column;justify-content:center;padding:clamp(56px,8svh,100px) 0 16px;overflow:hidden}
 .cases-heading{text-align:center;padding:0 24px;margin-bottom:clamp(46px,8svh,90px)}
 .cases-heading>p{font-size:12px;color:#777;margin-top:12px}
-.case-track{--case-gutter:max(var(--gutter),calc((100vw - 1504px)/2));--case-size:min(620px,calc(100vw - 48px));display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-y;cursor:grab;padding:3px var(--case-gutter);padding-right:calc(100% - var(--case-gutter) - var(--case-size));outline-offset:-3px}
+.case-track{--case-size:min(620px,calc(100% - 72px));display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-y;cursor:grab;padding:3px calc((100% - var(--case-size)) / 2);outline-offset:-3px}
 .case-track::-webkit-scrollbar{display:none}
 .case-track.is-freely-positioned{scroll-snap-type:none}
 .case-track.is-dragging{cursor:grabbing;user-select:none}
-.case-card{flex:0 0 min(620px,calc(100vw - 48px));scroll-snap-align:start;scroll-margin-inline:max(var(--gutter),calc((100vw - 1504px)/2));border:1px solid #494949;border-radius:var(--frame-radius)}
+.case-card{flex:0 0 min(620px,calc(100vw - 72px));scroll-snap-align:center;border:1px solid #494949;border-radius:var(--frame-radius)}
+.case-card:not(.is-current){transform:scale(.94);opacity:.69}
+@media(prefers-reduced-motion:no-preference){.case-card{transition:transform .28s ease,opacity .28s ease}}
 .case-inner{padding:34px 40px 24px;color:#bbb}
 .case-inner h3{display:flex;align-items:baseline;gap:5px;font:700 12px/1.25 Arial,sans-serif;color:#eee;margin:0 0 13px}
 .case-inner h3>span{font-size:20px;letter-spacing:-.05em}
@@ -141,7 +143,7 @@ button, summary { cursor: pointer; }
  .specialist-info h3{font-size:17px}.specialist-info p{font-size:11px}
  .specialists-note{margin-top:32px;font-size:12px}
  .therapy-cases{padding-top:50px}.cases-heading{margin-bottom:35px}
- .case-track{gap:14px;padding-inline:24px}.case-card{scroll-margin-inline:24px}
+ .case-track{gap:14px}
  .case-inner{padding:24px 23px}
  .case-body{grid-template-columns:62px minmax(0,1fr);gap:16px}.case-art svg{width:62px;height:90px}
  .case-inner p,.case-inner li,.case-inner h4,.case-facts{font-size:12px;line-height:1.35}
@@ -182,8 +184,7 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
  .section-heading h2,.cases-heading h2{font-size:22px}.section-heading>p{font-size:14px;line-height:1.5;margin-top:14px}
  .specialists-note{margin-top:30px;font-size:14px}.specialists-note small{font-size:12px;line-height:1.5}
  .therapy-cases{padding-top:44px}.cases-heading{padding-inline:var(--gutter);margin-bottom:28px}.cases-heading>p{font-size:13px}
- .case-track{--case-size:calc(100vw - var(--gutter)*2);padding-inline:var(--gutter);gap:14px;scroll-padding-inline:var(--gutter)}
- .case-card{flex-basis:var(--case-size);scroll-margin-inline:0}.case-inner{padding:24px 20px}
+ .case-inner{padding:24px 20px}
  .case-inner h3{font-size:14px;line-height:1.4;gap:8px;margin-bottom:16px}.case-inner h3>span{font-size:22px}
  .case-inner p,.case-inner li,.case-inner h4,.case-facts{font-size:14px;line-height:1.5}.case-inner h4{margin-bottom:7px}.case-inner p{margin-bottom:14px}
  .case-body{display:flow-root}.case-art{float:right;width:52px;margin:6px 0 12px 12px}.case-art .case-face-svg{width:52px;height:72px}
@@ -348,51 +349,84 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
 (() => {
  const track=document.querySelector('.case-track');
  const cards=[...track.querySelectorAll('.case-card')];
- const stride=()=>cards[0].getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap);
- const current=()=>Math.max(0,Math.min(cards.length-1,Math.round(track.scrollLeft/stride())));
  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
  const clampIndex = index => Math.max(0, Math.min(cards.length - 1, index));
- const go = index => {
-  clearWheelTarget();
-  track.scrollTo({ left: clampIndex(index) * stride(), behavior: 'instant' });
- };
-
+ let stride = 1;
+ let activeIndex = -1;
  let drag = null;
- let wheelTarget;
- let wheelTimer;
- function clearWheelTarget() {
-  wheelTarget = undefined;
-  clearTimeout(wheelTimer);
+ let wheelFrame = 0;
+
+ const current = () => clampIndex(Math.round(track.scrollLeft / stride));
+ function updateCurrent() {
+  const index = current();
+  if (index === activeIndex) return;
+  if (activeIndex >= 0) {
+   cards[activeIndex].classList.remove('is-current');
+   cards[activeIndex].removeAttribute('aria-current');
+  }
+  cards[index].classList.add('is-current');
+  cards[index].setAttribute('aria-current', 'true');
+  activeIndex = index;
  }
- track.addEventListener('scrollend', clearWheelTarget);
- window.addEventListener('resize', clearWheelTarget);
+
+ function stopWheelAnimation() {
+  cancelAnimationFrame(wheelFrame);
+  wheelFrame = 0;
+ }
+
+ function go(index) {
+  stopWheelAnimation();
+  track.scrollTo({ left: clampIndex(index) * stride, behavior: 'instant' });
+  updateCurrent();
+ }
+
+ function measure() {
+  stopWheelAnimation();
+  stride = cards[1].offsetLeft - cards[0].offsetLeft;
+  updateCurrent();
+ }
+
+ measure();
+ new ResizeObserver(measure).observe(track);
+ track.addEventListener('scroll', updateCurrent, { passive: true });
+
  track.addEventListener('wheel', event => {
   if (drag || !event.target.closest('.case-card') || !event.cancelable || event.defaultPrevented ||
       event.ctrlKey || event.metaKey || event.shiftKey || !event.deltaY ||
-      Math.abs(event.deltaX) >= Math.abs(event.deltaY)) {
-   clearWheelTarget();
+      Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+
+  if (wheelFrame) {
+   event.preventDefault();
    return;
   }
+
   const direction = Math.sign(event.deltaY);
   const max = track.scrollWidth - track.clientWidth;
-  const boundary = direction < 0 ? track.scrollLeft <= 1 : track.scrollLeft >= max - 1;
-  const targetAtBoundary = wheelTarget === undefined || wheelTarget === (direction < 0 ? 0 : cards.length - 1);
-  if (boundary && targetAtBoundary) return;
-
+  const start = track.scrollLeft;
+  if (direction < 0 ? start <= 1 : start >= max - 1) return;
   event.preventDefault();
-  const next = clampIndex((wheelTarget ?? current()) + direction);
-  if (next === wheelTarget) return;
-  wheelTarget = next;
-  track.scrollTo({
-   left: Math.min(max, wheelTarget * stride()),
-   behavior: reducedMotion.matches ? 'instant' : 'smooth'
-  });
-  clearTimeout(wheelTimer);
-  wheelTimer = setTimeout(clearWheelTarget, 800);
+
+  // From a free drag position, visit the next center in the requested direction.
+  const index = direction > 0 ? Math.floor((start + 1) / stride) + 1 : Math.ceil((start - 1) / stride) - 1;
+  if (reducedMotion.matches) {
+   go(index);
+   return;
+  }
+  const end = Math.min(max, clampIndex(index) * stride);
+  track.classList.add('is-freely-positioned');
+  const began = performance.now();
+
+  function step(now) {
+   const progress = Math.min(1, (now - began) / 560);
+   const easing = progress * progress * (3 - 2 * progress);
+   track.scrollTo({ left: start + (end - start) * easing, behavior: 'instant' });
+   wheelFrame = progress < 1 ? requestAnimationFrame(step) : 0;
+  }
+  wheelFrame = requestAnimationFrame(step);
  }, { passive: false });
  track.addEventListener('keydown',event=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(event.key)){event.preventDefault();event.stopPropagation();go(event.key==='Home'?0:event.key==='End'?cards.length-1:current()+(event.key==='ArrowRight'?1:-1));}});
  track.addEventListener('pointerdown', event => {
-  clearWheelTarget();
+  stopWheelAnimation();
   if (event.pointerType === 'touch') {
    track.classList.remove('is-freely-positioned');
    return;
