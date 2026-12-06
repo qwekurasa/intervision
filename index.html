@@ -203,7 +203,7 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
  .hero{height:auto;min-height:420px}.hero-copy{min-height:420px;padding-block:35px}
  .specialists{padding-block:40px}.therapy-cases{padding-top:40px}.field-footer{padding-top:27px}
 }
-</style><link rel="stylesheet" href="./practice.css?v=monochrome"><script src="./atlas.js?v=opening" defer></script><script src="./practice.js?v=compact" defer></script><script src="./case-flower.js" defer></script></head><body>
+</style><link rel="stylesheet" href="./practice.css?v=editorial-grid"><script src="./atlas.js?v=opening" defer></script><script src="./practice.js?v=compact" defer></script><script src="./case-flower.js" defer></script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="brain" viewBox="0 0 66 66"><g fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M25 4C18 4 11 11 10 18C2 24 1 36 7 44C8 55 18 63 26 62C32 59 32 48 28 40C24 31 16 28 15 21C13 15 18 8 24 6C30 3 33 8 30 14C25 23 25 26 32 33C40 41 41 47 37 56C34 64 42 63 47 60C55 55 59 50 59 43C66 35 65 23 58 17C56 10 49 4 40 4C34 5 35 12 38 17C43 25 52 27 57 20"/><path d="M7 44C12 38 20 38 25 43M10 19C9 26 14 29 18 32C24 37 20 40 16 40M32 34C38 38 39 29 46 27L53 24M40 47C42 41 50 45 58 38M38 57C42 48 52 49 57 46"/></g></symbol></svg>
 <main><section class="hero" id="start" aria-label="Знакомство с intervision"><img id="heroPhoto" class="hero-photo" src="./assets/hero-session.webp" alt="" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async">
 
@@ -214,7 +214,7 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
     <a href="#cases">Кейсы</a>
     <a href="#first-visit">Первая встреча</a>
   </div>
-  <a class="hero-nav-book" href="#team">Записаться <span aria-hidden="true">↗</span></a>
+  <a class="hero-nav-book" href="#team">Записаться <span aria-hidden="true"></span></a>
 </nav>
 <div class="hero-copy"><div class="lock"><h1 class="brand" data-reveal><svg aria-hidden="true"><use href="#brain"/></svg>intervision</h1></div>
 <div class="intro"><p data-reveal>Intervision — онлайн-практика психологов и психиатров, где можно получить помощь при тревоге, панических атаках, депрессии и других психологических трудностях. Мы помогаем разобраться в том, что вас беспокоит, и найти специалиста, который поддержит вас на пути к улучшению самочувствия.</p></div></div>
@@ -222,25 +222,34 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
 <section id="atlas" aria-label="Карта психических расстройств"></section>
 <section class="landing-info landing-topics" id="topics" aria-labelledby="topics-title">
   <div class="section-shell">
-    <div class="landing-info-head">
-      <h2 id="topics-title" class="landing-section-label" data-reveal>С чем можно обратиться</h2>
-      <div>
-        <p class="landing-statement" data-reveal>Можно начать с того, <span>что беспокоит сейчас.</span></p>
-        <p class="landing-info-note" data-reveal>Формулировать точный запрос заранее необязательно.</p>
+    <div class="landing-info-head topics-intro">
+      <h2 id="topics-title" class="landing-section-label" data-reveal>Психологическая помощь</h2>
+      <p class="landing-statement" data-reveal>Можно начать с того, <span>что беспокоит сейчас.</span></p>
+      <a class="landing-book-link" href="#team">Наши специалисты</a>
+      <div class="topics-team">
+        <div class="topics-portraits" aria-hidden="true">
+          <img src="./assets/specialist-strict-1.webp" width="44" height="44" loading="lazy" alt="">
+          <img src="./assets/specialist-strict-2.webp" width="44" height="44" loading="lazy" alt="">
+          <img src="./assets/specialist-strict-3.webp" width="44" height="44" loading="lazy" alt="">
+          <img src="./assets/specialist-strict-4.webp" width="44" height="44" loading="lazy" alt="">
+        </div>
+        <p data-reveal>На первой встрече можно обсудить то, что мешает жить. Формулировать точный запрос заранее необязательно.</p>
       </div>
     </div>
+    <p class="topics-display" data-reveal>С чем можно <span>обратиться</span></p>
     <div class="landing-topic-grid">
-      <article>
-        <h3 data-reveal>Тревога и напряжение</h3>
-        <p data-reveal>Беспокойство сложно отпустить, а привычные ситуации стали пугать.</p>
+      <article class="topic-tile topic-anxiety">
+        <span class="topic-index">Тревога</span>
+        <div><h3 data-reveal>Паника и напряжение</h3><p data-reveal>Беспокойство сложно отпустить, а привычные ситуации стали пугать.</p></div>
       </article>
-      <article>
-        <h3 data-reveal>Усталость и выгорание</h3>
-        <p data-reveal>Сил не хватает даже после отдыха, а привычные занятия больше не радуют.</p>
+      <article class="topic-tile topic-fatigue">
+        <img src="./assets/footer-field.webp" alt="" loading="lazy" width="2172" height="724">
+        <span class="topic-index">Выгорание</span>
+        <div><h3 data-reveal>Когда не хватает сил</h3><p data-reveal>Даже после отдыха привычные занятия больше не радуют.</p></div>
       </article>
-      <article>
-        <h3 data-reveal>Отношения и перемены</h3>
-        <p data-reveal>Трудно пережить расставание, отстоять свои границы или принять перемены.</p>
+      <article class="topic-tile topic-change">
+        <span class="topic-index">Отношения</span>
+        <div><h3 data-reveal>Границы и перемены</h3><p data-reveal>Трудно пережить расставание, отстоять свои границы или принять перемены.</p></div>
       </article>
     </div>
   </div>
@@ -367,20 +376,33 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
       </div>
     </div>
     <div class="visit-steps">
+      <details name="first-visit-steps">
+        <summary><span class="visit-label">Начало</span><span>Знакомимся</span></summary>
+        <div class="visit-panel">
+          <p>Специалист расскажет, как работает, и спросит, что привело вас на встречу. Можно рассказать столько, сколько вам комфортно.</p>
+        </div>
+      </details>
       <details name="first-visit-steps" open>
-        <summary>Знакомимся</summary>
-        <p>Специалист расскажет, как работает, и спросит, что привело вас на встречу. Можно рассказать столько, сколько вам комфортно.</p>
+        <summary><span class="visit-label">Разговор</span><span>Обсуждаем, что важно сейчас</span></summary>
+        <div class="visit-panel">
+          <aside class="visit-format">
+            <svg viewBox="0 0 66 66" aria-hidden="true"><use href="#brain"/></svg>
+            <span>Формат встречи <strong>Онлайн</strong></span>
+          </aside>
+          <div class="visit-panel-copy">
+            <strong>В своём темпе.</strong>
+            <p>Вместе разбираетесь, что вызывает трудности и каких изменений вам хотелось бы. Можно задать вопросы о подходе и формате консультаций.</p>
+          </div>
+          <a class="landing-book-link" href="#team">Выбрать специалиста</a>
+        </div>
       </details>
       <details name="first-visit-steps">
-        <summary>Обсуждаем, что важно сейчас</summary>
-        <p>Вместе разбираетесь, что вызывает трудности и каких изменений вам хотелось бы. Можно задать вопросы о подходе и формате консультаций.</p>
-      </details>
-      <details name="first-visit-steps">
-        <summary>Решаем, как двигаться дальше</summary>
-        <p>В конце обсуждаете возможные следующие шаги и решаете, хотите ли продолжить работу с этим специалистом.</p>
+        <summary><span class="visit-label">Итог</span><span>Решаем, как двигаться дальше</span></summary>
+        <div class="visit-panel">
+          <p>В конце обсуждаете возможные следующие шаги и решаете, хотите ли продолжить работу с этим специалистом.</p>
+        </div>
       </details>
     </div>
-    <a class="landing-book-link" href="#team">Выбрать специалиста <span aria-hidden="true"></span></a>
   </div>
 </section>
 <section class="specialists" id="team" aria-labelledby="team-title"><div class="section-shell">
