@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080808"><link rel="preload" as="image" href="./assets/hero-session.webp" fetchpriority="high"><link rel="preload" as="image" href="./assets/disorder-photos.webp" fetchpriority="high"><meta name="description" content="intervision — пространство психологической и психиатрической помощи. Подход, специалисты и запись на консультацию."><title>intervision — психологи и психиатры</title><style>:root {
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080808"><link rel="preload" as="image" href="./assets/hero-session.webp" fetchpriority="high"><meta name="description" content="intervision — пространство психологической и психиатрической помощи. Подход, специалисты и запись на консультацию."><title>intervision — психологи и психиатры</title><style>:root {
   font: 16px/1.35 Arial, sans-serif;
   color: #f2f2f2;
   background: #000;
@@ -7,11 +7,8 @@
   --gutter: clamp(24px, 3.8vw, 78px);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scrollbar-width: none; scroll-snap-type: y mandatory; }
-main > section, footer { scroll-snap-align: start; scroll-snap-stop: always; }
+html { scroll-padding-top: 85px; }
 body, main { background: #000; }
-html::-webkit-scrollbar { display: none; }
-html.is-section-moving { scroll-snap-type: none; scroll-behavior: auto; }
 body, h1, h2, h3, p { margin: 0; }
 a { color: inherit; text-underline-offset: .2em; }
 button, summary { cursor: pointer; }
@@ -19,7 +16,6 @@ button, summary { cursor: pointer; }
 
 .hero {
   position: relative;
-  height: 100svh;
   min-height: 100svh;
   overflow: hidden;
   isolation: isolate;
@@ -29,18 +25,6 @@ button, summary { cursor: pointer; }
 .hero { background: #000; color: #fff; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: 0; background: rgba(0,0,0,.18); pointer-events: none; }
 .hero .lock svg { color: inherit; }
-.site-loader { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; background: #000; color: #eee; transition: opacity .4s ease, visibility .4s ease; }
-.site-loader[hidden] { display: none; }
-.site-loader.is-finished { opacity: 0; visibility: hidden; pointer-events: none; }
-.loader-brain { width: 76px; height: 76px; overflow: visible; animation: brain-breathe 2.6s ease-in-out infinite; }
-@keyframes brain-breathe {
-  0%, 100% { opacity: .2; transform: scale(.94); filter: drop-shadow(0 0 2px #ffffff20); }
-  50% { opacity: .95; transform: scale(1.03); filter: drop-shadow(0 0 12px #ffffff70); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .loader-brain { animation: none; opacity: .8; }
-  .site-loader { transition: none; }
-}
 .hero-copy {
   position: relative;
   z-index: 1;
@@ -52,8 +36,6 @@ button, summary { cursor: pointer; }
   justify-content: center;
   gap: 28px;
   padding: 48px var(--gutter);
-  transform: scale(.6);
-  transform-origin: center;
 }
 .brand {
   display: inline-flex;
@@ -77,28 +59,9 @@ button, summary { cursor: pointer; }
   line-height: 1.35;
   text-wrap: pretty;
 }
-.enter .hero-copy { animation: appear .6s both; }
-@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
-
-
-.specialists,.therapy-cases{min-height:100svh;background:#000;color:#ddd}
+.therapy-cases{background:#000;color:#ddd}
 .section-shell{width:min(calc(100% - var(--gutter)*2),1504px);margin:auto}
 .specialists{display:grid;align-content:center;padding:clamp(64px,9svh,110px) 0}
-.section-heading h2,.cases-heading h2{font:400 20px/1.3 Arial,sans-serif;letter-spacing:-.02em;color:#eee}
-.section-heading>p{max-width:530px;font-size:13px;line-height:1.25;color:#aaa;margin-top:18px}
-.specialist-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:60px}
-.specialist-card{position:relative;overflow:hidden;border:1px solid #494949;border-radius:10px;background:#000}
-.card-mark{position:absolute;top:10px;left:10px;z-index:1;display:grid;place-items:center;width:25px;height:25px;padding:3px;border-radius:50%;background:#000;color:#eee}
-.card-mark svg{width:100%;height:100%}
-.specialist-card>img{display:block;width:100%;height:clamp(230px,30svh,358px);object-fit:contain;object-position:center bottom;filter:grayscale(1)}
-.specialist-info{border-top:1px solid #494949;padding:11px 18px 18px}
-.specialist-info h3{font:700 20px/1.15 Arial,sans-serif;letter-spacing:-.025em}
-.specialist-info em{font-style:normal;color:#aaa}
-.specialist-info>span{display:none}
-.specialist-info p{margin:11px 0 8px;font-size:12px;line-height:1.3;color:#aaa}
-.specialist-info a{font-size:12px;line-height:1.5;color:#eee;text-underline-offset:4px}
-.specialists-note{max-width:510px;margin-top:60px;font-size:13px;line-height:1.25;color:#aaa}
-.specialists-note small{display:block;font-size:11px;color:#666;margin-top:13px}
 .therapy-cases{display:flex;flex-direction:column;justify-content:center;padding:clamp(56px,8svh,100px) 0;overflow:hidden}
 .cases-heading{text-align:center;padding:0 24px;margin-bottom:clamp(46px,8svh,90px)}
 .cases-heading>p{font-size:12px;color:#777;margin-top:12px}
@@ -143,15 +106,9 @@ button, summary { cursor: pointer; }
 .footer-nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .footer-nav .muted{color:#aaa}
 @media(max-width:1100px){
- .specialist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .specialist-card>img{height:clamp(260px,35vw,390px)}
  .footer-content{gap:28px}.footer-nav{font-size:9.1px;gap:18px}.footer-brand p{font-size:9.75px}
 }
 @media(max-width:650px){
- .specialists{padding-block:52px}.specialist-grid{gap:12px;margin-top:34px}
- .specialist-card>img{height:240px}.specialist-info{padding:10px 12px 14px}
- .specialist-info h3{font-size:17px}.specialist-info p{font-size:11px}
- .specialists-note{margin-top:32px;font-size:12px}
  .therapy-cases{padding-block:50px}.cases-heading{margin-bottom:35px}
  .case-track{gap:14px;padding-inline:24px}.case-card{scroll-margin-inline:24px}
  .case-inner{padding:24px 23px;height:clamp(490px,65svh,620px)}
@@ -162,82 +119,92 @@ button, summary { cursor: pointer; }
  .footer-landscape{min-height:50svh;height:65svh;width:100%;object-fit:cover}
  .footer-brand p{font-size:9.75px;line-height:1.35}
 }
-@media(max-width:400px){.specialist-grid{grid-template-columns:1fr}.specialist-card>img{height:330px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.enter .hero-copy{animation:none}}
-
-.specialist-card>img{background:#000}
 .case-face{display:block;width:92px;height:118px;background:currentColor;-webkit-mask-image:var(--face);mask-image:var(--face);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
 .field-footer{display:flex;flex-direction:column;justify-content:space-between;align-content:normal;padding-top:clamp(54px,7svh,86px)}
-.footer-start{width:min(100%,1504px);margin:0 auto}
-.footer-eyebrow{display:block;font:11px/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#777;margin-bottom:22px}
-.footer-invite{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,6vw,120px);align-items:end}
-.footer-invite h2{font:400 clamp(30px,3vw,54px)/1.08 Arial,sans-serif;letter-spacing:-.04em;color:#e0e0e0}
-.footer-invite p{max-width:400px;font:14px/1.5 Arial,sans-serif;color:#999}
-.footer-start-link{display:inline-flex;align-items:center;gap:32px;margin-top:22px;padding:12px 17px;border:1px solid #555;border-radius:4px;color:#ddd;text-decoration:none;font:13px/1.2 Arial,sans-serif}
-.footer-start-link:hover{border-color:#aaa}
-.footer-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px;list-style:none;padding:0;margin:48px 0 0}
-.footer-steps li{display:flex;align-items:start;gap:18px;border-top:1px solid #292929;padding-top:17px}
-.footer-steps b{font:12px/1.4 Arial,sans-serif;color:#606060}
-.footer-steps h3{font:400 14px/1.4 Arial,sans-serif;color:#bbb;margin:0 0 6px}
-.footer-steps p{max-width:300px;font:12px/1.5 Arial,sans-serif;color:#777}
-.field-footer .footer-content{margin:clamp(70px,13svh,155px) auto 0}
-@media(max-width:650px){.case-face{width:62px;height:90px}.footer-invite{grid-template-columns:1fr;gap:20px}.footer-invite h2{font-size:34px}.footer-steps{gap:20px;grid-template-columns:1fr;margin-top:32px}.footer-steps li{gap:15px}.field-footer{padding-top:48px}.field-footer .footer-content{margin-top:100px}}
+@media(max-width:650px){.case-face{width:62px;height:90px}.field-footer{padding-top:48px}}
 .case-art .case-face-svg{display:block;width:92px;height:118px;flex-shrink:0}@media(max-width:600px){.case-art .case-face-svg{width:62px;height:90px}}
-.process{position:relative;z-index:2}
-.process-heading{display:grid;grid-template-columns:1.2fr 1fr;gap:70px;align-items:end}
-.process-heading h2{font-size:clamp(34px,3.8vw,60px);font-weight:400;line-height:1.05;letter-spacing:-.045em;margin-top:24px;color:#ddd}
-.process-intro{max-width:440px;justify-self:end}.process-intro>p{font-size:14px;line-height:1.6;color:#999;margin-bottom:22px}
-.process-map{position:relative;margin:35px 0 0;padding-top:104px}
-.process-line{position:absolute;inset:0 0 auto;width:100%;height:130px;overflow:visible}
-.process-line path{fill:none;stroke-width:1;vector-effect:non-scaling-stroke}
-.process-line-base{stroke:#303030}.process-line-active{stroke:#bbb;clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 0 5px #aaa6)}
-.process-tabs{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
-.process-tab{position:relative;text-align:left;background:none;border:0;color:#727272;font:400 12px/1.35 Arial,sans-serif;padding:26px 8px 26px 0;transition:color .35s}
-.process-tab:hover,.process-tab.is-active{color:#eee}.process-step-number{display:block;font-size:10px;letter-spacing:.08em;margin-bottom:8px;color:#666}
-.process-dot{position:absolute;top:-16px;left:20%;width:7px;height:7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #555;transition:background .5s,box-shadow .5s}
-.process-tab:nth-child(1) .process-dot{left:20%;top:-13px}.process-tab:nth-child(2) .process-dot{left:35%;top:-76px}.process-tab:nth-child(3) .process-dot{left:50%;top:-13px}.process-tab:nth-child(4) .process-dot{left:65%;top:-76px}.process-tab:nth-child(5) .process-dot{left:80%;top:-33px}
-.process-tab.is-active .process-dot{background:#eee;box-shadow:0 0 0 5px #ffffff0d,0 0 18px #ffffff80;animation:process-breathe 3s ease-in-out infinite}
-.process-panel{border-top:1px solid #333;border-bottom:1px solid #242424;padding:24px 0 20px;outline-offset:8px}
-.process-panel-top{display:flex;justify-content:space-between;font-size:10px;color:#666;letter-spacing:.05em;margin-bottom:23px}
-.process-current{color:#aaa}.process-detail{display:grid;grid-template-columns:1.2fr 1fr;gap:70px;min-height:170px}
-.process-detail h3{font-size:clamp(20px,1.7vw,27px);line-height:1.25;font-weight:400;color:#d0d0d0;max-width:530px;margin:0 0 15px;letter-spacing:-.025em}
-.process-body{font-size:13px;line-height:1.65;color:#999;max-width:570px}
-.process-detail-right{width:100%;max-width:440px;justify-self:end}.process-detail ul{list-style:none;padding:0;margin:0;color:#aaa;font-size:12px;line-height:1.6}.process-detail li{padding:0 0 9px 18px;position:relative}.process-detail li:before{content:'·';position:absolute;left:0;color:#ddd}
-.process-result{padding-top:17px;border-top:1px solid #222;margin-top:5px}.process-result>span{display:block;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:#626262;margin-bottom:7px}.process-result p{font-size:12px;color:#ccc}
-.process-controls{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-top:28px}.process-controls>p{max-width:470px;font-size:10px;line-height:1.5;color:#666}.process-controls>div{display:flex;gap:10px}
-.process-controls button{width:36px;height:36px;border:1px solid #444;border-radius:50%;background:transparent;color:#bbb;font-size:18px;transition:border-color .3s,background .3s}
-.process-controls button:hover{border-color:#aaa;background:#ffffff0b}.process-controls button:disabled{opacity:.25;cursor:default}
-.process-detail.is-changing{animation:process-reveal .4s ease both}
-@keyframes process-reveal{from{opacity:.15;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-@keyframes process-breathe{50%{box-shadow:0 0 0 7px #ffffff06,0 0 24px #ffffff55}}
-@media(max-width:700px){.process-heading{grid-template-columns:1fr;gap:25px}.process-intro{justify-self:start;max-width:100%}.process-heading h2{font-size:36px}.process-map{margin-top:22px}.process-tab{font-size:10px;padding-right:6px;min-height:90px}.process-detail{grid-template-columns:1fr;gap:25px;min-height:355px}.process-detail-right{max-width:none;justify-self:start}.process-panel-top{font-size:9px}.process-hint{max-width:150px;text-align:right}.process-detail h3{font-size:22px}.process-body{font-size:13px}.process-controls>p{font-size:10px}.field-footer .footer-content{margin-top:95px}}
-@media(prefers-reduced-motion:reduce){.process-line-active,.process-tab,.process-dot{transition:none}.process-tab.is-active .process-dot,.process-detail.is-changing{animation:none}}
-.assets-loading{overflow:hidden!important}.loader-message{position:absolute;top:calc(50% + 65px);width:100%;text-align:center;color:#777;font:11px/1.5 Arial,sans-serif;letter-spacing:.02em}.loader-retry{display:block;margin:15px auto 0;background:none;color:#ccc;border:1px solid #444;border-radius:5px;padding:9px 14px;font:11px Arial,sans-serif}.loader-retry[hidden]{display:none} .specialist-card>img{height:clamp(260px,31svh,358px)}@media(max-width:600px){.specialist-card>img{height:330px}}.process-map{margin-top:0}.process-panel{border-bottom:0}.process-detail{min-height:180px}@media(max-width:700px){.process-detail{min-height:355px}}</style><script src="./atlas.js?v=photos-webp" defer></script></head><body>
+</style><link rel="stylesheet" href="./practice.css"><script src="./atlas.js?v=photos-webp" defer></script><script src="./practice.js" defer></script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="brain" viewBox="0 0 66 66"><g fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M25 4C18 4 11 11 10 18C2 24 1 36 7 44C8 55 18 63 26 62C32 59 32 48 28 40C24 31 16 28 15 21C13 15 18 8 24 6C30 3 33 8 30 14C25 23 25 26 32 33C40 41 41 47 37 56C34 64 42 63 47 60C55 55 59 50 59 43C66 35 65 23 58 17C56 10 49 4 40 4C34 5 35 12 38 17C43 25 52 27 57 20"/><path d="M7 44C12 38 20 38 25 43M10 19C9 26 14 29 18 32C24 37 20 40 16 40M32 34C38 38 39 29 46 27L53 24M40 47C42 41 50 45 58 38M38 57C42 48 52 49 57 46"/></g></symbol></svg>
-<div id="siteLoader" class="site-loader" role="status" aria-label="Загрузка сайта" hidden><svg class="loader-brain" viewBox="0 0 66 66" aria-hidden="true"><use href="#brain"/></svg><div class="loader-message"><button type="button" class="loader-retry" hidden>Повторить загрузку</button></div></div>
-<script>
-(() => {
-  const loader = document.getElementById('siteLoader');
-  loader.hidden = false;
-  document.documentElement.classList.add("assets-loading");
-})();
-</script>
+<header class="site-header">
+  <a class="header-brand" href="#start"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg>intervision</a>
+  <nav aria-label="Основное меню">
+    <a href="#team">Специалисты</a>
+    <a href="#why">Почему мы</a>
+    <a href="#atlas">Атлас</a>
+  </nav>
+  <button class="account-button" type="button" id="open-account">Личный кабинет</button>
+</header>
 <main><section class="hero" id="start" aria-label="Знакомство с intervision"><img id="heroPhoto" class="hero-photo" src="./assets/hero-session.webp" alt="" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async">
 
-<div class="hero-copy"><div class="lock"><h1 class="brand"><svg aria-hidden="true"><use href="#brain"/></svg>intervision</h1></div>
-<div class="intro"><p>Intervision — онлайн-практика психологов и психиатров, где можно получить помощь при тревоге, панических атаках, депрессии и других психологических трудностях. Мы помогаем разобраться в том, что вас беспокоит, и найти специалиста, который поддержит вас на пути к улучшению самочувствия.</p></div></div>
+<div class="hero-copy">
+  <p class="hero-label" data-reveal>Онлайн-практика психологов и психиатров</p>
+  <h1 data-reveal>Начните с разговора<br>о том, что важно.</h1>
+  <p class="intro" data-reveal>Помогаем разобраться с тревогой, паническими атаками и другими трудностями. Выберите специалиста и удобное время для первой встречи.</p>
+  <a class="hero-link" href="#team">Выбрать специалиста <span class="hero-arrow" aria-hidden="true"></span></a>
+</div>
+</section>
+<section class="specialists" id="team" aria-labelledby="team-title"><div class="section-shell">
+<header class="section-heading"><h2 id="team-title" data-reveal>Наши специалисты</h2><p data-reveal>Выберите специалиста, свободную дату и время. Профили и расписание демонстрационные.</p></header>
+<div class="specialist-grid">  <article class="specialist-card" data-specialist="1">
+    <div class="specialist-profile">
+      <img loading="lazy" decoding="async" src="./assets/specialist-strict-1.webp" alt="">
+      <div class="specialist-info">
+        <p class="specialist-role">Психолог</p>
+        <h3 id="specialist-1">Ася Ли</h3>
+        <p>7 лет практики. Работает с тревогой и паническими атаками в когнитивно-поведенческом подходе.</p>
+      </div>
+    </div>
+    <div class="booking-calendar" aria-labelledby="specialist-1" role="group"></div>
+  </article>
+  <article class="specialist-card" data-specialist="2">
+    <div class="specialist-profile">
+      <img loading="lazy" decoding="async" src="./assets/specialist-strict-2.webp" alt="">
+      <div class="specialist-info">
+        <p class="specialist-role">Психолог</p>
+        <h3 id="specialist-2">Майя Коул</h3>
+        <p>10 лет практики. Использует терапию принятия и ответственности в работе с утратой и переменами.</p>
+      </div>
+    </div>
+    <div class="booking-calendar" aria-labelledby="specialist-2" role="group"></div>
+  </article>
+  <article class="specialist-card" data-specialist="3">
+    <div class="specialist-profile">
+      <img loading="lazy" decoding="async" src="./assets/specialist-strict-3.webp" alt="">
+      <div class="specialist-info">
+        <p class="specialist-role">Психолог</p>
+        <h3 id="specialist-3">Нина Юн</h3>
+        <p>8 лет практики. Работает с образом тела и нарушениями пищевого поведения.</p>
+      </div>
+    </div>
+    <div class="booking-calendar" aria-labelledby="specialist-3" role="group"></div>
+  </article>
+  <article class="specialist-card" data-specialist="4">
+    <div class="specialist-profile">
+      <img loading="lazy" decoding="async" src="./assets/specialist-strict-4.webp" alt="">
+      <div class="specialist-info">
+        <p class="specialist-role">Психиатр</p>
+        <h3 id="specialist-4">Вера Ким</h3>
+        <p>32 года практики. Работает со взрослыми с расстройствами настроения.</p>
+      </div>
+    </div>
+    <div class="booking-calendar" aria-labelledby="specialist-4" role="group"></div>
+  </article></div>
+</div></section>
+<section class="why-section" id="why" aria-labelledby="why-title">
+  <div class="section-shell">
+    <header class="why-heading"><h2 id="why-title" data-reveal>Почему мы</h2>
+      <p data-reveal>На первой встрече можно начать с того, что беспокоит сейчас. Дальше вы вместе со специалистом определите, с чем и в каком темпе работать.</p>
+    </header>
+    <div class="why-grid">
+      <article><span class="why-icon why-match" aria-hidden="true"></span><h3 data-reveal>Специалист под ваш запрос</h3><p data-reveal>В профилях указаны опыт, подход и темы, с которыми работает каждый специалист.</p></article>
+      <article><span class="why-icon why-together" aria-hidden="true"></span><h3 data-reveal>Решения принимаем вместе</h3><p data-reveal>Обсуждаем ваши ожидания, выбираем цели и пересматриваем их по ходу работы.</p></article>
+      <article><span class="why-icon why-online" aria-hidden="true"></span><h3 data-reveal>Консультации онлайн</h3><p data-reveal>Выберите удобное время в календаре и найдите запись в личном кабинете.</p></article>
+    </div>
+  </div>
 </section>
 <section id="atlas" aria-label="Карта психических расстройств"></section>
-<section class="specialists" id="team" aria-labelledby="team-title"><div class="section-shell">
-<header class="section-heading"><h2 id="team-title">Психологи и психотерапевты</h2><p>Выберите специалиста, с которым хотелось бы начать разговор.</p></header>
-<div class="specialist-grid"><article class="specialist-card"><span class="card-mark"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg></span><img loading="lazy" src="./assets/specialist-strict-1.webp" alt=""><div class="specialist-info"><h3>Ася Ли <em>32</em></h3><span>Психолог</span><p>7 лет практики. Работает с тревогой и паническими атаками в когнитивно-поведенческом подходе.</p><a href="mailto:intervision@example.com?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%C2%B7%20%D0%90%D1%81%D1%8F%20%D0%9B%D0%B8">Записаться по почте</a></div></article>
-<article class="specialist-card"><span class="card-mark"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg></span><img loading="lazy" src="./assets/specialist-strict-2.webp" alt=""><div class="specialist-info"><h3>Майя Коул <em>36</em></h3><span>Психолог</span><p>10 лет практики. Использует терапию принятия и ответственности в работе с утратой и переменами.</p><a href="mailto:intervision@example.com?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%C2%B7%20%D0%9C%D0%B0%D0%B9%D1%8F%20%D0%9A%D0%BE%D1%83%D0%BB">Записаться по почте</a></div></article>
-<article class="specialist-card"><span class="card-mark"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg></span><img loading="lazy" src="./assets/specialist-strict-3.webp" alt=""><div class="specialist-info"><h3>Нина Юн <em>34</em></h3><span>Психолог</span><p>8 лет практики. Работает с образом тела и нарушениями пищевого поведения.</p><a href="mailto:intervision@example.com?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%C2%B7%20%D0%9D%D0%B8%D0%BD%D0%B0%20%D0%AE%D0%BD">Записаться по почте</a></div></article>
-<article class="specialist-card"><span class="card-mark"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg></span><img loading="lazy" src="./assets/specialist-strict-4.webp" alt=""><div class="specialist-info"><h3>Вера Ким <em>61</em></h3><span>Психиатр</span><p>32 года практики. Работает со взрослыми с расстройствами настроения.</p><a href="mailto:intervision@example.com?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%C2%B7%20%D0%92%D0%B5%D1%80%D0%B0%20%D0%9A%D0%B8%D0%BC">Записаться по почте</a></div></article></div>
-<div class="specialists-note"><p>Здесь можно выбрать специалиста по своему запросу: тревога, выгорание, отношения, самооценка и другие трудности. В карточках указаны специализация, опыт и подход к работе. Первая встреча помогает обсудить запрос, задать вопросы и понять, комфортно ли вам работать вместе.</p><small>Демонстрационные профили.</small></div>
-</div></section>
 <section class="therapy-cases" id="cases" aria-labelledby="cases-title">
-<header class="cases-heading"><h2 id="cases-title">Процесс лечения пациентов</h2><p>Разные запросы. Индивидуальный путь работы.</p></header>
+<header class="cases-heading"><h2 id="cases-title" data-reveal>Процесс лечения пациентов</h2><p data-reveal>Разные запросы. Индивидуальный путь работы.</p></header>
 <div class="case-track" tabindex="0" role="region" aria-label="Девять иллюстративных кейсов. Перетаскивайте карточки или используйте стрелки."><article class="case-card" aria-label="Кейс 1 из 9: Жизнь в ожидании панической атаки">
 <div class="case-inner" tabindex="0">
 <h3><span>01</span> Жизнь в ожидании панической атаки</h3>
@@ -350,105 +317,35 @@ button, summary { cursor: pointer; }
 <div class="cases-caption"><p>Иллюстративные сценарии: персонажи, сроки и результаты вымышлены. Реальный план терапии и её продолжительность подбираются индивидуально.</p><span>Перетащите карточки мышью или используйте стрелки.</span><nav aria-label="Описания подходов"><a href="https://www.nimh.nih.gov/health/topics/psychotherapies" target="_blank" rel="noopener noreferrer">О психотерапии · NIMH</a><a href="https://www.nhs.uk/tests-and-treatments/cognitive-behavioural-therapy-cbt/" target="_blank" rel="noopener noreferrer">О КПТ · NHS</a></nav></div>
 </section>
 </main>
-<footer class="field-footer" id="footer"><div class="footer-start process" id="process" aria-label="Этапы работы"><div class="process-map"><svg class="process-line" viewBox="0 0 1000 130" preserveAspectRatio="none" aria-hidden="true"><path class="process-line-base" d="M40 95 C125 95 175 32 270 32 S405 95 500 95 S635 32 730 32 S865 75 960 75"/><path class="process-line-active" pathLength="100" d="M40 95 C125 95 175 32 270 32 S405 95 500 95 S635 32 730 32 S865 75 960 75"/></svg><div class="process-tabs" role="tablist" aria-label="Этапы работы"><button class="process-tab is-active" id="process-tab-0" role="tab" aria-selected="true" aria-controls="process-panel" tabindex="0" data-step="0"><span class="process-dot" aria-hidden="true"></span><span class="process-step-number">01</span><span>Знакомство</span></button><button class="process-tab" id="process-tab-1" role="tab" aria-selected="false" aria-controls="process-panel" tabindex="-1" data-step="1"><span class="process-dot" aria-hidden="true"></span><span class="process-step-number">02</span><span>Ваш запрос</span></button><button class="process-tab" id="process-tab-2" role="tab" aria-selected="false" aria-controls="process-panel" tabindex="-1" data-step="2"><span class="process-dot" aria-hidden="true"></span><span class="process-step-number">03</span><span>Практика</span></button><button class="process-tab" id="process-tab-3" role="tab" aria-selected="false" aria-controls="process-panel" tabindex="-1" data-step="3"><span class="process-dot" aria-hidden="true"></span><span class="process-step-number">04</span><span>Обратная связь</span></button><button class="process-tab" id="process-tab-4" role="tab" aria-selected="false" aria-controls="process-panel" tabindex="-1" data-step="4"><span class="process-dot" aria-hidden="true"></span><span class="process-step-number">05</span><span>Самостоятельная опора</span></button></div></div>
-<div class="process-panel" id="process-panel" role="tabpanel" aria-labelledby="process-tab-0" tabindex="0"><div class="process-panel-top"><span class="process-current">01 / 05</span><span class="process-hint">Нажмите на этап или используйте стрелки</span></div><div class="process-detail"><div><h3>Можно начать с того, что сейчас беспокоит.</h3><p class="process-body">На первой встрече вы рассказываете о себе столько, сколько готовы. Специалист задаёт уточняющие вопросы, объясняет формат работы и отвечает на ваши вопросы.</p></div><div class="process-detail-right"><ul><li>Обсуждаем ситуацию и ожидания</li><li>Знакомимся с подходом специалиста</li><li>Проверяем, комфортно ли работать вместе</li></ul><div class="process-result"><span>Что берём с собой</span><p>Понимание следующего шага</p></div></div></div></div></div><img class="footer-landscape" src="./assets/footer-field.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
-<div class="footer-content"><div class="footer-brand"><a class="brand" href="#start"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg>intervision</a><p>Перестань откладывать самые ключевые<br>проблемы в жизни и начни их решать.</p></div>
-<nav class="footer-nav" aria-label="Разделы сайта"><div><a href="#team">компания</a><a href="#start">о проекте</a><a href="mailto:intervision@example.com">контакты</a><a href="mailto:intervision@example.com?subject=Сотрудничество">сотрудничество</a></div><div><span>местоположение</span><span class="muted">онлайн</span><a href="#cases">рекомендации</a><a href="#cases">методы работы</a></div><div><a href="#atlas">расстройства</a><a href="#team">специалисты</a><a href="#cases">истории работы</a><a href="mailto:intervision@example.com?subject=Запись%20на%20консультацию">записаться</a></div></nav></div></footer><script>
-(() => {
-  const loader = document.getElementById('siteLoader'), retry=loader.querySelector('.loader-retry');
-  let finished=false,running=false;
-  window.intervisionReadyImages=[];
-  function reveal(){if(finished)return;finished=true;document.documentElement.classList.remove('assets-loading');document.querySelector('.hero').classList.add('enter');loader.classList.add('is-finished');setTimeout(()=>{loader.hidden=true;},450);}
-  function prepareImage(src){return new Promise((resolve,reject)=>{const img=new Image();img.decoding='async';window.intervisionReadyImages.push(img);let timer=setTimeout(()=>reject(new Error('image timeout')),25000);img.onload=async()=>{try{await img.decode();clearTimeout(timer);resolve();}catch(e){clearTimeout(timer);reject(e);}};img.onerror=()=>{clearTimeout(timer);reject(new Error('image load'));};img.src=src;});}
-  async function prepare(){if(running||finished)return;running=true;retry.hidden=true;const sources=[...new Set([...document.images].map(img=>img.currentSrc||img.src).filter(Boolean).concat(new URL('./assets/disorder-photos.webp',location.href).href))];try{await Promise.all([document.fonts.ready,...sources.map(src=>prepareImage(src)),new Promise(resolve=>{if(document.readyState==='complete')resolve();else window.addEventListener('load',resolve,{once:true});})]);reveal();}catch(e){retry.hidden=false;}finally{running=false;}}
-  retry.addEventListener('click',prepare);prepare();window.addEventListener('pageshow',event=>{if(event.persisted&&finished)reveal();});
-})();
-</script><script>
-(() => {
-  const root = document.documentElement;
-  const blocks = [...document.querySelectorAll('main > section, footer')];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let moving = false, releaseAt = 0, lastWheel = 0, total = 0, lastInput = 0;
-  const modalOpen = () => document.getElementById('atlas')?.shadowRoot?.querySelector('dialog[open]');
-  function moveTo(target) {
-    const start = scrollY;
-    const end = Math.max(0, Math.min(target, root.scrollHeight - innerHeight));
-    if (Math.abs(end - start) < 2) return;
-    moving = true;
-    root.classList.add('is-section-moving');
-    const duration = reduced.matches ? 0 : 1200;
-    const started = performance.now();
-    function step(now) {
-      const t = duration ? Math.min(1, (now - started) / duration) : 1;
-      const eased = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      scrollTo({top: start + (end - start) * eased, behavior: 'instant'});
-      if (t < 1) requestAnimationFrame(step);
-      else {
-        moving = false;
-        releaseAt = Math.max(performance.now() + 180, lastWheel + 220);
-        root.classList.remove('is-section-moving');
-      }
-    }
-    requestAnimationFrame(step);
-  }
-  function advance(direction) {
-    const y = scrollY;
-    let index = 0;
-    for (let i = 0; i < blocks.length; i++) {
-      if (blocks[i].offsetTop <= y + 3) index = i;
-    }
-    const current = blocks[index];
-    const top = current.offsetTop;
-    const bottom = top + current.offsetHeight - innerHeight;
-    // Long sections remain readable before continuing to the next screen.
-    if (direction > 0 && y < bottom - 4) return moveTo(Math.min(bottom, y + innerHeight * .8));
-    if (direction < 0 && y > top + 4) return moveTo(Math.max(top, y - innerHeight * .8));
-    const next = blocks[index + direction];
-    if (next) moveTo(direction < 0 ? Math.max(next.offsetTop, next.offsetTop + next.offsetHeight - innerHeight) : next.offsetTop);
-  }
-  addEventListener('wheel', event => {
-    if (event.ctrlKey || event.metaKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.composedPath().some(node => node?.classList?.contains('case-inner') && node.scrollHeight > node.clientHeight) || modalOpen()) return;
-    if (!event.deltaY) return;
-    event.preventDefault();
-    const now = performance.now();
-    lastWheel = now;
-    if (moving || now < releaseAt) { total = 0; return; }
-    if (now - lastInput > 160 || Math.sign(total) !== Math.sign(event.deltaY)) total = 0;
-    lastInput = now;
-    total += event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
-    if (Math.abs(total) >= 24) { const direction = Math.sign(total); total = 0; advance(direction); }
-  }, {passive: false});
-  addEventListener('keydown', event => {
-    if (modalOpen() || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
-    const target = event.composedPath()[0];
-    if (target?.matches?.('input,textarea,select,button,a,canvas,[contenteditable="true"]')) return;
-    const direction = event.key === 'PageDown' || (event.code === 'Space' && !event.shiftKey) ? 1 :
-      event.key === 'PageUp' || (event.code === 'Space' && event.shiftKey) ? -1 : 0;
-    if (!direction && event.key !== 'Home' && event.key !== 'End') return;
-    event.preventDefault();
-    if (moving) return;
-    if (direction) advance(direction);
-    else moveTo(event.key === 'Home' ? 0 : root.scrollHeight - innerHeight);
-  });
-  document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
-    const id = link.getAttribute('href');
-    if (!id || id === '#') return;
-    const target = document.querySelector(id);
-    if (!target || moving) return;
-    event.preventDefault();
-    history.pushState(null, '', id);
-    moveTo(target.offsetTop);
-  }));
-})();
-</script><script>
+<footer class="field-footer" id="footer"><img class="footer-landscape" src="./assets/footer-field.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
+<div class="footer-content"><div class="footer-brand"><a class="brand" href="#start"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg>intervision</a><p data-reveal>Онлайн-практика психологов и психиатров.</p></div>
+<nav class="footer-nav" aria-label="Разделы сайта"><div><a href="#team">компания</a><a href="#start">о проекте</a><a href="mailto:intervision@example.com">контакты</a><a href="mailto:intervision@example.com?subject=Сотрудничество">сотрудничество</a></div><div><span>местоположение</span><span class="muted">онлайн</span><a href="#cases">рекомендации</a><a href="#why">почему мы</a></div><div><a href="#atlas">расстройства</a><a href="#team">специалисты</a><a href="#cases">истории работы</a><a href="#team">записаться</a></div></nav></div></footer>
+<dialog class="practice-dialog" id="booking-dialog" aria-labelledby="booking-title">
+  <form method="dialog" class="dialog-close"><button type="submit" aria-label="Закрыть">×</button></form>
+  <h2 id="booking-title">Подтвердите запись</h2>
+  <p id="booking-details"></p>
+  <p class="dialog-note">Это демо-запись. Она сохранится в этом браузере и будет доступна в личном кабинете.</p>
+  <button type="button" class="dialog-action" id="confirm-booking">Подтвердить</button>
+  <p class="dialog-error" role="status" id="booking-error"></p>
+</dialog>
+<dialog class="practice-dialog" id="account-dialog" aria-labelledby="account-title">
+  <form method="dialog" class="dialog-close"><button type="submit" aria-label="Закрыть">×</button></form>
+  <h2 id="account-title">Личный кабинет</h2>
+  <p class="dialog-note">Демо-записи в этом браузере</p>
+  <ul id="account-bookings" aria-label="Мои записи"></ul>
+  <p class="dialog-error" role="status" id="account-status"></p>
+  <a class="dialog-action" href="#team" id="account-team">К специалистам</a>
+</dialog>
+<p id="booking-status" class="visually-hidden" role="status"></p>
+<script>
 (() => {
  const track=document.querySelector('.case-track');
  const cards=[...track.querySelectorAll('.case-card')];
  const previous=document.querySelector('.case-prev'),next=document.querySelector('.case-next');
- const count=document.querySelector('.case-count'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const count=document.querySelector('.case-count');
  const stride=()=>cards[0].getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap);
  const current=()=>Math.max(0,Math.min(cards.length-1,Math.round(track.scrollLeft/stride())));
- const go=index=>track.scrollTo({left:Math.max(0,Math.min(cards.length-1,index))*stride(),behavior:reduced.matches?'instant':'smooth'});
+ const go=index=>track.scrollTo({left:Math.max(0,Math.min(cards.length-1,index))*stride(),behavior:'instant'});
  function update(){const i=current();count.textContent=String(i+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');previous.disabled=i===0;next.disabled=track.scrollLeft>=track.scrollWidth-track.clientWidth-3;}
  previous.addEventListener('click',()=>go(current()-1));next.addEventListener('click',()=>go(current()+1));
  track.addEventListener('scroll',update,{passive:true});addEventListener('resize',update);
@@ -471,10 +368,6 @@ button, summary { cursor: pointer; }
  for(const type of ['pointerup','pointercancel','lostpointercapture'])track.addEventListener(type,release);
  update();
 })();
-</script><script>
-(()=>{const stages=[{"title":"Знакомство","lead":"Можно начать с того, что сейчас беспокоит.","body":"На первой встрече вы рассказываете о себе столько, сколько готовы. Специалист задаёт уточняющие вопросы, объясняет формат работы и отвечает на ваши вопросы.","points":["Обсуждаем ситуацию и ожидания","Знакомимся с подходом специалиста","Проверяем, комфортно ли работать вместе"],"result":"Понимание следующего шага"},{"title":"Ваш запрос","lead":"Из большого «мне тяжело» — в понятные ориентиры.","body":"Вместе разбираемся, какие ситуации повторяются, что вызывает напряжение и какие изменения важны именно вам. Договариваемся о целях и возвращаемся к ним по ходу работы.","points":["Замечаем повторяющиеся трудности","Определяем приоритеты","Согласовываем цели и формат встреч"],"result":"Общее направление работы"},{"title":"Практика","lead":"Пробуем новые способы реагировать и действовать.","body":"На встречах исследуем связь мыслей, чувств и поступков. Подбираем упражнения и способы поддержки под ваш запрос; между встречами можно пробовать их в повседневных ситуациях.","points":["Разбираем конкретные ситуации","Осваиваем подходящие навыки","Обсуждаем опыт между встречами"],"result":"Опыт, который можно применять в жизни"},{"title":"Обратная связь","lead":"Смотрим, что помогает, и уточняем маршрут.","body":"Обсуждаем изменения и то, что пока остаётся сложным. Если способ работы не подходит или цели меняются, корректируем план вместе. Темп и длительность зависят от вашей ситуации.","points":["Замечаем изменения и сложности","Обсуждаем ваши ощущения от работы","При необходимости меняем план"],"result":"Подход, который учитывает ваш опыт"},{"title":"Самостоятельная опора","lead":"Сохраняем полезное и планируем дальнейшие шаги.","body":"Подводим итоги, собираем навыки и способы поддержки, к которым можно возвращаться самостоятельно. Обсуждаем завершение, перерыв или поддерживающие встречи — по вашей потребности.","points":["Собираем личные инструменты поддержки","Обсуждаем возможные трудные ситуации","Договариваемся о дальнейшем контакте"],"result":"Больше ясности в том, как поддерживать себя"}],tabs=[...document.querySelectorAll('.process-tab')],panel=document.querySelector('.process-panel'),detail=panel.querySelector('.process-detail'),line=document.querySelector('.process-line-active');let current=0;const progress=[0,25,50,75,100];
-function select(index,focus=false){current=Math.max(0,Math.min(4,index));tabs.forEach((tab,i)=>{tab.classList.toggle('is-active',i===current);tab.setAttribute('aria-selected',i===current);tab.tabIndex=i===current?0:-1;});panel.setAttribute('aria-labelledby',tabs[current].id);panel.querySelector('.process-current').textContent=String(current+1).padStart(2,'0')+' / 05';const s=stages[current];detail.querySelector('h3').textContent=s.lead;detail.querySelector('.process-body').textContent=s.body;detail.querySelector('ul').replaceChildren(...s.points.map(p=>{const li=document.createElement('li');li.textContent=p;return li;}));detail.querySelector('.process-result p').textContent=s.result;detail.classList.remove('is-changing');void detail.offsetWidth;detail.classList.add('is-changing');line.style.clipPath="inset(0 "+(100-progress[current])+"% 0 0)";if(focus)tabs[current].focus();}
-tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i));t.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();e.stopPropagation();select(e.key==='Home'?0:e.key==='End'?4:(current+(e.key==='ArrowRight'?1:-1)+5)%5,true);});});})();
 </script></body></html>
 
 
