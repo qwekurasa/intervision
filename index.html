@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080808"><link rel="preload" as="image" href="./assets/hero-session.webp" fetchpriority="high"><meta name="description" content="intervision — пространство психологической и психиатрической помощи. Подход, специалисты и запись на консультацию."><title>intervision — психологи и психиатры</title><style>:root {
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080808"><link rel="preload" as="image" href="./assets/hero-session.webp" fetchpriority="high"><link rel="preload" as="image" href="./assets/disorder-photos.png" fetchpriority="high"><meta name="description" content="intervision — пространство психологической и психиатрической помощи. Подход, специалисты и запись на консультацию."><title>intervision — психологи и психиатры</title><style>:root {
   font: 16px/1.35 Arial, sans-serif;
   color: #f2f2f2;
   background: #000;
@@ -133,10 +133,10 @@ button, summary { cursor: pointer; }
 .footer-landscape{position:absolute;z-index:-2;bottom:0;left:0;width:100%;height:auto;min-height:56svh;object-fit:cover;object-position:center bottom;pointer-events:none}
 .field-footer::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(to bottom,#000 0%,#000 26%,transparent 65%);pointer-events:none}
 .footer-content{display:flex;align-items:start;justify-content:space-between;gap:55px;width:100%;max-width:1800px;margin:auto}
-.footer-brand .brand{font-size:38px;text-decoration:none;gap:.22em;letter-spacing:0}
+.footer-brand .brand{font-size:19px;text-decoration:none;gap:.22em;letter-spacing:0}
 .footer-brand svg{width:1em;height:1.2em}
-.footer-brand p{font-size:18px;line-height:1.25;max-width:480px;color:#aaa;margin-top:21px}
-.footer-nav{display:grid;grid-template-columns:repeat(3,max-content);gap:23px;font-size:18px;line-height:1.4}
+.footer-brand p{font-size:9px;line-height:1.25;max-width:480px;color:#aaa;margin-top:21px}
+.footer-nav{display:grid;grid-template-columns:repeat(3,max-content);gap:23px;font-size:9px;line-height:1.4}
 .footer-nav>div{display:flex;flex-direction:column}
 .footer-nav a{text-decoration:none;color:#aaa}
 .footer-nav a:first-child,.footer-nav span:not(.muted){color:#ddd}
@@ -145,7 +145,7 @@ button, summary { cursor: pointer; }
 @media(max-width:1100px){
  .specialist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .specialist-card>img{height:clamp(260px,35vw,390px)}
- .footer-content{gap:28px}.footer-nav{font-size:14px;gap:18px}.footer-brand p{font-size:15px}
+ .footer-content{gap:28px}.footer-nav{font-size:7px;gap:18px}.footer-brand p{font-size:7.5px}
 }
 @media(max-width:650px){
  .specialists{padding-block:52px}.specialist-grid{gap:12px;margin-top:34px}
@@ -157,10 +157,10 @@ button, summary { cursor: pointer; }
  .case-inner{padding:24px 23px;height:clamp(490px,65svh,620px)}
  .case-body{grid-template-columns:62px minmax(0,1fr);gap:16px}.case-art svg{width:62px;height:90px}
  .case-inner p,.case-inner li,.case-inner h4,.case-facts{font-size:12px;line-height:1.35}
- .footer-content{flex-direction:column;gap:35px}.footer-brand .brand{font-size:31px}
- .footer-nav{font-size:13px;gap:22px}.field-footer{padding-bottom:90px}
+ .footer-content{flex-direction:column;gap:35px}.footer-brand .brand{font-size:15.5px}
+ .footer-nav{font-size:6.5px;gap:22px}.field-footer{padding-bottom:90px}
  .footer-landscape{min-height:50svh;height:65svh;width:100%;object-fit:cover}
- .footer-brand p{font-size:15px;line-height:1.35}
+ .footer-brand p{font-size:7.5px;line-height:1.35}
 }
 @media(max-width:400px){.specialist-grid{grid-template-columns:1fr}.specialist-card>img{height:330px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.enter .hero-copy{animation:none}}
@@ -182,16 +182,44 @@ button, summary { cursor: pointer; }
 .footer-steps p{max-width:300px;font:12px/1.5 Arial,sans-serif;color:#777}
 .field-footer .footer-content{margin:clamp(70px,13svh,155px) auto 0}
 @media(max-width:650px){.case-face{width:62px;height:90px}.footer-invite{grid-template-columns:1fr;gap:20px}.footer-invite h2{font-size:34px}.footer-steps{gap:20px;grid-template-columns:1fr;margin-top:32px}.footer-steps li{gap:15px}.field-footer{padding-top:48px}.field-footer .footer-content{margin-top:100px}}
-.case-art .case-face-svg{display:block;width:92px;height:118px;flex-shrink:0}@media(max-width:600px){.case-art .case-face-svg{width:62px;height:90px}}</style><script src="./atlas.js?v=fullpage-2" defer></script></head><body>
+.case-art .case-face-svg{display:block;width:92px;height:118px;flex-shrink:0}@media(max-width:600px){.case-art .case-face-svg{width:62px;height:90px}}
+.process{position:relative;z-index:2}
+.process-heading{display:grid;grid-template-columns:1.2fr 1fr;gap:70px;align-items:end}
+.process-heading h2{font-size:clamp(34px,3.8vw,60px);font-weight:400;line-height:1.05;letter-spacing:-.045em;margin-top:24px;color:#ddd}
+.process-intro{max-width:440px;justify-self:end}.process-intro>p{font-size:14px;line-height:1.6;color:#999;margin-bottom:22px}
+.process-map{position:relative;margin:35px 0 0;padding-top:104px}
+.process-line{position:absolute;inset:0 0 auto;width:100%;height:130px;overflow:visible}
+.process-line path{fill:none;stroke-width:1;vector-effect:non-scaling-stroke}
+.process-line-base{stroke:#303030}.process-line-active{stroke:#bbb;clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 0 5px #aaa6)}
+.process-tabs{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.process-tab{position:relative;text-align:left;background:none;border:0;color:#727272;font:400 12px/1.35 Arial,sans-serif;padding:26px 8px 26px 0;transition:color .35s}
+.process-tab:hover,.process-tab.is-active{color:#eee}.process-step-number{display:block;font-size:10px;letter-spacing:.08em;margin-bottom:8px;color:#666}
+.process-dot{position:absolute;top:-16px;left:20%;width:7px;height:7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #555;transition:background .5s,box-shadow .5s}
+.process-tab:nth-child(1) .process-dot{left:20%;top:-13px}.process-tab:nth-child(2) .process-dot{left:35%;top:-76px}.process-tab:nth-child(3) .process-dot{left:50%;top:-13px}.process-tab:nth-child(4) .process-dot{left:65%;top:-76px}.process-tab:nth-child(5) .process-dot{left:80%;top:-33px}
+.process-tab.is-active .process-dot{background:#eee;box-shadow:0 0 0 5px #ffffff0d,0 0 18px #ffffff80;animation:process-breathe 3s ease-in-out infinite}
+.process-panel{border-top:1px solid #333;border-bottom:1px solid #242424;padding:24px 0 20px;outline-offset:8px}
+.process-panel-top{display:flex;justify-content:space-between;font-size:10px;color:#666;letter-spacing:.05em;margin-bottom:23px}
+.process-current{color:#aaa}.process-detail{display:grid;grid-template-columns:1.2fr 1fr;gap:70px;min-height:170px}
+.process-detail h3{font-size:clamp(20px,1.7vw,27px);line-height:1.25;font-weight:400;color:#d0d0d0;max-width:530px;margin:0 0 15px;letter-spacing:-.025em}
+.process-body{font-size:13px;line-height:1.65;color:#999;max-width:570px}
+.process-detail-right{width:100%;max-width:440px;justify-self:end}.process-detail ul{list-style:none;padding:0;margin:0;color:#aaa;font-size:12px;line-height:1.6}.process-detail li{padding:0 0 9px 18px;position:relative}.process-detail li:before{content:'·';position:absolute;left:0;color:#ddd}
+.process-result{padding-top:17px;border-top:1px solid #222;margin-top:5px}.process-result>span{display:block;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:#626262;margin-bottom:7px}.process-result p{font-size:12px;color:#ccc}
+.process-controls{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-top:28px}.process-controls>p{max-width:470px;font-size:10px;line-height:1.5;color:#666}.process-controls>div{display:flex;gap:10px}
+.process-controls button{width:36px;height:36px;border:1px solid #444;border-radius:50%;background:transparent;color:#bbb;font-size:18px;transition:border-color .3s,background .3s}
+.process-controls button:hover{border-color:#aaa;background:#ffffff0b}.process-controls button:disabled{opacity:.25;cursor:default}
+.process-detail.is-changing{animation:process-reveal .4s ease both}
+@keyframes process-reveal{from{opacity:.15;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes process-breathe{50%{box-shadow:0 0 0 7px #ffffff06,0 0 24px #ffffff55}}
+@media(max-width:700px){.process-heading{grid-template-columns:1fr;gap:25px}.process-intro{justify-self:start;max-width:100%}.process-heading h2{font-size:36px}.process-map{margin-top:22px}.process-tab{font-size:10px;padding-right:6px;min-height:90px}.process-detail{grid-template-columns:1fr;gap:25px;min-height:355px}.process-detail-right{max-width:none;justify-self:start}.process-panel-top{font-size:9px}.process-hint{max-width:150px;text-align:right}.process-detail h3{font-size:22px}.process-body{font-size:13px}.process-controls>p{font-size:10px}.field-footer .footer-content{margin-top:95px}}
+@media(prefers-reduced-motion:reduce){.process-line-active,.process-tab,.process-dot{transition:none}.process-tab.is-active .process-dot,.process-detail.is-changing{animation:none}}
+.assets-loading{overflow:hidden!important}.loader-message{position:absolute;top:calc(50% + 65px);width:100%;text-align:center;color:#777;font:11px/1.5 Arial,sans-serif;letter-spacing:.02em}.loader-retry{display:block;margin:15px auto 0;background:none;color:#ccc;border:1px solid #444;border-radius:5px;padding:9px 14px;font:11px Arial,sans-serif}.loader-retry[hidden]{display:none}.specialist-card>img{height:clamp(280px,34svh,380px)}@media(max-width:600px){.specialist-card>img{height:330px}}</style><script src="./atlas.js?v=fullpage-2" defer></script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="brain" viewBox="0 0 66 66"><g fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M25 4C18 4 11 11 10 18C2 24 1 36 7 44C8 55 18 63 26 62C32 59 32 48 28 40C24 31 16 28 15 21C13 15 18 8 24 6C30 3 33 8 30 14C25 23 25 26 32 33C40 41 41 47 37 56C34 64 42 63 47 60C55 55 59 50 59 43C66 35 65 23 58 17C56 10 49 4 40 4C34 5 35 12 38 17C43 25 52 27 57 20"/><path d="M7 44C12 38 20 38 25 43M10 19C9 26 14 29 18 32C24 37 20 40 16 40M32 34C38 38 39 29 46 27L53 24M40 47C42 41 50 45 58 38M38 57C42 48 52 49 57 46"/></g></symbol></svg>
-<div id="siteLoader" class="site-loader" role="status" aria-label="Загрузка сайта" hidden><svg class="loader-brain" viewBox="0 0 66 66" aria-hidden="true"><use href="#brain"/></svg></div>
+<div id="siteLoader" class="site-loader" role="status" aria-label="Загрузка сайта" hidden><svg class="loader-brain" viewBox="0 0 66 66" aria-hidden="true"><use href="#brain"/></svg><div class="loader-message"><span>Подготавливаем пространство</span><button type="button" class="loader-retry" hidden>Повторить загрузку</button></div></div>
 <script>
 (() => {
   const loader = document.getElementById('siteLoader');
   loader.hidden = false;
-  window.intervisionLoaderDeadline = setTimeout(() => {
-    loader.hidden = true;
-  }, 5000);
+  document.documentElement.classList.add("assets-loading");
 })();
 </script>
 <main><section class="hero" id="start" aria-label="Знакомство с intervision"><img id="heroPhoto" class="hero-photo" src="./assets/hero-session.webp" alt="" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async">
@@ -202,10 +230,10 @@ button, summary { cursor: pointer; }
 <section id="atlas" aria-label="Карта психических расстройств"></section>
 <section class="specialists" id="team" aria-labelledby="team-title"><div class="section-shell">
 <header class="section-heading"><h2 id="team-title">Психологи и психотерапевты</h2><p>Выберите специалиста, с которым хотелось бы начать разговор.</p></header>
-<div class="specialist-grid"><article class="specialist-card"><span class="card-mark"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg></span><img loading="lazy" src="./assets/specialist-1.webp" alt=""><div class="specialist-info"><h3>Ася Ли <em>32</em></h3><span>Психолог</span><p>7 лет практики. Работает с тревогой и паническими атаками в когнитивно-поведенческом подходе.</p><a href="mailto:intervision@example.com?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%C2%B7%20%D0%90%D1%81%D1%8F%20%D0%9B%D0%B8">Записаться по почте</a></div></article>
-<article class="specialist-card"><span class="card-mark"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg></span><img loading="lazy" src="./assets/specialist-2.webp" alt=""><div class="specialist-info"><h3>Майя Коул <em>36</em></h3><span>Психолог</span><p>10 лет практики. Использует терапию принятия и ответственности в работе с утратой и переменами.</p><a href="mailto:intervision@example.com?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%C2%B7%20%D0%9C%D0%B0%D0%B9%D1%8F%20%D0%9A%D0%BE%D1%83%D0%BB">Записаться по почте</a></div></article>
-<article class="specialist-card"><span class="card-mark"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg></span><img loading="lazy" src="./assets/specialist-3.webp" alt=""><div class="specialist-info"><h3>Нина Юн <em>34</em></h3><span>Психолог</span><p>8 лет практики. Работает с образом тела и нарушениями пищевого поведения.</p><a href="mailto:intervision@example.com?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%C2%B7%20%D0%9D%D0%B8%D0%BD%D0%B0%20%D0%AE%D0%BD">Записаться по почте</a></div></article>
-<article class="specialist-card"><span class="card-mark"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg></span><img loading="lazy" src="./assets/specialist-4.webp" alt=""><div class="specialist-info"><h3>Вера Ким <em>61</em></h3><span>Психиатр</span><p>32 года практики. Работает со взрослыми с расстройствами настроения.</p><a href="mailto:intervision@example.com?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%C2%B7%20%D0%92%D0%B5%D1%80%D0%B0%20%D0%9A%D0%B8%D0%BC">Записаться по почте</a></div></article></div>
+<div class="specialist-grid"><article class="specialist-card"><span class="card-mark"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg></span><img loading="lazy" src="./assets/specialist-full-1.webp" alt=""><div class="specialist-info"><h3>Ася Ли <em>32</em></h3><span>Психолог</span><p>7 лет практики. Работает с тревогой и паническими атаками в когнитивно-поведенческом подходе.</p><a href="mailto:intervision@example.com?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%C2%B7%20%D0%90%D1%81%D1%8F%20%D0%9B%D0%B8">Записаться по почте</a></div></article>
+<article class="specialist-card"><span class="card-mark"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg></span><img loading="lazy" src="./assets/specialist-full-2.webp" alt=""><div class="specialist-info"><h3>Майя Коул <em>36</em></h3><span>Психолог</span><p>10 лет практики. Использует терапию принятия и ответственности в работе с утратой и переменами.</p><a href="mailto:intervision@example.com?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%C2%B7%20%D0%9C%D0%B0%D0%B9%D1%8F%20%D0%9A%D0%BE%D1%83%D0%BB">Записаться по почте</a></div></article>
+<article class="specialist-card"><span class="card-mark"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg></span><img loading="lazy" src="./assets/specialist-full-3.webp" alt=""><div class="specialist-info"><h3>Нина Юн <em>34</em></h3><span>Психолог</span><p>8 лет практики. Работает с образом тела и нарушениями пищевого поведения.</p><a href="mailto:intervision@example.com?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%C2%B7%20%D0%9D%D0%B8%D0%BD%D0%B0%20%D0%AE%D0%BD">Записаться по почте</a></div></article>
+<article class="specialist-card"><span class="card-mark"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg></span><img loading="lazy" src="./assets/specialist-full-4.webp" alt=""><div class="specialist-info"><h3>Вера Ким <em>61</em></h3><span>Психиатр</span><p>32 года практики. Работает со взрослыми с расстройствами настроения.</p><a href="mailto:intervision@example.com?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%C2%B7%20%D0%92%D0%B5%D1%80%D0%B0%20%D0%9A%D0%B8%D0%BC">Записаться по почте</a></div></article></div>
 <div class="specialists-note"><p>Здесь можно выбрать специалиста по своему запросу: тревога, выгорание, отношения, самооценка и другие трудности. В карточках указаны специализация, опыт и подход к работе. Первая встреча помогает обсудить запрос, задать вопросы и понять, комфортно ли вам работать вместе.</p><small>Демонстрационные профили.</small></div>
 </div></section>
 <section class="therapy-cases" id="cases" aria-labelledby="cases-title">
@@ -322,32 +350,19 @@ button, summary { cursor: pointer; }
 <div class="cases-caption"><p>Иллюстративные сценарии: персонажи, сроки и результаты вымышлены. Реальный план терапии и её продолжительность подбираются индивидуально.</p><span>Перетащите карточки мышью или используйте стрелки.</span><nav aria-label="Описания подходов"><a href="https://www.nimh.nih.gov/health/topics/psychotherapies" target="_blank" rel="noopener noreferrer">О психотерапии · NIMH</a><a href="https://www.nhs.uk/tests-and-treatments/cognitive-behavioural-therapy-cbt/" target="_blank" rel="noopener noreferrer">О КПТ · NHS</a></nav></div>
 </section>
 </main>
-<footer class="field-footer" id="footer"><div class="footer-start"><span class="footer-eyebrow">С чего начинается работа</span><div class="footer-invite"><h2>Не обязательно знать,<br>с чего начать.</h2><div><p>На первой встрече можно рассказать о том, что беспокоит, задать вопросы и вместе со специалистом определить следующий шаг.</p><a class="footer-start-link" href="#team">Выбрать специалиста <span aria-hidden="true">↗</span></a></div></div><ol class="footer-steps"><li><b>01</b><div><h3>Знакомимся</h3><p>Обсуждаем, что происходит сейчас и какой помощи вам хотелось бы.</p></div></li><li><b>02</b><div><h3>Находим направление</h3><p>Вместе формулируем запрос и обсуждаем возможный формат работы.</p></div></li><li><b>03</b><div><h3>Двигаемся в вашем темпе</h3><p>Согласовываем следующие встречи и возвращаемся к тому, что для вас важно.</p></div></li></ol></div><img class="footer-landscape" src="./assets/footer-field.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
+<footer class="field-footer" id="footer"><div class="footer-start process" id="process"><div class="process-heading"><div><span class="footer-eyebrow">Как устроена работа</span><h2>Ваш путь.<br>В вашем темпе.</h2></div><div class="process-intro"><p>От первого разговора — к навыкам, которые остаются с вами. Выберите этап, чтобы узнать, что происходит на встречах.</p><a class="footer-start-link" href="#team">Выбрать специалиста <span aria-hidden="true">↗</span></a></div></div>
+<div class="process-map"><svg class="process-line" viewBox="0 0 1000 130" preserveAspectRatio="none" aria-hidden="true"><path class="process-line-base" d="M40 95 C125 95 175 32 270 32 S405 95 500 95 S635 32 730 32 S865 75 960 75"/><path class="process-line-active" pathLength="100" d="M40 95 C125 95 175 32 270 32 S405 95 500 95 S635 32 730 32 S865 75 960 75"/></svg><div class="process-tabs" role="tablist" aria-label="Этапы работы"><button class="process-tab is-active" id="process-tab-0" role="tab" aria-selected="true" aria-controls="process-panel" tabindex="0" data-step="0"><span class="process-dot" aria-hidden="true"></span><span class="process-step-number">01</span><span>Знакомство</span></button><button class="process-tab" id="process-tab-1" role="tab" aria-selected="false" aria-controls="process-panel" tabindex="-1" data-step="1"><span class="process-dot" aria-hidden="true"></span><span class="process-step-number">02</span><span>Ваш запрос</span></button><button class="process-tab" id="process-tab-2" role="tab" aria-selected="false" aria-controls="process-panel" tabindex="-1" data-step="2"><span class="process-dot" aria-hidden="true"></span><span class="process-step-number">03</span><span>Практика</span></button><button class="process-tab" id="process-tab-3" role="tab" aria-selected="false" aria-controls="process-panel" tabindex="-1" data-step="3"><span class="process-dot" aria-hidden="true"></span><span class="process-step-number">04</span><span>Обратная связь</span></button><button class="process-tab" id="process-tab-4" role="tab" aria-selected="false" aria-controls="process-panel" tabindex="-1" data-step="4"><span class="process-dot" aria-hidden="true"></span><span class="process-step-number">05</span><span>Самостоятельная опора</span></button></div></div>
+<div class="process-panel" id="process-panel" role="tabpanel" aria-labelledby="process-tab-0" tabindex="0"><div class="process-panel-top"><span class="process-current">01 / 05</span><span class="process-hint">Нажмите на этап или используйте стрелки</span></div><div class="process-detail"><div><h3>Можно начать с того, что сейчас беспокоит.</h3><p class="process-body">На первой встрече вы рассказываете о себе столько, сколько готовы. Специалист задаёт уточняющие вопросы, объясняет формат работы и отвечает на ваши вопросы.</p></div><div class="process-detail-right"><ul><li>Обсуждаем ситуацию и ожидания</li><li>Знакомимся с подходом специалиста</li><li>Проверяем, комфортно ли работать вместе</li></ul><div class="process-result"><span>Что берём с собой</span><p>Понимание следующего шага</p></div></div></div><div class="process-controls"><p>Это возможный маршрут: к этапам можно возвращаться, а план — менять вместе со специалистом.</p><div><button class="process-prev" aria-label="Предыдущий этап" disabled>←</button><button class="process-next" aria-label="Следующий этап">→</button></div></div></div></div><img class="footer-landscape" src="./assets/footer-field.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
 <div class="footer-content"><div class="footer-brand"><a class="brand" href="#start"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg>intervision</a><p>Перестань откладывать самые ключевые<br>проблемы в жизни и начни их решать.</p></div>
 <nav class="footer-nav" aria-label="Разделы сайта"><div><a href="#team">компания</a><a href="#start">о проекте</a><a href="mailto:intervision@example.com">контакты</a><a href="mailto:intervision@example.com?subject=Сотрудничество">сотрудничество</a></div><div><span>местоположение</span><span class="muted">онлайн</span><a href="#cases">рекомендации</a><a href="#cases">методы работы</a></div><div><a href="#atlas">расстройства</a><a href="#team">специалисты</a><a href="#cases">истории работы</a><a href="mailto:intervision@example.com?subject=Запись%20на%20консультацию">записаться</a></div></nav></div></footer><script>
 (() => {
-  const photo = document.getElementById('heroPhoto');
-  const loader = document.getElementById('siteLoader');
-  let finished = false;
-  function reveal() {
-    if (finished) return;
-    finished = true;
-    clearTimeout(window.intervisionLoaderDeadline);
-    document.querySelector('.hero').classList.add('enter');
-    loader.classList.add('is-finished');
-    setTimeout(() => { loader.hidden = true; }, 450);
-  }
-  async function ready() {
-    if (photo.naturalWidth > 0 && photo.decode) {
-      try { await photo.decode(); } catch (_) {}
-    }
-    reveal();
-  }
-  photo.addEventListener('load', ready, { once: true });
-  photo.addEventListener('error', reveal, { once: true });
-  if (photo.complete) ready();
-  setTimeout(reveal, 4500);
-  window.addEventListener('pageshow', event => { if (event.persisted) reveal(); });
+  const loader = document.getElementById('siteLoader'), message=loader.querySelector('.loader-message span'), retry=loader.querySelector('.loader-retry');
+  let finished=false,running=false;
+  window.intervisionReadyImages=[];
+  function reveal(){if(finished)return;finished=true;document.documentElement.classList.remove('assets-loading');document.querySelector('.hero').classList.add('enter');loader.classList.add('is-finished');setTimeout(()=>{loader.hidden=true;},450);}
+  function prepareImage(src){return new Promise((resolve,reject)=>{const img=new Image();img.decoding='async';window.intervisionReadyImages.push(img);let timer=setTimeout(()=>reject(new Error('image timeout')),25000);img.onload=async()=>{try{await img.decode();clearTimeout(timer);resolve();}catch(e){clearTimeout(timer);reject(e);}};img.onerror=()=>{clearTimeout(timer);reject(new Error('image load'));};img.src=src;});}
+  async function prepare(){if(running||finished)return;running=true;retry.hidden=true;message.textContent='Подготавливаем пространство';const sources=[...new Set([...document.images].map(img=>img.currentSrc||img.src).filter(Boolean).concat(new URL('./assets/disorder-photos.png',location.href).href))];let done=0;try{await Promise.all([document.fonts.ready,...sources.map(src=>prepareImage(src).then(()=>{done++;message.textContent='Загружаем фотографии · '+Math.round(done/sources.length*100)+'%';})),new Promise(resolve=>{if(document.readyState==='complete')resolve();else window.addEventListener('load',resolve,{once:true});})]);reveal();}catch(e){message.textContent='Не удалось загрузить фотографии';retry.hidden=false;}finally{running=false;}}
+  retry.addEventListener('click',prepare);prepare();window.addEventListener('pageshow',event=>{if(event.persisted&&finished)reveal();});
 })();
 </script><script>
 (() => {
@@ -457,6 +472,10 @@ button, summary { cursor: pointer; }
  for(const type of ['pointerup','pointercancel','lostpointercapture'])track.addEventListener(type,release);
  update();
 })();
+</script><script>
+(()=>{const stages=[{"title":"Знакомство","lead":"Можно начать с того, что сейчас беспокоит.","body":"На первой встрече вы рассказываете о себе столько, сколько готовы. Специалист задаёт уточняющие вопросы, объясняет формат работы и отвечает на ваши вопросы.","points":["Обсуждаем ситуацию и ожидания","Знакомимся с подходом специалиста","Проверяем, комфортно ли работать вместе"],"result":"Понимание следующего шага"},{"title":"Ваш запрос","lead":"Из большого «мне тяжело» — в понятные ориентиры.","body":"Вместе разбираемся, какие ситуации повторяются, что вызывает напряжение и какие изменения важны именно вам. Договариваемся о целях и возвращаемся к ним по ходу работы.","points":["Замечаем повторяющиеся трудности","Определяем приоритеты","Согласовываем цели и формат встреч"],"result":"Общее направление работы"},{"title":"Практика","lead":"Пробуем новые способы реагировать и действовать.","body":"На встречах исследуем связь мыслей, чувств и поступков. Подбираем упражнения и способы поддержки под ваш запрос; между встречами можно пробовать их в повседневных ситуациях.","points":["Разбираем конкретные ситуации","Осваиваем подходящие навыки","Обсуждаем опыт между встречами"],"result":"Опыт, который можно применять в жизни"},{"title":"Обратная связь","lead":"Смотрим, что помогает, и уточняем маршрут.","body":"Обсуждаем изменения и то, что пока остаётся сложным. Если способ работы не подходит или цели меняются, корректируем план вместе. Темп и длительность зависят от вашей ситуации.","points":["Замечаем изменения и сложности","Обсуждаем ваши ощущения от работы","При необходимости меняем план"],"result":"Подход, который учитывает ваш опыт"},{"title":"Самостоятельная опора","lead":"Сохраняем полезное и планируем дальнейшие шаги.","body":"Подводим итоги, собираем навыки и способы поддержки, к которым можно возвращаться самостоятельно. Обсуждаем завершение, перерыв или поддерживающие встречи — по вашей потребности.","points":["Собираем личные инструменты поддержки","Обсуждаем возможные трудные ситуации","Договариваемся о дальнейшем контакте"],"result":"Больше ясности в том, как поддерживать себя"}],tabs=[...document.querySelectorAll('.process-tab')],panel=document.querySelector('.process-panel'),detail=panel.querySelector('.process-detail'),line=document.querySelector('.process-line-active'),prev=document.querySelector('.process-prev'),next=document.querySelector('.process-next');let current=0;const progress=[4,27,50,73,96];
+function select(index,focus=false){current=Math.max(0,Math.min(4,index));tabs.forEach((tab,i)=>{tab.classList.toggle('is-active',i===current);tab.setAttribute('aria-selected',i===current);tab.tabIndex=i===current?0:-1;});panel.setAttribute('aria-labelledby',tabs[current].id);panel.querySelector('.process-current').textContent=String(current+1).padStart(2,'0')+' / 05';const s=stages[current];detail.querySelector('h3').textContent=s.lead;detail.querySelector('.process-body').textContent=s.body;detail.querySelector('ul').replaceChildren(...s.points.map(p=>{const li=document.createElement('li');li.textContent=p;return li;}));detail.querySelector('.process-result p').textContent=s.result;detail.classList.remove('is-changing');void detail.offsetWidth;detail.classList.add('is-changing');line.style.clipPath="inset(0 "+(100-progress[current])+"% 0 0)";prev.disabled=current===0;next.disabled=current===4;if(focus)tabs[current].focus();}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i));t.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();e.stopPropagation();select(e.key==='Home'?0:e.key==='End'?4:(current+(e.key==='ArrowRight'?1:-1)+5)%5,true);});});prev.addEventListener('click',()=>select(current-1));next.addEventListener('click',()=>select(current+1));})();
 </script></body></html>
 
 
