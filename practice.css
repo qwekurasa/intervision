@@ -215,29 +215,15 @@ html { scroll-padding-top: 20px; }
   font-size: 14px;
   line-height: 1.55;
 }
-.topics-intro { row-gap: clamp(24px, 5vw, 64px); align-items: start; }
-.topics-intro .landing-book-link { justify-self: start; align-self: center; }
-.topics-team { display: flex; align-items: center; gap: 16px; }
-.topics-team p { color: #b6b6b6; max-width: 290px; font-size: 13px; line-height: 1.5; }
-.topics-portraits { display: flex; flex: none; padding-left: 8px; }
-.topics-portraits img {
-  display: block;
-  width: 44px;
-  height: 44px;
-  margin-left: -8px;
-  border: 2px solid #000;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: 50% 30%;
-}
 .topics-display {
-  margin: clamp(36px, 6vw, 90px) 0 clamp(20px, 3vw, 40px);
+  margin: 0 0 clamp(20px, 3vw, 40px);
+  font-weight: 400;
   font-size: clamp(40px, 7.5vw, 112px);
   line-height: .96;
   letter-spacing: -.07em;
 }
 .topics-display span { color: #858585; }
-.landing-topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.landing-topic-grid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .topic-tile {
   position: relative;
   isolation: isolate;
@@ -254,17 +240,31 @@ html { scroll-padding-top: 20px; }
 .topic-index { color: #c3c3c3; font-size: 12px; }
 .topic-tile h3 { margin: 0 0 10px; font-size: clamp(24px, 3.2vw, 46px); font-weight: 400; line-height: 1; letter-spacing: -.055em; }
 .topic-tile p { max-width: 240px; color: #b6b6b6; font-size: 13px; line-height: 1.5; }
-.topic-anxiety::before, .topic-change::before, .topic-fatigue::before {
+.topic-change::before, .topic-fatigue::before {
   content: '';
   position: absolute;
   z-index: -1;
   inset: 0;
   pointer-events: none;
 }
-.topic-anxiety::before {
-  background: radial-gradient(circle, #aaa 1px, transparent 1.55px) 0 0 / 9px 9px;
-  mask-image: radial-gradient(ellipse at 63% 34%, #000 0%, transparent 52%);
+.topic-tile::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: clamp(230px, 31vw, 420px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: radial-gradient(circle, #aaa 1px, transparent 1.55px) center / 9px 9px;
+  mask-image: radial-gradient(circle, #000 0%, #000b 27%, transparent 69%);
   opacity: .46;
+  transform: translate(var(--topic-spot-x, -500px), var(--topic-spot-y, -500px)) translate(-50%, -50%);
+}
+.landing-topic-grid:not(.is-tracking) .topic-anxiety::after {
+  left: 63%;
+  top: 34%;
+  transform: translate(-50%, -50%);
 }
 .topic-fatigue img {
   position: absolute;
@@ -416,8 +416,6 @@ html { scroll-padding-top: 20px; }
   .landing-info-head, .landing-topic-grid { grid-template-columns: 1fr; }
   .landing-info-head { gap: 16px; }
   .landing-section-label { padding-top: 0; }
-  .topics-intro .landing-book-link { grid-row: 4; }
-  .topics-team { flex-wrap: wrap; gap: 10px; }
   .topic-tile { min-height: 240px; }
   .visit-flow { grid-template-columns: 1fr; }
   .visit-map { min-height: 190px; }

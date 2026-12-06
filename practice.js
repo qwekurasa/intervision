@@ -16,6 +16,72 @@
     }
   }
 
+  const topicGrid = document.querySelector('.landing-topic-grid');
+  if (topicGrid) {
+    const tiles = [...topicGrid.querySelectorAll('.topic-tile')];
+    const first = tiles[0];
+    const restPosition = () => ({ x: first.clientWidth * .63, y: first.clientHeight * .34 });
+    let position;
+    let destination;
+    let returning = false;
+    let topicFrame = 0;
+    let lastTopicFrame = 0;
+
+    function resetTopicSpot() {
+      cancelAnimationFrame(topicFrame);
+      topicFrame = 0;
+      position = undefined;
+      topicGrid.classList.remove('is-tracking');
+      tiles.forEach(tile => {
+        tile.style.removeProperty('--topic-spot-x');
+        tile.style.removeProperty('--topic-spot-y');
+      });
+    }
+
+    function moveTopicSpot(now) {
+      const dx = destination.x - position.x;
+      const dy = destination.y - position.y;
+      const settled = Math.hypot(dx, dy) < .75;
+      const ease = settled ? 1 : 1 - Math.exp(-Math.min(now - lastTopicFrame, 50) / 82);
+      lastTopicFrame = now;
+      position.x += dx * ease;
+      position.y += dy * ease;
+
+      // Sample all card offsets before changing their shared spotlight coordinates.
+      const offsets = tiles.map(tile => [tile.offsetLeft + tile.clientLeft, tile.offsetTop + tile.clientTop]);
+      tiles.forEach((tile, index) => {
+        tile.style.setProperty('--topic-spot-x', (position.x - offsets[index][0]) + 'px');
+        tile.style.setProperty('--topic-spot-y', (position.y - offsets[index][1]) + 'px');
+      });
+      if (settled && returning) resetTopicSpot();
+      else topicFrame = settled ? 0 : requestAnimationFrame(moveTopicSpot);
+    }
+
+    function scheduleTopicSpot() {
+      if (topicFrame) return;
+      lastTopicFrame = performance.now() - 8;
+      topicFrame = requestAnimationFrame(moveTopicSpot);
+    }
+
+    topicGrid.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+      const bounds = topicGrid.getBoundingClientRect();
+      destination = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+      position ??= restPosition();
+      returning = false;
+      topicGrid.classList.add('is-tracking');
+      scheduleTopicSpot();
+    });
+    topicGrid.addEventListener('pointerleave', () => {
+      if (!position) return;
+      returning = true;
+      destination = restPosition();
+      scheduleTopicSpot();
+    });
+    window.addEventListener('resize', resetTopicSpot);
+    reducedMotion.addEventListener('change', resetTopicSpot);
+  }
+
   const visitFlow = document.querySelector('.visit-flow');
   if (visitFlow) {
     const tabs = [...visitFlow.querySelectorAll('[role="tab"]')];
