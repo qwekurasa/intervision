@@ -150,9 +150,9 @@ button, summary { cursor: pointer; }
 
 .specialist-profile>img{background:#000}
 .case-face{display:block;width:92px;height:118px;background:currentColor;-webkit-mask-image:var(--face);mask-image:var(--face);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
-.field-footer{display:flex;flex-direction:column;justify-content:space-between;align-content:normal;padding-top:clamp(40.5px,5.25svh,64.5px)}
-.field-footer .footer-content{margin:clamp(52.5px,9.75svh,116.25px) auto 0}
-@media(max-width:650px){.case-face{width:62px;height:90px}.field-footer{padding-top:36px}.field-footer .footer-content{margin-top:75px}}
+.field-footer{display:flex;flex-direction:column;justify-content:flex-start;align-content:normal;padding-top:clamp(40.5px,5.25svh,64.5px)}
+.field-footer .footer-content{margin:0 auto}
+@media(max-width:650px){.case-face{width:62px;height:90px}.field-footer{padding-top:36px}}
 .case-art .case-face-svg{display:block;width:92px;height:118px;flex-shrink:0}@media(max-width:600px){.case-art .case-face-svg{width:62px;height:90px}}
 /* Fluid layout and touch interaction */
 :root{--gutter:max(clamp(20px,3.8vw,78px),env(safe-area-inset-left),env(safe-area-inset-right))}
@@ -188,7 +188,7 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
  .cases-caption{font-size:12px;line-height:1.5}.cases-caption nav{font-size:12px;gap:10px 18px}.cases-caption nav a{min-height:44px;display:flex;align-items:center}
  .case-count{font-size:12px}.case-navigation{margin-top:20px}.cases-caption>span{margin-top:10px}
  .field-footer{padding-top:30px;padding-bottom:max(32px,env(safe-area-inset-bottom))}
- .field-footer .footer-content{margin-top:54px;padding-bottom:210px;gap:30px}
+ .field-footer .footer-content{padding-bottom:210px;gap:30px}
  .footer-brand .brand{font-size:24px}.footer-brand p{font-size:12px;line-height:1.5;margin-top:18px}.footer-brand p br{display:none}
  .footer-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;font-size:13px;line-height:1.4}
  .footer-nav a,.footer-nav span{min-height:44px;align-items:center}
@@ -199,17 +199,8 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
  .hero{height:auto;min-height:420px}.hero-copy{min-height:420px;padding-block:35px}
  .specialists,.therapy-cases{padding-block:40px}.field-footer{padding-top:27px}
 }
-</style><link rel="stylesheet" href="./practice.css?v=glass-map"><script src="./atlas.js?v=glass" defer></script><script src="./practice.js?v=glass-map" defer></script></head><body>
+</style><link rel="stylesheet" href="./practice.css?v=graphite"><script src="./atlas.js?v=glass" defer></script><script src="./practice.js?v=graphite" defer></script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="brain" viewBox="0 0 66 66"><g fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M25 4C18 4 11 11 10 18C2 24 1 36 7 44C8 55 18 63 26 62C32 59 32 48 28 40C24 31 16 28 15 21C13 15 18 8 24 6C30 3 33 8 30 14C25 23 25 26 32 33C40 41 41 47 37 56C34 64 42 63 47 60C55 55 59 50 59 43C66 35 65 23 58 17C56 10 49 4 40 4C34 5 35 12 38 17C43 25 52 27 57 20"/><path d="M7 44C12 38 20 38 25 43M10 19C9 26 14 29 18 32C24 37 20 40 16 40M32 34C38 38 39 29 46 27L53 24M40 47C42 41 50 45 58 38M38 57C42 48 52 49 57 46"/></g></symbol></svg>
-<header class="site-header">
-  <a class="header-brand" href="#start"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg>intervision</a>
-  <nav aria-label="Основное меню">
-    <a href="#team">Специалисты</a>
-    <a href="#why">Почему мы</a>
-    <a href="#atlas">Атлас</a>
-  </nav>
-  <button class="account-button" type="button" id="open-account">Личный кабинет</button>
-</header>
 <main><section class="hero" id="start" aria-label="Знакомство с intervision"><img id="heroPhoto" class="hero-photo" src="./assets/hero-session.webp" alt="" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async">
 
 <div class="hero-copy"><div class="lock"><h1 class="brand" data-reveal><svg aria-hidden="true"><use href="#brain"/></svg>intervision</h1></div>
@@ -217,7 +208,9 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
 </section>
 <section id="atlas" aria-label="Карта психических расстройств"></section>
 <section class="specialists" id="team" aria-labelledby="team-title"><div class="section-shell">
-<header class="section-heading"><h2 id="team-title" data-reveal>Психологи и психотерапевты</h2><p data-reveal>Выберите специалиста, с которым хотелось бы начать разговор.</p></header>
+<header class="section-heading team-heading"><div><h2 id="team-title" data-reveal>Психологи и психотерапевты</h2><p data-reveal>Выберите специалиста, с которым хотелось бы начать разговор.</p></div>
+  <button class="account-button" type="button" id="open-account">Личный кабинет</button>
+</header>
 <div class="specialist-grid"><article class="specialist-card" data-specialist="1"><div class="specialist-profile"><span class="card-mark"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg></span><img loading="lazy" src="./assets/specialist-strict-1.webp" alt=""><div class="specialist-info"><h3 id="specialist-1"><span class="specialist-name">Ася Ли</span> <em>32</em></h3><span>Психолог</span><p>7 лет практики. Работает с тревогой и паническими атаками в когнитивно-поведенческом подходе.</p></div></div><div class="booking-calendar" role="group" aria-labelledby="specialist-1"></div></article>
 <article class="specialist-card" data-specialist="2"><div class="specialist-profile"><span class="card-mark"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg></span><img loading="lazy" src="./assets/specialist-strict-2.webp" alt=""><div class="specialist-info"><h3 id="specialist-2"><span class="specialist-name">Майя Коул</span> <em>36</em></h3><span>Психолог</span><p>10 лет практики. Использует терапию принятия и ответственности в работе с утратой и переменами.</p></div></div><div class="booking-calendar" role="group" aria-labelledby="specialist-2"></div></article>
 <article class="specialist-card" data-specialist="3"><div class="specialist-profile"><span class="card-mark"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg></span><img loading="lazy" src="./assets/specialist-strict-3.webp" alt=""><div class="specialist-info"><h3 id="specialist-3"><span class="specialist-name">Нина Юн</span> <em>34</em></h3><span>Психолог</span><p>8 лет практики. Работает с образом тела и нарушениями пищевого поведения.</p></div></div><div class="booking-calendar" role="group" aria-labelledby="specialist-3"></div></article>
@@ -339,33 +332,9 @@ body,main{min-width:0}img{max-width:100%}.section-shell,.footer-content{min-widt
 </section>
 </main>
 <footer class="field-footer" id="footer">
-<section class="why-section" id="why" aria-labelledby="why-title">
-  <div class="section-shell">
-    <header class="why-heading"><h2 id="why-title" data-reveal>Почему мы</h2>
-      <p data-reveal>На первой встрече можно начать с того, что беспокоит сейчас. Дальше вы вместе со специалистом определите, с чем и в каком темпе работать.</p>
-    </header>
-    <div class="why-map">
-      <div class="why-hub" aria-hidden="true"><svg viewBox="0 0 66 66"><use href="#brain"/></svg></div>
-      <div class="why-nodes">
-        <details name="why-reasons" open>
-          <summary>Специалист под ваш запрос</summary>
-          <p>В профилях указаны опыт, подход и темы, с которыми работает каждый специалист.</p>
-        </details>
-        <details name="why-reasons">
-          <summary>Решения принимаем вместе</summary>
-          <p>Обсуждаем ваши ожидания, выбираем цели и пересматриваем их по ходу работы.</p>
-        </details>
-        <details name="why-reasons">
-          <summary>Консультации онлайн</summary>
-          <p>Выберите удобное время в календаре и найдите запись в личном кабинете.</p>
-        </details>
-      </div>
-    </div>
-  </div>
-</section>
 <img class="footer-landscape" src="./assets/footer-field.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
 <div class="footer-content"><div class="footer-brand"><a class="brand" href="#start"><svg aria-hidden="true" viewBox="0 0 66 66"><use href="#brain"/></svg>intervision</a><p>Перестань откладывать самые ключевые<br>проблемы в жизни и начни их решать.</p></div>
-<nav class="footer-nav" aria-label="Разделы сайта"><div><a href="#team">компания</a><a href="#start">о проекте</a><a href="mailto:intervision@example.com">контакты</a><a href="mailto:intervision@example.com?subject=Сотрудничество">сотрудничество</a></div><div><span>местоположение</span><span class="muted">онлайн</span><a href="#cases">рекомендации</a><a href="#why">почему мы</a></div><div><a href="#atlas">расстройства</a><a href="#team">специалисты</a><a href="#cases">истории работы</a><a href="#team">записаться</a></div></nav></div></footer>
+<nav class="footer-nav" aria-label="Разделы сайта"><div><a href="#team">компания</a><a href="#start">о проекте</a><a href="mailto:intervision@example.com">контакты</a><a href="mailto:intervision@example.com?subject=Сотрудничество">сотрудничество</a></div><div><span>местоположение</span><span class="muted">онлайн</span><a href="#cases">рекомендации</a></div><div><a href="#atlas">расстройства</a><a href="#team">специалисты</a><a href="#cases">истории работы</a><a href="#team">записаться</a></div></nav></div></footer>
 <dialog class="practice-dialog" id="booking-dialog" aria-labelledby="booking-title">
   <form method="dialog" class="dialog-close"><button type="submit" aria-label="Закрыть">×</button></form>
   <h2 id="booking-title">Подтвердите запись</h2>

@@ -16,23 +16,40 @@
     }
   }
 
-  // Ease discrete mouse-wheel steps while leaving continuous trackpad and touch input native.
+  // Keep a single interpolation running as new wheel steps extend its destination.
   let wheelFrame = 0;
   let wheelTarget = 0;
+  let wheelPosition = 0;
+  let lastFrameTime = 0;
+
   function stopWheelScroll() {
     cancelAnimationFrame(wheelFrame);
     wheelFrame = 0;
   }
 
+  function scrollStep(now) {
+    const elapsed = Math.min(42, Math.max(0, now - lastFrameTime));
+    lastFrameTime = now;
+    const remaining = wheelTarget - wheelPosition;
+    if (Math.abs(remaining) < 1) {
+      scrollTo({ top: wheelTarget, behavior: 'instant' });
+      wheelFrame = 0;
+      return;
+    }
+    wheelPosition += remaining * (1 - Math.exp(-elapsed / 46));
+    scrollTo({ top: wheelPosition, behavior: 'instant' });
+    wheelFrame = requestAnimationFrame(scrollStep);
+  }
+
   window.addEventListener('wheel', event => {
+    // Read deltaMode first so browsers report the units they normally use.
     const { deltaMode, deltaX, deltaY } = event;
     const steps = deltaMode === WheelEvent.DOM_DELTA_LINE ||
       (deltaMode === WheelEvent.DOM_DELTA_PIXEL && (deltaY % 100 === 0 || deltaY % 120 === 0));
-    const nestedScroll = event.composedPath().some(node =>
-      node instanceof Element && (node.matches('dialog, .case-inner') ||
-        (node.scrollHeight > node.clientHeight && /^(auto|scroll)$/.test(getComputedStyle(node).overflowY))));
     if (!steps || !deltaY || deltaX || event.ctrlKey || event.metaKey || event.shiftKey ||
-        event.defaultPrevented || !event.cancelable || reducedMotion.matches || nestedScroll) {
+        event.defaultPrevented || !event.cancelable || reducedMotion.matches ||
+        event.composedPath().some(node => node.matches?.('dialog') ||
+          (node.matches?.('.case-inner') && node.scrollHeight > node.clientHeight))) {
       stopWheelScroll();
       return;
     }
@@ -40,25 +57,33 @@
     const start = scrollY;
     const delta = deltaMode === WheelEvent.DOM_DELTA_LINE ? deltaY * 16 : deltaY;
     const base = wheelFrame && Math.sign(wheelTarget - start) === Math.sign(delta) ? wheelTarget : start;
-    const max = document.documentElement.scrollHeight - innerHeight;
+    const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
     wheelTarget = Math.min(max, Math.max(0, base + delta));
-    stopWheelScroll();
-    if (wheelTarget === start) return;
+    if (wheelTarget === start) {
+      stopWheelScroll();
+      return;
+    }
     event.preventDefault();
 
-    const began = performance.now();
-    const distance = wheelTarget - start;
-    function scrollStep(now) {
-      const progress = Math.min(1, (now - began) / 135);
-      scrollTo({ top: start + distance * (1 - (1 - progress) ** 2), behavior: 'instant' });
-      wheelFrame = progress < 1 ? requestAnimationFrame(scrollStep) : 0;
+    if (!wheelFrame) {
+      wheelPosition = start;
+      lastFrameTime = performance.now() - 8;
+      wheelFrame = requestAnimationFrame(scrollStep);
     }
-    wheelFrame = requestAnimationFrame(scrollStep);
   }, { passive: false });
   for (const type of ['keydown', 'pointerdown', 'touchstart', 'hashchange']) {
     window.addEventListener(type, stopWheelScroll, { passive: true });
   }
   reducedMotion.addEventListener('change', stopWheelScroll);
+
+  if ('IntersectionObserver' in window) {
+    const calendarVisibility = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        target.classList.toggle('is-in-view', isIntersecting);
+      }
+    });
+    document.querySelectorAll('.booking-calendar').forEach(calendar => calendarVisibility.observe(calendar));
+  }
 
   const storageKey = 'intervision.demo-bookings.v1';
   const booking = document.querySelector('#booking-dialog');
